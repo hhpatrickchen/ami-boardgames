@@ -1,0 +1,17 @@
+{
+  "name": "阿米桌遊社",
+  "short_name": "阿米桌遊社",
+  "description": "跟家人一起玩跳棋、拉密、大老二",
+  "lang": "zh-Hant",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8fd3f7",
+  "theme_color": "#2f93e6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

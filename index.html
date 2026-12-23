@@ -8,6 +8,11 @@
 <meta name="claude:search" content="動漫風的家庭桌遊網頁，可以玩跳棋、拉密（Rummikub）和大老二。家人用房號連線，或在同一台手機輪流玩，缺人時由電腦補位。每個人可以錄自己的聲音，出牌時用本人的聲音報牌。藍天白雲、原創 Q 版角色、必殺技特寫演出。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="阿米桌遊社">
+<meta name="theme-color" content="#2f93e6">
 <style>
 /* 設計：夏日藍天底、深紫藍描線、白色貼紙面板；黃＝跳棋、珊瑚＝拉密、靛藍＝大老二 */
 :root{color-scheme:light;--ink:#2a2454;--sky:#3fa4ec;--pale:#e6f6ff;--red:#ff5a4e;--yel:#ffd23f;--blu:#4257d6;--teal:#12a8a4;--soft:#5d5a85;--ln:2.5px solid var(--ink)}
@@ -82,7 +87,7 @@ claude-share,claude-people{--claude-background:#fff;--claude-color:#2a2454;--cla
 .tile svg{width:30%;height:auto;fill:currentColor}.tile .av{width:88%;border:0;background:none;border-radius:0}
 .k0{--k:#e0262b}.k1{--k:#1766d8}.k2{--k:#23283c}.k3{--k:#e07800}.kj{--k:#7a3fc4}
 .tile.sel{transform:translateY(-7px);background:#fff2a8;box-shadow:0 10px 0 rgba(0,0,0,.22);z-index:2}.tile.new{background:#d9f7ef}.tile.new.sel{background:#fff2a8}
-.rk .tile{--w:31px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.rk .tile{--w:clamp(32px,8.7vw,40px);box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .set{display:flex;flex-wrap:wrap;gap:3px 1px;align-items:center;padding:4px;border-radius:12px;border:2px solid transparent;max-width:100%}.set.bad{border-color:#ffb3ab;background:rgba(255,90,78,.45)}.set.chg{border-color:var(--yel)}
 .drop{border:2.5px dashed #fff;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-weight:900;font-size:22px;line-height:1;display:grid;place-items:center;padding:0 8px}.drop.big{font-size:16px;min-height:52px;padding:0 18px}.drop.good{background:var(--yel);color:var(--ink);border-style:solid;border-color:var(--ink)}
 .empty{margin:auto;color:#d6f1f4;text-align:center;font-weight:700;max-width:22em}
@@ -119,6 +124,13 @@ claude-share,claude-people{--claude-background:#fff;--claude-color:#2a2454;--cla
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;border-radius:14px;max-width:min(92vw,460px);text-align:center;width:max-content}
 .mic{text-align:center;display:grid;gap:10px;justify-items:center}.mic .word{font-size:clamp(46px,15vw,72px);font-weight:900;line-height:1.1;min-height:1.1em}.mic .lv{width:100%;height:16px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#eef1fa}.mic .lv i{display:block;height:100%;width:0;background:var(--teal)}.mic.hear .word{color:var(--red)}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:240px;overflow-y:auto;padding:2px}.wl button{min-height:44px;border:2px solid #b9b8d3;border-radius:12px;background:#fff;font-weight:700;font-size:15px}.wl .ok{border-color:var(--teal);background:#d9f7ef}.wl .cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.vp{display:grid;gap:8px;padding-bottom:12px;border-bottom:2px solid #e3e6f0}.two{flex-wrap:nowrap}.two>*{flex:1}.pic{width:52px;height:52px;flex:none;display:grid;place-items:center;border:var(--ln);border-radius:14px;background:var(--yel)}
+.pic .ic{width:32px;height:32px}.ql{display:grid;gap:12px}.qi{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:center}.qi label{grid-column:1/-1;font-weight:900}.qi .field{min-height:46px;font-size:17px}
+/* ---- 長輩模式 ---- */
+.yt{display:flex;align-items:center;gap:14px;background:var(--yel);border:4px solid var(--ink);border-radius:28px;padding:12px 26px 12px 14px;box-shadow:0 8px 0 var(--ink);animation:ytp .3s cubic-bezier(.3,1.7,.6,1)}.yt .av{width:92px}.yt b{font-size:clamp(34px,10vw,54px);line-height:1.1;white-space:nowrap}@keyframes ytp{from{transform:scale(.3);opacity:0}}
+.big .mut,.big .st small{font-size:16px}.big .seat{font-size:16px}.big .seat .mt{font-size:16px;color:var(--ink)}.big .seat .av{width:50px}.big .say{font-size:20px;min-height:30px;line-height:30px;white-space:normal}.big .btn{font-size:20px}.big .btn.s{font-size:18px;min-height:52px}.big .acts .btn{padding-inline:8px}.big .rules{font-size:18px}.big .bb{font-size:20px}
+.big .rack{max-height:270px}.big .rack .tile{--w:clamp(44px,12.4vw,60px)}.big .rk .tile{--w:clamp(38px,10.4vw,50px)}.big .tile.tip{background:#ffe45c;box-shadow:0 0 0 3px var(--red),0 3px 0 3px var(--ink)}.big .tile.tip.sel{background:#fff2a8}
+@media(max-width:639px){.big .hrow{--W:clamp(70px,22.500cqw,96px)}.big .hrow+.hrow{margin-top:-52px}.big .strip .ic,.big .acts .ic{display:none}}@media(max-width:639px) and (max-height:690px){.big .hrow{--W:clamp(62px,19cqw,80px)}.big .hrow+.hrow{margin-top:-50px}.big .fan .card{--w:50px}.big .tag{bottom:4px;font-size:17px}}.big .hand .card.no{background:#d5d8e6;color:#8d8ba8}.big .hand .card.no svg{opacity:.45}.big .tag{font-size:19px}
 </style>
 </head>
 <body>
@@ -618,6 +630,9 @@ const WORDS = [
   ...['加油', '快點啦', '好強', '哈哈哈', '等我一下', '再來一局'].map((w, i) => ['e' + i, w, '喊話']),
 ];
 const WTXT = Object.fromEntries(WORDS.map(w => [w[0], w[1]])), EMO = WORDS.filter(w => w[0][0] === 'e' && w[0].length === 2).map(w => w[1]);
+// 口頭禪：文字自己打，聲音自己錄；文字存在語音包的 _q 裡，跟錄音一起傳給同房的人
+const QUIPS = [['cw', '贏牌時', '承讓承讓～'], ['cx', '出大招時', '看我的厲害！'], ['cl', '墊底時', '下一局再來'], ['c1', '喊話一', '還在想喔？'], ['c2', '喊話二', '這樣也行？'], ['c3', '喊話三', '先去喝口水']];
+const quip = (id, k) => String(Snd.packs[id]?._q?.[k] || '');
 const RATE = 16000;
 const Snd = {
   ctx: null, sfxOn: true, voxOn: true, packs: {}, cache: {}, tail: Promise.resolve(), waiting: 0,
@@ -684,17 +699,17 @@ const Snd = {
     const y = window.speechSynthesis; if (!y || !window.SpeechSynthesisUtterance) return Promise.resolve();
     return new Promise(done => {
       const u = new SpeechSynthesisUtterance(txt), vs = y.getVoices(), v = vs.find(v => /zh[-_]TW/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang));
-      u.lang = 'zh-TW'; if (v) u.voice = v;[u.pitch, u.rate] = this.TONE[a] || [1, 1]; u.onend = u.onerror = done; setTimeout(done, 3200); try { y.speak(u); } catch { done(); }
+      u.lang = 'zh-TW'; if (v) u.voice = v;[u.pitch, u.rate] = this.TONE[a] || [1, 1]; u.onend = u.onerror = done; setTimeout(done, 4500); try { y.speak(u); } catch { done(); }
     });
   },
   say(seat, keys) {
-    if (!this.voxOn || !keys.length || !this.ac() || this.waiting > 2) return;
+    keys = keys.filter(k => WTXT[k] || quip(seat.id, k)); if (!this.voxOn || !keys.length || !this.ac() || this.waiting > 3) return;
     this.waiting++;
-    this.tail = this.tail.then(() => { const b = keys.map(k => this.buf(seat.id, k)); return b.every(Boolean) ? this.play(b) : this.tts(keys.map(k => WTXT[k]).join(''), seat.av); }).catch(() => { }).finally(() => this.waiting--);
+    this.tail = this.tail.then(() => { const b = keys.map(k => this.buf(seat.id, k)); return b.every(Boolean) ? this.play(b) : this.tts(keys.map(k => WTXT[k] || quip(seat.id, k)).join(''), seat.av); }).catch(() => { }).finally(() => this.waiting--);
     return this.tail;
   },
   // ---- 麥克風：聽到講完就自動切下來
-  async listen(onWord, onLevel) {
+  async listen(onWord, onLevel, gap = .42, max = 3) {
     const c = this.ac(), st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     const src = c.createMediaStreamSource(st), pr = c.createScriptProcessor(2048, 1, 1), mute = c.createGain(); mute.gain.value = 0;
     const sec = 2048 / c.sampleRate; let pre = [], rec = null, quiet = 0, floor = .006, hold = .5, dead = false;
@@ -704,7 +719,7 @@ const Snd = {
       const loud = r > Math.max(.012, floor * 3);
       if (!rec) { pre.push(f); if (pre.length > 4) pre.shift(); if (loud) { rec = [...pre]; quiet = 0; } else floor = floor * .95 + Math.min(r, .03) * .05; return; }
       rec.push(f); quiet = loud ? 0 : quiet + sec;
-      if (quiet > .42 || rec.length * sec > 3) {
+      if (quiet > gap || rec.length * sec > max) {
         const all = new Float32Array(rec.length * 2048); rec.forEach((x, i) => all.set(x, i * 2048)); rec = null; pre = [];
         const w = this.slice(this.resample(all, c.sampleRate), 9); if (w[0]) { hold = .55; onWord(w[0]); }
       }
@@ -744,11 +759,11 @@ async function mqttNet(code, me, on, onLink) {
   const open = async b => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))));
   const url = (window.TEST_BROKERS || BROKERS)[+code[0] <= 4 ? 0 : 1], life = { messageExpiryInterval: 86400 };
   const c = mqtt.connect(url, { protocolVersion: 5, keepalive: 30, reconnectPeriod: 1500, connectTimeout: 7000, clientId: 'wkg' + Math.random().toString(36).slice(2, 12), will: { topic: top + 'p/' + me.id, payload: await seal({ ...me, off: 1 }), qos: 1, retain: true, properties: life } });
-  let inq = Promise.resolve(), outq = Promise.resolve(), up = false;
+  let inq = Promise.resolve(), outq = Promise.resolve(), up = false, shut = false;
   c.on('message', (t, b) => { const [kind, id] = t.slice(top.length).split('/'); inq = inq.then(async () => { if (b.length > 12) on(kind, id, await open(new Uint8Array(b))); }).catch(() => { }); });
   await new Promise((ok, no) => { const t = setTimeout(() => { c.end(true); no(new Oops('連不上中繼站，請換個網路再試')); }, 9000); c.once('connect', () => c.subscribe(top + '#', { qos: 1 }, e => { clearTimeout(t); e ? no(new Oops('連線失敗')) : ok(); })); });
-  up = true; c.on('connect', () => { up = true; onLink(true); }); c.on('close', () => { if (up) { up = false; onLink(false); } });
-  return { ok: () => up, put(kind, id, o) { return outq = outq.then(async () => c.publish(top + kind + '/' + id, await seal(o), { qos: 1, retain: true, properties: life })).catch(() => { }); }, close() { outq.finally(() => setTimeout(() => c.end(), 300)); } };
+  up = true; c.on('connect', () => { up = true; onLink(true); }); c.on('close', () => { if (up) { up = false; if (!shut) onLink(false); } });
+  return { ok: () => up, put(kind, id, o) { return outq = outq.then(async () => c.publish(top + kind + '/' + id, await seal(o), { qos: 1, retain: true, properties: life })).catch(() => { }); }, close() { shut = true; outq.finally(() => setTimeout(() => c.end(), 300)); } };
 }
 
 async function dbNet(code, me, on, onLink) {
@@ -777,7 +792,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const SUIT = ['M12 3a4.6 4.600 0 0 0-3.900 7A4.700 4.700 0 1 0 11 17.500L10 21.500h4l-1-4A4.700 4.700 0 1 0 15.900 10 4.600 4.600 0 0 0 12 3Z', 'M12 2 20 12 12 22 4 12Z', 'M12 21C4 15 2 11.500 2 8a5 5 0 0 1 10-1.800A5 5 0 0 1 22 8c0 3.500-2 7-10 13Z', 'M12 2C5 8 2.500 11 2.500 14.200A4.300 4.300 0 0 0 10.900 17L10 21.500h4L13.100 17a4.300 4.300 0 0 0 8.400-2.800C21.500 11 19 8 12 2Z'];
 $('#defs').innerHTML = SPRITE + SUIT.map((d, i) => `<symbol id="su${i}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')
   + ['<circle cx="6" cy="6" r="5"/>', '<path d="M6 1 11.500 11H.5Z"/>', '<rect x="1.500" y="1.500" width="9" height="9"/>', '<path d="m6 .5 1.700 3.600 3.900.5-2.900 2.700.8 3.900L6 9.300l-3.500 1.900.8-3.900L.4 4.600l3.900-.5Z"/>'].map((d, i) => `<symbol id="mk${i}" viewBox="0 0 12 12">${d}</symbol>`).join('');
-const ICON = { back: 'M15 5l-7 7 7 7', on: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11', off: 'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5', help: 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.1', chat: 'M4 5h16v11h-9l-5 4v-4H4z', x: 'M5 5l14 14M19 5L5 19', plus: 'M12 5v14M5 12h14', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M6 11a6 6 0 0 0 12 0M12 17v4', send: 'M4 12l16-7-6 16-3-7z', bulb: 'M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2H9c0-.5-.2-1.200-1-2', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9' };
+const ICON = { back: 'M15 5l-7 7 7 7', on: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11', off: 'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5', help: 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.1', chat: 'M4 5h16v11h-9l-5 4v-4H4z', x: 'M5 5l14 14M19 5L5 19', plus: 'M12 5v14M5 12h14', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M6 11a6 6 0 0 0 12 0M12 17v4', send: 'M4 12l16-7-6 16-3-7z', bulb: 'M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2H9c0-.5-.2-1.200-1-2', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9', set: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5', phone: 'M7 3h10v18H7zM11 18h2' };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const GINFO = { cc: { c: 'var(--yel)', t: 'var(--ink)', sub: '2～6 人' }, rk: { c: 'var(--red)', t: '#fff', sub: '2～4 人' }, b2: { c: 'var(--blu)', t: '#fff', sub: '4 人' } };
 const PC = ['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c', '#a35bf0', '#ff86c3'];
@@ -789,7 +804,9 @@ const S = { view: 'home', game: disk.get('game', 'cc'), profs: disk.get('profs',
 if (!S.profs.length) S.profs = [{ id: rid(), name: '', av: Math.random() * 8 | 0 }];
 const me = () => S.profs[0], saveProfs = () => disk.set('profs', S.profs);
 S.profs.forEach(p => { const v = disk.get('v.' + p.id); if (v) Snd.packs[p.id] = v; });
-Snd.sfxOn = disk.get('sfx', true); Snd.voxOn = disk.get('vox', true);
+Snd.sfxOn = disk.get('sfx', true); Snd.voxOn = disk.get('vox', true); S.big = disk.get('big', false); document.body.classList.toggle('big', S.big);
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; let askInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); askInstall = e; });
 
 /* ---- 小工具 ---- */
 let toastT; const toast = (m, ms = 2600) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); };
@@ -820,15 +837,17 @@ function heroSVG() {
   <path d="M-20 420Q600 392 1220 420V540H-20Z" fill="#ffd89a" stroke="${LINE}" stroke-width="5"/><path d="M-20 446Q600 418 1220 446V540H-20Z" fill="#ffc270"/>
   ${marble(410, 446, 15, PC[0])}${marble(446, 458, 15, PC[1])}${marble(376, 462, 15, PC[2])}<g transform="translate(556 446) scale(1 .8)">${tileArt(-26, 0, 38, 11, '#e0262b', -8)}${tileArt(16, 0, 38, 12, '#e0262b', 2)}${tileArt(58, 2, 38, 13, '#e0262b', 9)}</g><g transform="translate(770 450) scale(1 .74)">${cardArt(-30, 0, 48, 'Q', 2, -16)}${cardArt(4, -2, 48, 'K', 3, 0)}${cardArt(38, 0, 48, 'A', 1, 16)}</g></svg>`;
 }
-function voiceCount(id) { return Object.keys(Snd.packs[id] || {}).length; }
+function voiceCount(id) { return Object.keys(Snd.packs[id] || {}).filter(k => WTXT[k]).length; }
+const hasPack = id => Object.keys(Snd.packs[id] || {}).some(k => k !== '_q' || Object.values(Snd.packs[id]._q).some(Boolean));
 function vHome() {
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
-  app.innerHTML = `<header class="hero">${heroSVG()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="聲音設定">${ic(Snd.sfxOn || Snd.voxOn ? 'on' : 'off')}</button></div><h1 class="logo">阿米<span>桌遊</span>社</h1></header>
+  app.innerHTML = `<header class="hero">${heroSVG()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo">阿米<span>桌遊</span>社</h1></header>
   <main class="home"><div class="games">${Object.keys(GAMES).map(g => `<button class="game g-${g}" style="--c:${GINFO[g].c}" data-a="pick" data-v="${g}" aria-pressed="${S.game === g}">${POSTER[g]()}${GAMES[g].name}<small>${GINFO[g].sub}</small></button>`).join('')}</div>
   <div class="modes">${can ? `<button class="btn y wide" data-a="resume">回到剛剛的${GAMES[last.game]?.name || '牌局'}${last.code ? '（房號 ' + esc(last.code) + '）' : ''}</button>` : ''}
   <button class="btn p wide" data-a="host">開房，跟家人連線玩</button><button class="btn wide" data-a="join">輸入房號加入</button><button class="btn" data-a="hot">同一台輪流玩</button><button class="btn" data-a="solo">跟電腦練習</button></div>
   <div class="duo"><section class="panel me">${av(p.av)}<div class="grow"><h3 class="nm">${esc(p.name) || '還沒取名字'}</h3><p class="mut">朋友和家人會看到這個名字</p></div><button class="btn s" data-a="prof">更換</button></section>
   <section class="panel" style="display:grid;gap:10px"><div class="row"><div class="grow"><h3>家人語音</h3><p class="mut">錄一次，出牌時就用本人的聲音報牌</p></div><button class="btn s y" data-a="voices">${ic('mic')}${n ? '管理' : '開始錄'}</button></div><div class="vbar"><i style="width:${n / WORDS.length * 100}%"></i></div></section></div>
+  ${inClaude || installed ? '' : `<section class="panel me"><span class="pic">${ic('phone')}</span><div class="grow"><h3>加到主畫面</h3><p class="mut">像 App 一樣打開，錄音也比較不會被手機清掉</p></div><button class="btn s" data-a="install">怎麼加</button></section>`}
   <div class="row" style="justify-content:center"><button class="btn s" data-a="rules">${GAMES[S.game].name}怎麼玩？</button>${inClaude ? '' : '<button class="btn s" data-a="fam">家庭密碼</button>'}</div></main>`;
 }
 
@@ -868,20 +887,62 @@ const RULES = {
 };
 const rulesDlg = g => dlg(`${head(GAMES[g].name + '怎麼玩')}<ol class="rules">${RULES[g].map(x => `<li>${x}</li>`).join('')}</ol>`);
 const sw = (a, on, t, sub = '') => `<button class="sw" data-a="${a}" aria-pressed="${!!on}"><span>${t}${sub ? `<br><span class="mut">${sub}</span>` : ''}</span><i></i></button>`;
-const soundDlg = () => dlg(`${head('聲音')}<div>${sw('sfx', Snd.sfxOn, '音效')}${sw('vox', Snd.voxOn, '語音報牌', '同一個房間玩時，留一台開就好')}</div><button class="btn y" data-a="voices">${ic('mic')}家人語音</button>`);
+const soundDlg = () => dlg(`${head('設定')}<div>${sw('big', S.big, '長輩模式', '字和牌放大，提醒輪到你，標出能出的牌')}${sw('sfx', Snd.sfxOn, '音效')}${sw('vox', Snd.voxOn, '語音報牌', '同一個房間玩時，留一台開就好')}</div><button class="btn y" data-a="voices">${ic('mic')}家人語音</button>`);
 
 /* ---- 家人語音：錄音 ---- */
-const saveVoice = id => { const ok = disk.set('v.' + id, Object.keys(Snd.packs[id] || {}).length ? Snd.packs[id] : null); if (!ok) toast('這台裝置存不下了，關掉網頁後錄音會不見'); shareVoice(); };
+const saveVoice = id => { const ok = disk.set('v.' + id, hasPack(id) ? Snd.packs[id] : null); if (!ok) toast('這台裝置存不下了，關掉網頁後錄音會不見'); try { navigator.storage?.persist?.().catch(() => { }); } catch { } shareVoice(); };
 function voicesDlg() {
-  const list = () => S.profs.map(p => { const n = voiceCount(p.id); return `<div class="row"><div style="width:52px">${av(p.av)}</div><div class="grow"><b class="nm">${esc(p.name) || '未命名'}</b><span class="mut">${n ? `已錄 ${n}／${WORDS.length} 個詞` : '還沒錄'}</span></div>${n ? `<button class="btn s" data-t="${p.id}">試聽</button>` : ''}<button class="btn s y" data-r="${p.id}">${n ? '修改' : '錄音'}</button></div>`; }).join('');
-  dlg(`${head('家人語音')}<p class="mut">每人照著唸 ${WORDS.length} 個短詞，大約兩分鐘。連線時，名字相同的家人會自動套用錄好的聲音。</p><div style="display:grid;gap:10px">${list()}</div><button class="btn s" id="vadd">${ic('plus')}加一位家人</button><p class="mut">錄音只存在這台裝置；開房連線時，才會傳給同一個房間的人。請本人同意再錄。</p>`, () => { if (S.view === 'home') vHome(); });
+  const list = () => S.profs.map(p => { const n = voiceCount(p.id); return `<div class="vp"><div class="row"><div style="width:52px">${av(p.av)}</div><div class="grow"><b class="nm">${esc(p.name) || '未命名'}</b><span class="mut">${n ? `已錄 ${n}／${WORDS.length} 個詞` : '還沒錄報牌'}</span></div>${n ? `<button class="btn s" data-t="${p.id}">試聽</button>` : ''}</div><div class="row two"><button class="btn s y" data-r="${p.id}">${n ? '修改報牌' : '錄報牌'}</button><button class="btn s" data-q="${p.id}">口頭禪</button></div></div>`; }).join('');
+  dlg(`${head('家人語音')}<p class="mut">每人照著唸 ${WORDS.length} 個短詞，大約兩分鐘。連線時，名字相同的家人會自動套用錄好的聲音。</p><div style="display:grid;gap:10px">${list()}</div><button class="btn s" id="vadd">${ic('plus')}加一位家人</button><div class="row two"><button class="btn s" id="vout" ${S.profs.some(p => hasPack(p.id)) ? '' : 'disabled'}>備份</button><label class="btn s">還原<input type="file" id="vin" accept=".txt,.json,text/plain,application/json" hidden></label></div><p class="mut">錄音只存在這台裝置；開房連線時，才會傳給同一個房間的人。換手機或重裝前，先按「備份」存一份檔案。請本人同意再錄。</p>`, () => { if (S.view === 'home') vHome(); });
+  $('#vout').onclick = backup; $('#vin').onchange = e => e.target.files[0] && restore(e.target.files[0]);
   $('#vadd').onclick = () => { const p = { id: rid(), name: '', av: range(8).find(i => !S.profs.some(q => q.av === i)) ?? 0 }; profDlg(p, '這位家人是誰？', () => { S.profs.push(p); saveProfs(); recDlg(p); }); };
-  $('#dlg').onclick = e => { const t = e.target.closest('[data-t]'), r = e.target.closest('[data-r]'); if (t) sample(S.profs.find(p => p.id === t.dataset.t)); if (r) recDlg(S.profs.find(p => p.id === r.dataset.r)); };
+  $('#dlg').onclick = e => { const t = e.target.closest('[data-t]'), r = e.target.closest('[data-r]'), q = e.target.closest('[data-q]'); if (q) quipDlg(S.profs.find(p => p.id === q.dataset.q)); if (t) sample(S.profs.find(p => p.id === t.dataset.t)); if (r) recDlg(S.profs.find(p => p.id === r.dataset.r)); };
+}
+function quipDlg(p) {
+  const pack = Snd.packs[p.id] ??= {}, q = pack._q ??= {}; let mic = null, on = null; const stop = () => { mic?.stop(); mic = null; on = null; };
+  dlg(`${head((esc(p.name) || '我') + '的口頭禪')}<p class="mut">先打字，再錄音。沒錄的話，會用手機內建的聲音唸出來。每句最多 5 秒。</p><div class="ql">${QUIPS.map(([k, t, ex]) => `<div class="qi" data-k="${k}"><label for="q_${k}">${t}</label><input class="field" id="q_${k}" maxlength="16" placeholder="例如：${ex}" value="${esc(q[k])}" autocomplete="off"><button class="btn s rec">錄</button><button class="btn s ply">聽</button></div>`).join('')}</div><p class="mut">三句喊話會出現在連線牌桌的喊話鈕裡。</p><button class="btn p" data-a="close">好了</button>`, () => { stop(); QUIPS.forEach(([k]) => { if (!q[k]) { delete q[k]; delete pack[k]; } }); saveVoice(p.id); if (S.view === 'home') vHome(); });
+  const draw = () => $('#dlg').querySelectorAll('.qi').forEach(r => { const k = r.dataset.k, b = r.querySelector('.rec'); b.textContent = on === k ? '停' : pack[k] ? '重錄' : '錄'; b.classList.toggle('p', on === k); r.querySelector('.ply').disabled = !q[k]; });
+  const grab = () => QUIPS.forEach(([k]) => q[k] = clean($('#q_' + k).value.trim()).slice(0, 16)); draw();
+  $('#dlg .ql').oninput = () => { grab(); draw(); };
+  $('#dlg .ql').onclick = async e => {
+    const r = e.target.closest('.qi'), k = r?.dataset.k; if (!k) return;
+    if (e.target.closest('.ply') && q[k]) { stop(); const v = Snd.voxOn; Snd.voxOn = true; Snd.say(p, [k]); Snd.voxOn = v; return draw(); }
+    if (!e.target.closest('.rec')) return; if (on) { stop(); return draw(); } if (!q[k]) { r.querySelector('input').focus(); return toast('先打上這句話，再錄音'); }
+    try { on = k; mic = await Snd.listen(f => { pack[k] = Snd.encode(f); stop(); draw(); toast('錄好了，按「聽」試試'); }, null, .9, 5); if (!$('#dlg .ql')) return stop(); toast('請說：' + q[k], 5000); draw(); }
+    catch { stop(); draw(); toast(inClaude ? '允許麥克風後再按一次；手機的 Claude App 不支援錄音' : '麥克風沒有開啟，請在瀏覽器允許使用', 4500); }
+  };
+}
+/* 備份與還原：一個文字檔，裡面有名字、角色、錄音和口頭禪（不含家庭密碼） */
+async function backup() {
+  const ps = S.profs.filter(p => hasPack(p.id)), d = new Date(), z = n => String(n).padStart(2, '0'), name = `ami-voice-${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}.txt`;
+  const file = new File([JSON.stringify({ app: 'ami-boardgame', v: 1, profs: ps, packs: Object.fromEntries(ps.map(p => [p.id, Snd.packs[p.id]])) })], name, { type: 'text/plain' });
+  try { if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: '阿米桌遊社錄音備份' }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  if (inClaude) return toast('在 Claude 裡不能存檔，請用網站版備份', 4000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3e4); toast('備份檔已下載：' + name, 4000);
+}
+function cleanPack(j) { const out = {}; for (const [k] of [...WORDS, ...QUIPS]) if (/^[\w+/=]{20,90000}$/.test(j?.[k] || '')) out[k] = j[k]; const q = {}; for (const [k] of QUIPS) if (typeof j?._q?.[k] === 'string') q[k] = clean(j._q[k]).slice(0, 16); if (Object.values(q).some(Boolean)) out._q = q; return out; }
+async function restore(file) {
+  let j; try { j = JSON.parse(await file.text()); if (j.app !== 'ami-boardgame' || !Array.isArray(j.profs)) throw 0; } catch { return toast('這不是阿米桌遊社的備份檔'); }
+  const blank = !me().name && !hasPack(me().id), got = [];
+  for (const o of j.profs.slice(0, 30)) {
+    const id = String(o.id).replace(/[^\w]/g, '').slice(0, 20), pk = cleanPack(j.packs?.[o.id]); if (!id) continue;
+    let p = S.profs.find(x => x.id === id) || S.profs.find(x => x.name && x.name === o.name); if (!p) { p = okSeat({ id, name: clean(String(o.name || '')), av: o.av }); p = { id, name: p.name, av: p.av }; S.profs.push(p); }
+    const old = Snd.packs[p.id] || {}; Snd.packs[p.id] = { ...old, ...pk, ...(old._q || pk._q ? { _q: { ...old._q, ...pk._q } } : {}) }; saveVoice(p.id); got.push(p);
+  }
+  if (!got.length) return toast('備份檔裡沒有錄音'); saveProfs();
+  if (!blank) { voicesDlg(); return toast(`已還原 ${got.length} 個人的錄音`); }
+  dlg(`<h2>這台手機是誰的？</h2><div class="seats">${got.map(p => `<button class="st" data-me="${p.id}">${av(p.av)}<b>${esc(p.name)}</b></button>`).join('')}</div><button class="btn s" data-me="">都不是，我是新的人</button>`);
+  $('#dlg').querySelectorAll('[data-me]').forEach(b => b.onclick = () => { const p = S.profs.find(x => x.id === b.dataset.me); if (p) { S.profs = [p, ...S.profs.filter(x => x !== p && (x.name || hasPack(x.id)))]; saveProfs(); } closeDlg(); vHome(); toast(`已還原 ${got.length} 個人的錄音`); });
+}
+function installDlg() {
+  if (askInstall) { askInstall.prompt(); askInstall = null; return; } const ua = navigator.userAgent, ios = /iPhone|iPad/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (/Line\//.test(ua)) return dlg(`${head('先換到瀏覽器')}<p>你現在是在 LINE 裡面看。請按下面的按鈕，用手機的瀏覽器打開，再加到主畫面。</p><a class="btn p" href="${esc(location.pathname)}?openExternalBrowser=1">用瀏覽器打開</a>`);
+  dlg(`${head('加到主畫面')}<ol class="rules">${(ios ? ['用 Safari 打開這個網站。', '按「分享」按鈕（方框加向上箭頭）。', '往下找到「加入主畫面」，按「加入」。'] : ['按瀏覽器右上角的「⋮」選單。', '選「加到主畫面」或「安裝應用程式」。', '按「安裝」或「新增」。']).map(x => `<li>${x}</li>`).join('')}</ol><p class="mut">${ios ? '主畫面版和 Safari 的資料是分開的，所以請先加到主畫面，再從主畫面打開來錄音。已經在 Safari 錄好的，按「家人語音」裡的「備份」，再到主畫面版按「還原」。' : '加好之後，從主畫面的圖示打開就可以了。'}</p><p class="mut">之後家人傳邀請連結來，也可以從主畫面打開，直接輸入房號加入。</p>`);
 }
 function sample(p) {
   const h = k => Snd.packs[p.id]?.[k], pick = a => a.filter(h), on = Snd.voxOn; Snd.voxOn = true;
   const r = shuffle(pick(range(13).map(i => 'r' + i)))[0], one = pick(['s', 'f', 'win', 'e0', 'rummi'])[0]; const q = h('pair') && r ? ['pair', r] : r ? [r] : [];
-  Snd.say(p, q); if (one) Snd.say(p, [one]); if (!q.length && !one) Snd.say(p, [Object.keys(Snd.packs[p.id])[0]]); Snd.voxOn = on;
+  Snd.say(p, q); if (one) Snd.say(p, [one]); if (!q.length && !one) Snd.say(p, [WORDS.find(w => h(w[0]))[0]]); Snd.voxOn = on;
 }
 function recDlg(p) {
   const pack = Snd.packs[p.id] ??= {}; let i = Math.max(0, WORDS.findIndex(w => !pack[w[0]])), mic = null;
@@ -903,7 +964,7 @@ function recDlg(p) {
   $('#rplay').onclick = () => { mic?.pause(2); const b = Snd.ac() && Snd.buf(p.id, WORDS[i][0]); if (b) Snd.play([b]); };
   $('#rskip').onclick = () => { i = (i + 1) % WORDS.length; draw(); };
   $('#dlg .wl').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { i = +b.dataset.k; draw(); if (!mic) $('#rplay').click(); } };
-  let sure = 0; $('#rdel').onclick = e => { if (Date.now() - sure > 3000) { sure = Date.now(); e.target.textContent = '再按一次確定刪掉'; return; } Object.keys(pack).forEach(k => delete pack[k]); i = 0; stop(); saveVoice(p.id); e.target.textContent = '全部刪掉'; draw(); toast('已刪掉'); };
+  let sure = 0; $('#rdel').onclick = e => { if (Date.now() - sure > 3000) { sure = Date.now(); e.target.textContent = '再按一次確定刪掉'; return; } WORDS.forEach(([k]) => delete pack[k]); i = 0; stop(); saveVoice(p.id); e.target.textContent = '全部刪掉'; draw(); toast('已刪掉'); };
   $('#rfile').onchange = async e => { const f = e.target.files[0]; if (!f) return; stop(); toast('正在切開錄音…'); try { const seg = await Snd.fromFile(f); if (!seg.length) return toast('這個檔案裡聽不到聲音'); cutDlg(p, seg); } catch { toast('這個檔案打不開，請換成 m4a、mp3 或 wav'); } };
   draw();
 }
@@ -919,8 +980,8 @@ const shared = {};
 function shareVoice() {
   if (!S.net || S.net.local || !S.R) return;
   S.R.seats.forEach(s => {
-    if (s.ai) return; const mine = S.profs.find(p => p.id === s.id && voiceCount(p.id)) || (!voiceCount(s.id) && S.profs.find(p => p.name && p.name === s.name && voiceCount(p.id))); if (!mine) return;
-    const str = JSON.stringify(Snd.packs[mine.id]), h = str.length + '' + str.slice(20, 28).replace(/\W/g, ''), key = S.code + s.id + h; if (shared[key]) return; shared[key] = 1; if (mine.id !== s.id) Snd.packs[s.id] = Snd.packs[mine.id];
+    if (s.ai) return; const mine = S.profs.find(p => p.id === s.id && hasPack(p.id)) || (!hasPack(s.id) && S.profs.find(p => p.name && p.name === s.name && hasPack(p.id))); if (!mine) return;
+    const str = JSON.stringify(Snd.packs[mine.id]), h = str.length + '' + str.slice(20, 28).replace(/\W/g, '') + [...JSON.stringify(Snd.packs[mine.id]._q || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7), key = S.code + s.id + h; if (shared[key]) return; shared[key] = 1; if (mine.id !== s.id) Snd.packs[s.id] = Snd.packs[mine.id];
     const n = Math.ceil(str.length / 6e4); range(n).forEach(i => S.net.put('v', s.id + '_' + i, { h, n, i, d: str.slice(i * 6e4, i * 6e4 + 6e4) }));
   });
 }
@@ -928,7 +989,7 @@ const parts = {};
 function gotVoice(id, o) {
   const pid = id.replace(/_\d+$/, ''); if (S.profs.some(p => p.id === pid) || typeof o?.d !== 'string' || !(o.n <= 20)) return;
   const b = parts[pid]?.h === o.h ? parts[pid] : parts[pid] = { h: o.h, a: [] }; b.a[o.i | 0] = o.d;
-  if (range(o.n).every(i => b.a[i])) try { const j = JSON.parse(b.a.join('')), out = {}; for (const [k] of WORDS) if (/^[\w+/=]{20,60000}$/.test(j[k] || '')) out[k] = j[k]; Snd.packs[pid] = out; } catch { }
+  if (range(o.n).every(i => b.a[i])) try { Snd.packs[pid] = cleanPack(JSON.parse(b.a.join(''))); } catch { }
 }
 
 /* ---- 房間狀態 ---- */
@@ -940,6 +1001,14 @@ const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.over || R.status !
 const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
 const pl = () => ({ id: me().id, name: me().name, av: me().av, off: 0, left: 0, e: S.e || null });
 function commit(R) { R = clone(R); R.seq++; R.by = me().id; R.at = Date.now(); S.net.put('s', '0', R); applyR(R); }
+// 長輩模式：輪到你時跳大字提醒，25 秒沒動作再提醒一次
+function nag(first) {
+  clearTimeout(S.nagT); if (!S.big || S.view !== 'game' || !myTurn() || (S.net.local && humans() > 1)) return; const seq = S.R.seq, s = S.R.seats[S.R.g.turn];
+  const show = () => { if (S.R?.seq !== seq || !myTurn()) return; if ($('#dlg').hidden) { $('#cut').innerHTML = `<div class="yt">${av(s.av, 'h')}<b>輪到你了！</b></div>`; Snd.fx('turn'); if (Snd.voxOn && Snd.ac()) Snd.tail = Snd.tail.then(() => Snd.tts('輪到你了', s.av)); setTimeout(() => $('#cut .yt')?.remove(), 1700); } S.nagT = setTimeout(show, 25e3); };
+  S.nagT = setTimeout(show, first ? 500 : S.R.g.fx ? 1700 : 700);
+}
+const tips = () => { const g = S.R.g, s = mySeat(); if (!S.big || !myTurn() || curtain()) return null; if (S.tip?.R === S.R) return S.tip.v;   // 這一手能出的牌
+  const v = new Set(); if (g.t === 'b2') B2.plays(g.hands[s]).filter(c => B2.legal(g, s, c)).flat().forEach(c => v.add(c)); else if (g.t === 'rk') { const a = RK.ai(g, s, 1); if (a.sets) a.sets.flat().filter(i => g.hands[s].includes(i)).forEach(i => v.add(i)); } else g.p[s].filter(c => CC.moves(g, s, c).size).forEach(c => v.add(c)); S.tip = { R: S.R, v }; return v; };
 function applyR(R) {
   const old = S.R; if (old && (R.seq < old.seq || (R.seq === old.seq && R.by === old.by && old.code === R.code))) return;
   S.R = R; disk.set('last', { t: Date.now(), game: R.game, code: S.net.local ? null : R.code, R: S.net.local ? R : null });
@@ -950,7 +1019,7 @@ function applyR(R) {
     if (S.net.local && R.g.t === 'cc' && !R.seats[R.g.turn].ai) S.vs = R.g.turn;
     if (S.net.local && humans() === 1) S.vs = R.seats.findIndex(s => !s.ai);
     S.view = 'game'; S.d = null; if (!myTurn() || R.g.t !== 'b2') S.sel.clear();
-    vGame(isNew); if (!isNew && old.g.n !== R.g.n) effects(old.g, R.g); schedule();
+    vGame(isNew); if (!isNew && old.g.n !== R.g.n) effects(old.g, R.g); schedule(); nag(isNew);
   }
   shareVoice();
 }
@@ -961,17 +1030,17 @@ function gotP(id, o) {
 }
 const NEXTAV = R => range(8).find(i => !R.seats.some(s => s.av === i)) ?? 0;
 const bot = R => { const a = NEXTAV(R); return { id: 'bot' + rid(), name: CAST[a].name, av: a, ai: 1 }; };
-function hostSync() {   // 房主把新加入的人排進座位
-  const R = S.R; if (!R || S.net.local || R.status !== 'lobby' || !isHost()) return; const N = clone(R), max = GAMES[R.game].max; let ch = false;
-  N.seats = N.seats.filter(s => { const gone = !s.ai && S.P[s.id]?.left; ch ||= gone; return !gone; });
+function mergeSeats(N) {   // 把新加入的人排進座位，沒位子就換掉電腦
+  const max = GAMES[N.game].max; let ch = false; N.seats = N.seats.filter(s => { const gone = !s.ai && S.P[s.id]?.left; ch ||= gone; return !gone; });
   for (const [id, p] of Object.entries(S.P)) {
     if (p.left) continue; const s = N.seats.find(x => x.id === id);
     if (s) { if (s.name !== p.name || s.av !== p.av) { s.name = p.name; s.av = p.av; ch = true; } continue; }
     if (p.off) continue; if (N.seats.length >= max) { const b = N.seats.findLastIndex(x => x.ai); if (b < 0) continue; N.seats.splice(b, 1); }
     N.seats.push({ id, name: p.name, av: p.av }); ch = true; Snd.fx('turn');
   }
-  if (ch) commit(N);
+  return ch;
 }
+function hostSync() { const R = S.R; if (!R || S.net.local || R.status !== 'lobby' || !isHost()) return; const N = clone(R); if (mergeSeats(N)) commit(N); }
 const freshR = (code, seats) => ({ code, game: S.game, opt: { lv: 1, far: false }, status: 'lobby', host: me().id, seats, g: null, seq: 1, by: '', at: Date.now(), round: 0, sc: {} });
 const seatOf = p => ({ id: p.id, name: p.name || CAST[p.av].name, av: p.av });
 function local(kind) {
@@ -993,10 +1062,10 @@ async function enter(code) {
   if (!S.first) { net.close(); throw new Oops(inClaude ? '找不到這個房間，請確認房號' : '找不到這個房間，請確認房號和家庭密碼'); }
   S.net = net; S.code = code; S.link = true; net.put('p', me().id, pl()); applyR(S.first);
 }
-function leaveQuiet() { clearTimeout(S.aiT); if (S.net && !S.net.local) S.net.put('p', me().id, { ...pl(), left: 1 }); S.net?.close(); S.net = null; S.R = null; S.e = null; $('#bub').innerHTML = $('#cut').innerHTML = ''; }
+function leaveQuiet() { clearTimeout(S.aiT); clearTimeout(S.nagT); if (S.net && !S.net.local) S.net.put('p', me().id, { ...pl(), left: 1 }); S.net?.close(); S.net = null; S.R = null; S.e = null; $('#bub').innerHTML = $('#cut').innerHTML = ''; }
 const leave = () => { leaveQuiet(); disk.set('last', null); S.view = 'home'; history.replaceState?.(null, '', '#'); vHome(); };
 function startGame() {
-  const R = clone(S.R), G = GAMES[R.game]; while (R.seats.length < G.min) R.seats.push(bot(R)); R.seats = R.seats.slice(0, G.max);
+  const R = clone(S.R), G = GAMES[R.game]; if (!S.net.local) mergeSeats(R); while (R.seats.length < G.min) R.seats.push(bot(R)); R.seats = R.seats.slice(0, G.max);
   R.g = G.init(R.seats.length, R.opt); R.status = 'play'; R.round++; Snd.fx('place'); commit(R);
 }
 function play(a) {
@@ -1016,7 +1085,7 @@ const botMove = () => { const { R } = S, g = R.g; play(GAMES[R.game].ai(g, g.tur
 function vLobby() {
   const R = S.R, h = isHost(), G = GAMES[R.game], loc = S.net.local, link = !inClaude && location.protocol.startsWith('http') ? location.origin + location.pathname + '?openExternalBrowser=1#r' + R.code + '.' + encodeURIComponent(famNorm(disk.get('fam', ''))) : '';
   const txt = `來玩${G.name}！房號 ${R.code}` + (link ? '\n' + link : '，打開「阿米桌遊社」輸入房號就能加入');
-  app.innerHTML = `<main class="lobby"><div class="bar"><button class="ib" data-a="leave" aria-label="離開">${ic('back')}</button><h2>${loc ? '準備開始' : '等家人加入'}</h2><button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="聲音">${ic('on')}</button></div>
+  app.innerHTML = `<main class="lobby"><div class="bar"><button class="ib" data-a="leave" aria-label="離開">${ic('back')}</button><h2>${loc ? '準備開始' : '等家人加入'}</h2><button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div>
   ${loc ? '' : `<section class="panel" style="text-align:center;display:grid;gap:10px;justify-items:center"><p class="mut">房號</p><div class="code">${esc(R.code)}</div><div class="row" style="justify-content:center"><button class="btn s" data-a="copy" data-v="${esc(txt)}">${ic('copy')}${link ? '複製連結' : '複製房號'}</button><a class="btn s" style="background:#4cd964" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(txt)}">${ic('send')}用 LINE 傳</a></div>${inClaude ? '' : `<p class="mut">家庭密碼：<b style="color:var(--ink);font-size:17px">${esc(disk.get('fam', ''))}</b><br>點連結進來的人不用輸入。連結含密碼，只傳給家人就好。</p>`}</section>`}
   <div class="tabs">${Object.keys(GAMES).map(k => `<button data-a="game" data-v="${k}" style="--c:${GINFO[k].c};--t:${GINFO[k].t}" aria-pressed="${k === R.game}" ${h ? '' : 'disabled'}>${GAMES[k].name}</button>`).join('')}</div>
   <section class="panel" style="display:grid;gap:14px"><div class="row"><h3 class="grow">座位 ${R.seats.length}／${G.max}</h3>${R.game === 'b2' && R.seats.length < 4 ? '<span class="mut">空位開始時由電腦補上</span>' : ''}</div><div class="seats">
@@ -1030,7 +1099,7 @@ function vGame(fresh) {
   const R = S.R, g = R.g, key = R.code + '|' + R.round + '|' + g.t;
   if (fresh || S.skel !== key) {
     S.skel = key; S.ccView = null;
-    app.innerHTML = `<main class="play"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${GAMES[g.t].name}${R.code ? '・' + esc(R.code) : ''}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="聲音">${ic('on')}</button></div><div class="strip" id="strip"></div><div class="${g.t === 'cc' ? 'cc' : 'felt ' + g.t}" id="board"></div><div class="acts" id="acts"></div></main>`;
+    app.innerHTML = `<main class="play"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${GAMES[g.t].name}${R.code ? '・' + esc(R.code) : ''}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div><div class="${g.t === 'cc' ? 'cc' : 'felt ' + g.t}" id="board"></div><div class="acts" id="acts"></div></main>`;
   }
   strip(); board(); acts();
   if (curtain()) setTimeout(() => { if (S.R !== R || !curtain()) return; const s = R.seats[g.turn]; dlg(`<div class="mic"><div style="width:120px">${av(s.av, 'h')}</div><h2>換 ${esc(s.name)} 了</h2><p class="mut">把手機交給 ${esc(s.name)}，其他人先別偷看</p><button class="btn p" data-a="reveal">我是 ${esc(s.name)}，開始</button></div>`); }, fresh ? 0 : g.fx ? 1600 : 450);
@@ -1075,6 +1144,7 @@ function bCC() {
 }
 function dots() {
   const g = S.R.g, k = S.ccView, from = S.sel.size ? [...S.sel][0] : null, d = $('#ccd'); if (!d) return; let h = '';
+  if (from == null) for (const c of tips() || []) { const [x, y] = XY(c, k); h += `<circle class="hint" cx="${x}" cy="${y}" r="14.5" fill="var(--yel)" stroke="${LINE}" stroke-width="1.500"/>`; }
   if (g.last) h += `<path d="M${g.last.path.map(c => XY(c, k)).join('L')}" fill="none" stroke="${PC[g.last.s]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>`;
   if (from != null) { const [x, y] = XY(from, k); h += `<circle cx="${x}" cy="${y}" r="15" fill="var(--yel)" stroke="${LINE}" stroke-width="2.500"/>` + [...CC.moves(g, g.turn, from).keys()].map(c => { const [a, b] = XY(c, k), t = S.hintTo === c; return `<circle class="${t ? 'hint' : ''}" cx="${a}" cy="${b}" r="${t ? 11 : 8.5}" fill="${t ? 'var(--red)' : 'var(--yel)'}" stroke="${LINE}" stroke-width="2.200"/>`; }).join(''); }
   d.innerHTML = h;
@@ -1085,7 +1155,7 @@ function tapCC(e) {
   if (g.p[g.turn].includes(best)) { const same = S.sel.has(best); S.sel.clear(); S.hintTo = null; if (!same) { S.sel.add(best); if (!CC.moves(g, g.turn, best).size) toast('這顆現在不能動'); } Snd.fx('tap'); dots(); acts(); }
   else if (S.sel.size) { const from = [...S.sel][0]; if (CC.moves(g, g.turn, from).has(best)) play({ from, to: best }); else { Snd.fx('bad'); toast('跳不到那裡，黃色圓點才可以'); } }
 }
-const aCC = (mine, who, stuck) => { const s = S.R.seats[S.R.g.turn]; return `<p class="say">${mine ? (S.net.local && humans() > 1 ? '輪到 ' + esc(s.name) + '：' : '輪到你：') + (S.sel.size ? '點黃色圓點放下' : '點一顆棋子') : who}</p><div class="row">${mine ? `<button class="btn s" data-a="hint">${ic('bulb')}提示</button>` : stuck}</div>`; };
+const aCC = (mine, who, stuck) => { const s = S.R.seats[S.R.g.turn]; return `<p class="say">${mine ? (S.net.local && humans() > 1 ? '輪到 ' + esc(s.name) + '：' : '輪到你：') + (S.sel.size ? '點黃色圓點放下' : S.big ? '點發亮的棋子' : '點一顆棋子') : who}</p><div class="row">${mine ? `<button class="btn s" data-a="hint">${ic('bulb')}提示</button>` : stuck}</div>`; };
 
 /* 拉密 */
 const tile = (id, cls = '', tag = 'button') => RK.J(id) ? `<${tag} class="tile kj ${cls}" data-id="${id}" aria-label="鬼牌">${av(id === 104 ? 2 : 7, 'h')}</${tag}>` : `<${tag} class="tile k${RK.col(id)} ${cls}" data-id="${id}" aria-label="${['紅', '藍', '黑', '橘'][RK.col(id)]} ${RK.num(id)}">${RK.num(id)}<svg viewBox="0 0 12 12"><use href="#mk${RK.col(id)}"/></svg></${tag}>`;
@@ -1099,10 +1169,11 @@ function bRK() {
   el.scrollTop = top;
 }
 function aRK(mine, who, stuck) {
-  const g = S.R.g, d = draft(), s = mySeat(), fresh = d.sets.flat().filter(i => d.own.includes(i)), hide = curtain(); let msg = who;
+  const g = S.R.g, d = draft(), s = mySeat(), fresh = d.sets.flat().filter(i => d.own.includes(i)), hide = curtain(), tp = tips(); let msg = who;
   if (mine) { msg = '輪到你'; if (!g.open[s]) { const v = sum(d.sets.filter(x => x.every(i => fresh.includes(i))).map(x => RK.arrange(x)?.val || 0)); msg += v >= 30 ? `：${v} 分，可以破冰了` : `：破冰還差 ${30 - v} 分`; } else msg += fresh.length ? `：這次出 ${fresh.length} 張` : '：選牌，再點要放的位置'; }
+  if (tp && !fresh.length && !S.sel.size) msg = tp.size ? '發亮的牌可以出，按「提示」幫你排好' : '沒有牌可以出，按「抽牌」';
   const inSets = [...S.sel].some(i => fresh.includes(i));
-  return `<p class="say">${msg}</p>${s < 0 || hide ? '' : `<div class="rack" data-drop="hand">${sortRack(d.hand).map(i => tile(i, S.sel.has(i) ? 'sel' : g.last?.got === i && g.last.s === s ? 'new' : '')).join('')}</div>`}
+  return `<p class="say">${msg}</p>${s < 0 || hide ? '' : `<div class="rack" data-drop="hand">${sortRack(d.hand).map(i => tile(i, (S.sel.has(i) ? 'sel' : g.last?.got === i && g.last.s === s ? 'new' : '') + (tp?.has(i) ? ' tip' : ''))).join('')}</div>`}
   <div class="row">${s < 0 || hide ? '' : `<button class="btn s" data-a="sort">${S.sort === 'n' ? '排顏色' : '排數字'}</button>`}${mine ? `<button class="btn s" data-a="hint">${ic('bulb')}提示</button>${inSets ? '<button class="btn s" data-a="put" data-v="hand">收回</button>' : d.undo.length ? `<button class="btn s" data-a="undo">${ic('undo')}復原</button>` : ''}${d.undo.length || fresh.length ? '<button class="btn s p" data-a="done">完成出牌</button>' : `<button class="btn s y" data-a="draw">${g.pool.length ? '抽牌（剩 ' + g.pool.length + '）' : '跳過'}</button>`}` : stuck}</div>`;
 }
 function putTiles(to) {
@@ -1127,28 +1198,30 @@ function bB2() {
   const p = S.pile.slice(-3); el.innerHTML = `<div class="pile">${p.map((x, i) => i < p.length - 1 ? `<div class="fan old" style="--dx:${(x.z - .5) * 150}px;--dy:${i ? -62 : -84}px;--rz:${(x.z - .5) * 34}deg">${x.c.map(c => card(c, '', 'span')).join('')}</div>` : `<div class="fan now">${x.c.map(c => card(c, '', 'span')).join('')}</div>`).join('')}${top ? `<span class="tag">${esc(S.R.seats[top.s].name)}：${kname(top.cards)}</span>` : `<p class="empty" style="color:#fff">${g.first ? '有梅花 3 的人先出' : '新的一輪，任何牌型都可以'}</p>`}</div>`;
 }
 function aB2(mine, who, stuck) {
-  const g = S.R.g, s = mySeat(), h = s >= 0 && !curtain() ? [...g.hands[s]].sort((a, b) => S.sort === 'n' ? a - b : B2.su(a) - B2.su(b) || a - b) : [], cut = innerWidth < 640 && h.length > 7 ? Math.ceil(h.length / 2) : h.length, sel = [...S.sel], k = B2.legal(g, s, sel);
-  const rows = [h.slice(0, cut), h.slice(cut)].filter(r => r.length);
-  return `<p class="say">${mine ? sel.length ? (B2.kind(sel) ? kname(sel) + (k ? '' : g.first && !sel.includes(0) ? '，第一手要有梅花 3' : '，壓不過') : '還不成牌型') : g.top ? '輪到你，壓過它或 PASS' : '輪到你先出' : who}</p>${rows.length ? `<div class="hand">${rows.map(r => `<div class="hrow" style="--n:${Math.max(2, cut)}">${r.map(c => card(c, S.sel.has(c) ? 'sel' : '')).join('')}</div>`).join('')}</div>` : ''}
+  const g = S.R.g, s = mySeat(), h = s >= 0 && !curtain() ? [...g.hands[s]].sort((a, b) => S.sort === 'n' ? a - b : B2.su(a) - B2.su(b) || a - b) : [], per = innerWidth >= 640 ? 13 : S.big ? 5 : 7, cut = Math.ceil(h.length / Math.ceil(h.length / per)) || 1, sel = [...S.sel], k = B2.legal(g, s, sel), tp = tips();
+  const rows = range(Math.ceil(h.length / cut)).map(i => h.slice(i * cut, i * cut + cut));
+  return `<p class="say">${mine ? sel.length ? (B2.kind(sel) ? kname(sel) + (k ? '' : g.first && !sel.includes(0) ? '，第一手要有梅花 3' : '，壓不過') : '還不成牌型') : tp && !tp.size ? '沒有牌壓得過，按 PASS' : g.top ? '輪到你，壓過它或 PASS' : '輪到你先出' : who}</p>${rows.length ? `<div class="hand">${rows.map(r => `<div class="hrow" style="--n:${Math.max(2, cut)}">${r.map(c => card(c, S.sel.has(c) ? 'sel' : tp && !tp.has(c) ? 'no' : '')).join('')}</div>`).join('')}</div>` : ''}
   <div class="row">${s < 0 || !h.length ? '' : `<button class="btn s" data-a="sort">${S.sort === 'n' ? '排花色' : '排點數'}</button>`}${mine ? `<button class="btn s" data-a="hint">${ic('bulb')}提示</button><button class="btn s y" data-a="pass" ${g.top ? '' : 'disabled'}>PASS</button><button class="btn s p" data-a="throw" ${k ? '' : 'disabled'}>出牌</button>` : stuck}</div>`;
 }
 
 /* ---- 演出 ---- */
 function bubble(i, t) { const el = $(`.seat[data-s="${i}"]`); if (!el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bb'; b.textContent = t; b.style.top = r.bottom + 6 + 'px'; $('#bub').append(b); const w = b.offsetWidth / 2 + 6; b.style.left = Math.max(w, Math.min(innerWidth - w, r.left + r.width / 2)) + 'px'; setTimeout(() => b.remove(), 1900); }
 const CUTC = ['#ff9db0', '#6f93f5', '#ffc04d', '#f0a066', '#62c4e0', '#8fa0ee', '#c9a6e8', '#5fd3cb'];
-function cutin(seat, t, mood) { $('#cut').innerHTML = `<div class="cutin" style="--cb:${CUTC[seat.av]}">${av(seat.av, mood)}<b>${esc(t)}</b></div>`; Snd.fx('cut'); setTimeout(() => $('#cut').innerHTML = '', 1500); }
+function cutin(seat, t, mood) { $('#cut').innerHTML = `<div class="cutin" style="--cb:${CUTC[seat.av]}">${av(seat.av, mood)}<b>${esc(t)}</b></div>`; Snd.fx('cut'); setTimeout(() => $('#cut .cutin')?.remove(), 1500); }
 function voiceOf(g) {
-  const l = g.last, big = g.over && g.rank[0] === l.s; if (g.t === 'cc') return g.rank.includes(l.s) && g.fx?.big ? [['home'], g.rank[0] === l.s ? ['win'] : []] : l.path.length > 3 ? [['jump']] : [];
-  if (l.k === 'pass') return [['pass']]; if (g.t === 'rk') return l.k === 'draw' ? [['draw']] : big && !g.hands[l.s].length ? [['rummi'], ['win']] : g.fx?.text.startsWith('破冰') ? [['break']] : [['play']];
-  const k = B2.kind(l.cards), c = l.cards[0], n = g.hands[l.s].length; return [k.k === 1 ? ['u' + B2.su(c), 'r' + B2.rk(c)] : k.k === 2 ? ['pair', 'r' + B2.rk(c)] : [k.k], n === 1 ? ['one'] : n ? [] : ['win']];
+  const l = g.last, big = g.over && g.rank[0] === l.s; if (g.t === 'cc') return g.rank.includes(l.s) && g.fx?.big ? [['home'], g.rank[0] === l.s ? ['win'] : []] : l.path.length > 3 ? [['jump'], l.path.length > 4 ? ['cx'] : []] : [];
+  if (l.k === 'pass') return [['pass']]; if (g.t === 'rk') return l.k === 'draw' ? [['draw']] : big && !g.hands[l.s].length ? [['rummi'], ['win']] : g.fx?.text.startsWith('破冰') ? [['break']] : [['play'], g.fx ? ['cx'] : []];
+  const k = B2.kind(l.cards), c = l.cards[0], n = g.hands[l.s].length; return [k.k === 1 ? ['u' + B2.su(c), 'r' + B2.rk(c)] : k.k === 2 ? ['pair', 'r' + B2.rk(c)] : [k.k], n === 1 ? ['one'] : n ? k.k === 'x' || k.k === 'q' ? ['cx'] : [] : ['win']];
 }
 function effects(old, g) {
   const l = g.last, seat = S.R.seats[l.s]; if (g.t !== 'cc') Snd.fx(l.k === 'play' ? 'place' : 'draw');
   const t = g.t === 'b2' ? (l.k === 'pass' ? 'PASS' : '') : g.t === 'rk' ? (l.k === 'draw' ? '抽一張' : l.k === 'pass' ? '跳過' : '出 ' + l.fresh.length + ' 張') : ''; if (t) bubble(l.s, t);
-  const wait = g.t === 'cc' ? (l.path.length - 1) * 190 : 0; setTimeout(() => { if (g.fx) cutin(seat, g.fx.text, g.fx.big ? 'h' : ''); voiceOf(g).forEach(k => Snd.say(seat, k)); if (g.over) Snd.fx('win'); }, wait);
-  if (myTurn() && !S.net.local) { setTimeout(() => Snd.fx('turn'), wait + 500); try { navigator.vibrate?.(60); } catch { } }
+  const wait = g.t === 'cc' ? (l.path.length - 1) * 190 : 0; setTimeout(() => { if (g.fx) cutin(seat, g.fx.text, g.fx.big ? 'h' : ''); 
+    voiceOf(g).forEach(k => { const c = k[0] === 'win' && quip(seat.id, 'cw') ? 'cw' : k[0]; if (c?.[0] === 'c' && quip(seat.id, c)) { Snd.say(seat, [c]); setTimeout(() => bubble(l.s, quip(seat.id, c)), 500); } else Snd.say(seat, k); });
+    if (g.over) { Snd.fx('win'); const z = g.rank.at(-1), t = quip(S.R.seats[z]?.id, 'cl'); if (t && z !== l.s) { Snd.say(S.R.seats[z], ['cl']); setTimeout(() => bubble(z, t), 1200); } } }, wait);
+  if (myTurn() && !S.net.local) { if (!S.big) setTimeout(() => Snd.fx('turn'), wait + 500); try { navigator.vibrate?.(60); } catch { } }
 }
-function emote(id, i) { const k = S.R?.seats.findIndex(s => s.id === id), t = EMO[i | 0]; if (k >= 0 && t) { if (S.view === 'game') bubble(k, t + '！'); else toast(S.R.seats[k].name + '：' + t); Snd.say(S.R.seats[k], ['e' + (i | 0)]); } }
+function emote(id, i) { const k = S.R?.seats.findIndex(s => s.id === id), c = /^c[123]$/.test(i), t = c ? quip(id, i) : EMO[i | 0] ? EMO[i | 0] + '！' : ''; if (k >= 0 && t) { if (S.view === 'game') bubble(k, t); else toast(S.R.seats[k].name + '：' + t); Snd.say(S.R.seats[k], [c ? i : 'e' + (i | 0)]); } }
 function vEnd() {
   const R = S.R, g = R.g, h = isHost(), many = R.round > 1; Snd.fx('win');
   dlg(`<h2 style="text-align:center">${esc(R.seats[g.rank[0]].name)} 獲勝！</h2><div class="res">${g.rank.map((i, n) => `<div>${av(R.seats[i].av, n === 0 ? 'h' : n === g.rank.length - 1 ? 's' : '')}<span class="nm">${esc(R.seats[i].name)}</span><em>${g.pts[i] > 0 ? '+' : ''}${+g.pts[i]}${many ? `<small>累計 ${+R.sc[R.seats[i].id] || 0}</small>` : ''}</em></div>`).join('')}</div>${h ? `<button class="btn p" data-a="again">再來一局</button><div class="row" style="justify-content:center"><button class="btn s" data-a="tolobby">換遊戲或換人</button><button class="btn s" data-a="close">看牌桌</button></div>` : `<p class="say">等房主開下一局…</p><button class="btn s" data-a="close">看牌桌</button>`}`);
@@ -1160,6 +1233,7 @@ const lob = f => { const R = clone(S.R); f(R); commit(R); };
 const A = {
   pick(v) { S.game = v; disk.set('game', v); vHome(); }, host: () => named(() => famReady(host)), fam: () => famDlg(), join: () => named(() => joinDlg()), hot: () => named(() => local('hot')), solo: () => named(() => local('solo')),
   prof: () => profDlg(me(), '你的角色', vHome), voices: voicesDlg, rules: () => rulesDlg(S.R?.game || S.game), sound: soundDlg, close: closeDlg,
+  install: installDlg, big() { S.big = !S.big; S.tip = null; disk.set('big', S.big); document.body.classList.toggle('big', S.big); soundDlg(); if (S.view === 'game') { vGame(); if (S.R.g.t === 'cc') dots(); } },
   sfx() { Snd.sfxOn = !Snd.sfxOn; disk.set('sfx', Snd.sfxOn); soundDlg(); }, vox() { Snd.voxOn = !Snd.voxOn; disk.set('vox', Snd.voxOn); if (!Snd.voxOn) window.speechSynthesis?.cancel(); soundDlg(); },
   async resume() { const l = disk.get('last'); if (l.R) { S.net = { local: true, put() { }, close() { }, ok: () => true }; S.P = {}; S.R = null; applyR(l.R); } else { toast('正在回到房間…', 8000); try { await enter(l.code); $('#toast').hidden = true; } catch (e) { toast(e instanceof Oops ? e.message : '連線失敗，請再試一次'); disk.set('last', null); vHome(); } } },
   leave, askleave: () => dlg(`<h2>要離開這局嗎？</h2><p>${S.net.local ? '這局會結束。' : '電腦會先幫你代打，你可以再用房號回來。'}</p><div class="row"><button class="btn p" data-a="leave">離開</button><button class="btn" data-a="close">繼續玩</button></div>`),
@@ -1170,8 +1244,8 @@ const A = {
   seatname: v => { const s = S.R.seats[+v]; let p = S.profs.find(q => q.id === s.id); const isNew = !p; p ??= { id: rid(), name: s.name, av: s.av }; profDlg(p, '換名字和角色', () => { if (isNew) { S.profs.push(p); saveProfs(); } lob(R => R.seats[+v] = seatOf(p)); }); },
   lv: () => lob(R => R.opt.lv = R.opt.lv ? 0 : 1), far: () => lob(R => R.opt.far = !R.opt.far), start: startGame,
   reveal() { S.vs = S.R.g.turn; S.d = null; S.sel.clear(); closeDlg(); vGame(); }, sub: () => botMove(), end: vEnd, again() { closeDlg(); startGame(); }, tolobby() { closeDlg(); lob(R => { R.status = 'lobby'; R.g = null; }); },
-  emo: () => dlg(`${head('喊一聲')}<div class="emos">${EMO.map((t, i) => `<button class="btn" data-a="shout" data-v="${i}">${t}！</button>`).join('')}</div>`),
-  shout(v) { closeDlg(); S.e = { i: +v, k: Date.now() }; S.net.put('p', me().id, pl()); emote(me().id, +v); },
+  emo: () => dlg(`${head('喊一聲')}<div class="emos">${EMO.map((t, i) => `<button class="btn" data-a="shout" data-v="${i}">${t}！</button>`).join('')}${['c1', 'c2', 'c3'].filter(k => quip(me().id, k)).map(k => `<button class="btn y" data-a="shout" data-v="${k}">${esc(quip(me().id, k))}</button>`).join('')}</div>${['c1', 'c2', 'c3'].some(k => quip(me().id, k)) ? '' : '<button class="btn s" data-a="myquip">加自己的口頭禪</button>'}`), myquip: () => quipDlg(me()),
+  shout(v) { closeDlg(); v = v[0] === 'c' ? v : +v; S.e = { i: v, k: Date.now() }; S.net.put('p', me().id, pl()); emote(me().id, v); },
   sort() { S.sort = S.sort === 'n' ? 'c' : 'n'; acts(); }, put: putTiles, draw: () => play({ draw: 1 }), done: () => play({ sets: draft().sets }), pass: () => play({ pass: 1 }), throw: () => play({ cards: [...S.sel] }),
   undo() { const d = draft(), p = d.undo.pop(); if (p) Object.assign(d, p); S.sel.clear(); bRK(); acts(); },
   hint() {
