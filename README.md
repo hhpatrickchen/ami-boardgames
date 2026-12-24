@@ -21,11 +21,14 @@
 | `src/minis2.js` | 修仙和末日的八種關卡（斬擊、挑水、法陣、拆招、摸黑、躲探照燈、收納、接電路） |
 | `src/aidrama.js`、`src/aiui.js` | AI短劇的劇本、規則和畫面；劇情是寫好的分支，不會呼叫 AI |
 | `src/ladder.js` | 天梯計分 |
-| `src/art.js`、`src/scenes.js` | 角色和場景圖 |
+| `src/ink.js` | 昭和漫畫風的畫具：毛筆線、網點、集中線、表情零件；`inkify()` 會把等寬描邊換成毛筆線 |
+| `src/art.js`、`src/foes.js`、`src/scenes.js` | 家人角色、反派和配角、場景，全部是程式畫的原創圖 |
+| `src/brush.woff2`、`src/brush.txt` | 標題字型和它收的字。加了新標題要重跑 `tools/brushfont.py`，沒收的字會自動改用一般字 |
 | `src/voice.js` | 家人語音、口頭禪、照片；中繼站網址也在這裡 |
 | `src/net.js` | 連線和加密 |
 | `src/app.js` | 主畫面、房間和牌桌 |
 | `tests/` | 自動測試 |
+| `licenses/` | 標題字型 Reggae One 的授權（SIL OFL 1.1）；「桌」等缺字是用它的筆畫拼的，改名為 AmiBrush |
 
 ## 修改和上線
 

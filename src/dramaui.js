@@ -35,13 +35,16 @@ function drSend(i, v) { const s = S.R.seats[i], o = { k: drKey(), ...v }; S.A[s.
 function drStop() { D.id++; D.mode = ''; D.key = ''; clearTimeout(D.t); clearInterval(D.iv); D.tap = null; try { speechSynthesis.cancel(); } catch { } }
 
 /* ---- 演出 ---- */
+// 海報標題只在詞的中間斷行
+const brk = t => ['烤肉被駁回|一百次', '重生|一九九六', '我家掃地的|是戰神', '聖誕禮物|失蹤案', '全宗門|最廢的我', '末日|第一百天', '顧總的人生，|是我們寫的'].find(x => x.replace('|', '') === t)?.replace('|', '<wbr>') || t;
 const drN = i => esc(S.R.seats[i]?.name || ''), drA = () => S.R.g.lead[S.R.g.ep % S.R.seats.length], drB = () => S.R.g.lead[(S.R.g.ep + 1) % S.R.seats.length];
 const fillT = (t, x = {}) => t.replace(/\{(\w+)\}/g, (_, k) => ({ A: drN(drA()), B: drN(drB()), Aj: PERSONA[S.R.seats[drA()].av].job, M: drN(S.R.g.mole), N: S.R.seats.length, P: S.R.seats.slice(0, 3).map((_, i) => drN(i)).join('、') + (S.R.seats.length > 3 ? '，還有其他人' : ''), K: S.R.g.bug, ...x })[k] ?? '');
 function actor(w, mood) {
   if (ROLE[w]) return `<svg viewBox="0 0 120 120"><use href="#np${ROLE[w].np}${mood === 's' ? 's' : ''}"/></svg>`;
   if (w === 'V') return `<svg viewBox="0 0 120 120"><use href="#np${SCRIPTS[S.R.g.sc].foe}${mood === 's' ? 's' : ''}"/></svg>`;
   const s = S.R.seats[w], f = s.ai ? '' : photo(s, mood ? 'x' : 'f'), c = CAST[s.av]; if (!f) return `<svg viewBox="0 0 120 120"><use href="#av${s.av}${mood}"/></svg>`;
-  return `<svg viewBox="0 0 120 120"><path d="M12 124C13 104 38 96 60 96C82 96 107 104 108 124Z" fill="${c.cloth}" stroke="${LINE}" stroke-width="2.600"/><path d="M44 97L60 116L76 97Z" fill="${c.trim}" stroke="${LINE}" stroke-width="2.200"/><ellipse cx="60" cy="54" rx="43" ry="51" fill="#fff" stroke="${LINE}" stroke-width="2.800"/><clipPath id="oc${w}"><ellipse cx="60" cy="54" rx="39" ry="47"/></clipPath><image href="data:image/jpeg;base64,${f}" x="13" y="7" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc${w})"/></svg>`;
+  inkSeed = 41 + w * 13; const BODY = 'M10 124C12 106 36 98 60 97C84 98 108 105 111 124Z', NECK = 'M44 99L61 117L77 98L70 94H51Z', RING = 'M18 55C17 24 38 3 61 3C86 4 103 26 102 56C101 86 83 106 60 106C37 105 19 85 18 55Z';
+  return `<svg viewBox="0 0 120 120">${offReg(fl(BODY, c.cloth) + fl(NECK, c.trim))}${ink('M10 124C12 106 36 98 60 97C84 98 108 105 111 124', 3.4, .6, .6)}${ink('M44 99L61 117L77 98', 2.6)}${fl(RING, '#fffaf0')}<clipPath id="oc${w}"><ellipse cx="60" cy="54.500" rx="38" ry="47.500"/></clipPath><image href="data:image/jpeg;base64,${f}" x="11" y="6" width="98" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc${w})" style="filter:contrast(1.08) sepia(.16)"/>${ink(RING, 3.6)}</svg>`;
 }
 function drSay(t, a) { if (!Snd.voxOn) return Promise.resolve(); try { speechSynthesis.cancel(); } catch { } return Snd.tts(t.replace(/[「」『』]/g, ''), a, 900 + t.length * 230, 1); }
 function dmk() {
@@ -83,7 +86,7 @@ async function drEnter() {
   const R = S.R, g = R.g, sc = SCRIPTS[g.sc], ep = DR.epOf(g), id = D.id, old = !S.net.local && Date.now() - g.at > 3e4, say = (h) => D.id === id && h();
   $('#ept').innerHTML = g.ph === 'cast' ? '' : g.ph === 'accuse' || g.ph === 'end' ? `大結局<b>${g.ph === 'end' ? '真相大白' : '誰是內鬼？'}</b>` : `第 ${g.ep + 1} 集<b>${ep.t}</b>`;
   if (g.ph === 'cast') {
-    drSet(sc.eps[0].bg); D.mode = 'story'; ov(`<div class="poster"><small>${sc.tag}</small><h1>${sc.title}</h1><p>${sc.log}</p><div class="who">${R.seats.map(s => pav(s)).join('')}</div><span>領銜主演　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
+    drSet(sc.eps[0].bg); D.mode = 'story'; ov(`<div class="poster"><small>${sc.tag}</small><h1 class="${brush(sc.title)}">${brk(sc.title)}</h1><p>${sc.log}</p><div class="who">${R.seats.map(s => pav(s)).join('')}</div><span>領銜主演　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
     await Promise.race([Promise.all([sleep(3600), drSay(sc.title + '。' + sc.log, 8)]), new Promise(r => D.tap = r)]); return say(drTurns);
   }
   if (g.ph === 'ep') { drSet(ep.bg); if (!old && !await drStory(ep.a)) return; return say(drTurns); }
@@ -226,7 +229,7 @@ const MG = {
   },
   // 記順序
   async echo(f, o) {
-    f.innerHTML = `<div class="ec">${range(4).map(k => `<button style="--k:${['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c'][k]}" data-n="${k}">${av([0, 1, 3, 7][k])}</button>`).join('')}</div>`; const B = [...f.querySelectorAll('button')], N = [523, 659, 784, 988], seq = []; let best = 0; const lit = async (k, ms) => { B[k].classList.add('lit'); Snd.tone(N[k], 0, .22); await sleep(ms); B[k].classList.remove('lit'); }, from = o.big ? 2 : 3, to = o.big ? 5 : 7;
+    f.innerHTML = `<div class="ec">${range(4).map(k => `<button style="--k:${['#d6402b', '#25628f', '#e0a11d', '#3f7a63'][k]}" data-n="${k}">${av([0, 1, 3, 7][k])}</button>`).join('')}</div>`; const B = [...f.querySelectorAll('button')], N = [523, 659, 784, 988], seq = []; let best = 0; const lit = async (k, ms) => { B[k].classList.add('lit'); Snd.tone(N[k], 0, .22); await sleep(ms); B[k].classList.remove('lit'); }, from = o.big ? 2 : 3, to = o.big ? 5 : 7;
     while (seq.length < from - 1) seq.push(Math.random() * 4 | 0);
     for (let len = from; len <= to; len++) {
       seq.push(Math.random() * 4 | 0); MG.hud('看好順序'); await sleep(600); for (const k of seq) { if (D.id !== o.id) return 0; await lit(k, o.big ? 620 : 430); await sleep(130); }
@@ -251,7 +254,7 @@ const MG = {
   },
   // 盯住杯子
   async cup(f, o) {
-    const N = 4, W = 33.33; let ok = 0; f.innerHTML = `<div class="cups"><em>${o.ep.ball}</em>${range(3).map(k => `<button data-k="${k}"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 8H80L94 102H6Z" fill="${['#ff5a4e', '#ff5a4e', '#ff5a4e'][k]}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/><path d="M12 78H88" stroke="#ffd23f" stroke-width="9"/><path d="M30 20L24 66" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></svg></button>`).join('')}</div>`;
+    const N = 4, W = 33.33; let ok = 0; f.innerHTML = `<div class="cups"><em>${o.ep.ball}</em>${range(3).map(k => `<button data-k="${k}"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 8H80L94 102H6Z" fill="${['#d6402b', '#d6402b', '#d6402b'][k]}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/><path d="M12 78H88" stroke="#f0b32e" stroke-width="9"/><path d="M30 20L24 66" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".6"/></svg></button>`).join('')}</div>`;
     const B = [...f.querySelectorAll('button')], em = f.querySelector('em'), pos = [0, 1, 2], put = () => B.forEach((b, k) => b.style.left = pos[k] * W + '%'), show = k => { em.style.left = pos[k] * W + '%'; em.style.opacity = 1; B[k].classList.add('up'); }, hide = async k => { B[k].classList.remove('up'); await sleep(240); em.style.opacity = 0; }; put();
     for (let r = 0; r < N; r++) {
       const ball = Math.random() * 3 | 0, ms = o.big ? 640 - r * 50 : [430, 340, 270, 215][r], sw = (o.big ? 3 : 5) + r; MG.hud(`第 ${r + 1} 次，看好了`); show(ball); await sleep(900); if (D.id !== o.id) return 0; await hide(ball); let lp = -1;
@@ -262,7 +265,7 @@ const MG = {
   // 擦灰塵：手電筒照過來就要停手
   async wipe(f, o) {
     f.innerHTML = `<div class="wp"><div class="ppr">${o.ep.under.map((x, i) => `<${i ? 'p' : 'h4'}>${x}</${i ? 'p' : 'h4'}>`).join('')}</div><canvas></canvas><s></s></div>`; const c = f.querySelector('canvas'), box = f.firstChild, W = c.width = c.clientWidth, H = c.height = c.clientHeight, x = c.getContext('2d'), r = W * (o.big ? .125 : .085), GX = 16, GY = 20, done = new Set(); let last = null, st = 0, at = 1.6 + Math.random(), now = 0, hit = 0, cut = false;
-    const dust = (n, a) => { x.globalCompositeOperation = 'source-over'; range(n).forEach(() => { x.fillStyle = ['#95867b', '#6a5d56', '#8a7b70', '#a3958a'][Math.random() * 4 | 0]; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, a + Math.random() * 13, 0, 7); x.fill(); }); x.globalCompositeOperation = 'destination-out'; }; x.fillStyle = '#7d6f66'; x.fillRect(0, 0, W, H); dust(260, 2); x.lineCap = 'round'; x.lineWidth = r * 2;
+    const dust = (n, a) => { x.globalCompositeOperation = 'source-over'; range(n).forEach(() => { x.fillStyle = ['#897767', '#6a5d51', '#8a7969', '#988574'][Math.random() * 4 | 0]; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, a + Math.random() * 13, 0, 7); x.fill(); }); x.globalCompositeOperation = 'destination-out'; }; x.fillStyle = '#7d6e60'; x.fillRect(0, 0, W, H); dust(260, 2); x.lineCap = 'round'; x.lineWidth = r * 2;
     const pt = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; }, pct = () => done.size / GX / GY / .93, rub = p => {
       if (cut) return; if (st === 2 && now > at - (o.big ? 1.1 : 1.35) + .3) { hit++; cut = true; last = null; box.classList.add('bz'); Snd.fx('bad'); MG.hud('被照到了！'); return; }
       const q = last || p; x.beginPath(); x.moveTo(...q); x.lineTo(p[0] + .01, p[1]); x.stroke(); const m = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / (r * .5)) || 1; for (let i = 0; i <= m; i++) { const X = q[0] + (p[0] - q[0]) * i / m, Y = q[1] + (p[1] - q[1]) * i / m; for (let gx = 0; gx < GX; gx++) for (let gy = 0; gy < GY; gy++) if (Math.hypot((gx + .5) / GX * W - X, (gy + .5) / GY * H - Y) < r) done.add(gx * GY + gy); } last = p; if (!st) MG.hud(`擦了 ${Math.min(100, Math.round(pct() * 100))}%`); };
@@ -271,7 +274,7 @@ const MG = {
   },
   // 控制火候
   async heat(f, o) {
-    const h = o.big ? .2 : .13, sec = 15; let v = .3, vel = 0, on = false, inn = 0, tot = 0, sp = o.big ? .6 : 1.1; f.innerHTML = `<div class="ht"><div class="ga"><u></u><i></i></div><div class="pot"><svg viewBox="0 0 200 210" aria-hidden="true"><g class="stm"><path d="M70 40q-14-16 0-32M100 34q-14-16 0-32M130 40q-14-16 0-32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><path d="M30 62H170V112Q170 146 136 146H64Q30 146 30 112Z" fill="#5b6472" stroke="${LINE}" stroke-width="6"/><path d="M22 62H178" stroke="${LINE}" stroke-width="12" stroke-linecap="round"/><path d="M30 84H8M170 84H192" stroke="${LINE}" stroke-width="10" stroke-linecap="round"/><g class="fl"><path d="M100 206C64 206 62 178 82 156C84 170 92 168 96 150C116 164 138 178 128 196Q122 206 100 206Z" fill="#ff5a4e" stroke="${LINE}" stroke-width="5"/><path d="M101 202C86 202 86 188 97 176C108 184 116 194 110 200Z" fill="#ffd23f"/></g></svg><b>按住加火</b></div></div>`;
+    const h = o.big ? .2 : .13, sec = 15; let v = .3, vel = 0, on = false, inn = 0, tot = 0, sp = o.big ? .6 : 1.1; f.innerHTML = `<div class="ht"><div class="ga"><u></u><i></i></div><div class="pot"><svg viewBox="0 0 200 210" aria-hidden="true"><g class="stm"><path d="M70 40q-14-16 0-32M100 34q-14-16 0-32M130 40q-14-16 0-32" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/></g><path d="M30 62H170V112Q170 146 136 146H64Q30 146 30 112Z" fill="#5b676b" stroke="${LINE}" stroke-width="6"/><path d="M22 62H178" stroke="${LINE}" stroke-width="12" stroke-linecap="round"/><path d="M30 84H8M170 84H192" stroke="${LINE}" stroke-width="10" stroke-linecap="round"/><g class="fl"><path d="M100 206C64 206 62 178 82 156C84 170 92 168 96 150C116 164 138 178 128 196Q122 206 100 206Z" fill="#d6402b" stroke="${LINE}" stroke-width="5"/><path d="M101 202C86 202 86 188 97 176C108 184 116 194 110 200Z" fill="#f0b32e"/></g></svg><b>按住加火</b></div></div>`;
     const u = f.querySelector('u'), m = f.querySelector('.ga i'), w = f.querySelector('.ht'); w.onpointerdown = e => { e.preventDefault(); on = true; try { w.setPointerCapture(e.pointerId); } catch { } }; w.onpointerup = w.onpointercancel = () => on = false; let ph = Math.random() * 6;
     await MG.run(sec, o, (t, dt) => { vel += (on ? 1.9 : -1.7) * dt; vel = Math.max(-.62, Math.min(.62, vel)); v += vel * dt; if (v < 0 || v > 1) { v = Math.max(0, Math.min(1, v)); vel = 0; } const c = .5 + .22 * Math.sin(ph + t * .8 * sp) + .1 * Math.sin(ph * 2 + t * 1.9 * sp), good = Math.abs(v - c) < h; if (t > 1.5) { tot += dt; if (good) inn += dt; } u.style.bottom = (c - h) * 100 + '%'; u.style.height = h * 200 + '%'; m.style.bottom = v * 100 + '%'; w.className = 'ht ' + (good ? 'ok' : v > c ? 'hot' : 'cold') + (on ? ' on' : ''); MG.hud(good ? '剛剛好！' : v > c ? '太大了，放開！' : '太小了，按住！'); }); return inn / Math.max(.1, tot) / .85 * 100;
   },

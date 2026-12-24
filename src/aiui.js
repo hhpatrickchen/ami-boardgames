@@ -14,7 +14,7 @@ async function aiEnter() {
   $('#ept').innerHTML = g.ph === 'cast' ? '' : g.ph === 'end' ? `大結局<b>${AIS.end[g.fin.k][g.fin.ok ? 0 : 1].t}</b>` : `第 ${g.ep + 1} 集<b>${sc.t}</b>`;
   if (g.ph === 'show') aiOld(); else aiMets();
   if (g.ph === 'cast') {
-    drSet('gu'); D.mode = 'story'; ov(`<div class="poster ai"><div class="gs">${actor('G')}</div><small>${AIS.tag}</small><h1>${AIS.title}</h1><p>${AIS.log}</p><span>編劇　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
+    drSet('gu'); D.mode = 'story'; ov(`<div class="poster ai"><div class="gs">${actor('G')}</div><small>${AIS.tag}</small><h1 class="${brush(AIS.title)}">${brk(AIS.title)}</h1><p>${AIS.log}</p><span>編劇　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
     await Promise.race([Promise.all([sleep(3800), drSay(AIS.title + '。' + AIS.log, 8)]), new Promise(r => D.tap = r)]); return go();
   }
   if (g.ph === 'vote') { drSet(sc.bg); if (!old && !await drStory(sc.a)) return; return go(); }
