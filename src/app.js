@@ -103,7 +103,7 @@ const RULES = {
   cc: ['把自己的 10 顆棋子全部搬到正對面的角落，最先完成的人贏。', '一次走一顆：可以走到旁邊的空格，也可以跳過緊鄰的一顆棋子（自己或別人的都行）。', '跳完還能繼續跳，就可以一路連跳。', '不能停在別人的角落，但可以跳過去。', '開啟「超級跳」後，中間隔一樣多的空格也能跳。', '有人先完成時，如果把你的棋子關在你家裡出不來，那顆會跟他還在外面的棋子換位。'],
   rk: ['每人 14 張牌，最先把手牌出完的人贏。', '同數字不同顏色 3～4 張，或同顏色連號 3 張以上，就是一組。', '第一次出牌要只用手牌湊滿 30 分（破冰），之後就能拆桌上的牌重新組合。', '每回合最後，桌上每一組都要成立。沒牌可出就抽一張，換下一位。', '鬼牌可以當任何一張；留在手上算 30 分。', '操作：點牌選起來，再點「＋」放過去，也可以直接拖。'],
   mj: ['四個人玩，每人 16 張。輪到你就摸一張、打一張，先湊成五組加一對（眼睛）就胡牌。', '一組可以是同花色連號三張（順子），或一模一樣三張（刻子）。字牌不能組順子。', '別人打出的牌：下家可以「吃」成順子，任何人都可以「碰」成刻子、「槓」四張，湊滿就能「胡」。先後順序是胡、碰槓、吃。', '別人打的牌讓你胡，只有他付分數；自己摸到叫「自摸」，三家都要付。同一張牌可以好幾家一起胡。', '摸到花牌會自動亮出來，再補一張。', '分數是底 30，每一台加 10。常見的台：門清 1、自摸 1（門清自摸 3）、獨聽 1、紅中發財白板各 1、門風圈風各 1、正花 1、平胡 2、三暗刻 2、碰碰胡 4、混一色 4、清一色 8。', '莊家多算 1 台，每連莊一次再加 2 台。莊家胡牌或流局就連莊。牌山剩 16 張還沒人胡就是流局。', '打一圈是四個人都當過莊才結束。台數各家習慣不同，這裡用台灣常見的算法。'],
-  b2: ['點數大小：2 最大，接著 A、K、Q…到 3 最小。花色：黑桃 > 紅心 > 方塊 > 梅花。', '拿到梅花 3 的人先出，第一手要包含梅花 3。', '牌型：單張、對子、順子、葫蘆、鐵支、同花順。要跟桌上同牌型，而且更大。', '鐵支和同花順可以壓任何牌型；同花順大過鐵支。', '順子最大是 2-3-4-5-6，再來是 10-J-Q-K-A，最小是 A-2-3-4-5。', 'PASS 之後，輪回來還是可以出。連續三家 PASS，最後出牌的人重新出。', '計分：剩幾張扣幾分，10 張以上兩倍，一張都沒出三倍，全部給贏家。'],
+  b2: ['點數大小：2 最大，接著 A、K、Q…到 3 最小。花色：黑桃 > 紅心 > 方塊 > 梅花。', '拿到梅花 3 的人先出，第一手要包含梅花 3。', '牌型：單張、對子、順子、葫蘆、鐵支、同花順。要跟桌上同牌型，而且更大。', '鐵支和同花順可以壓任何牌型；同花順大過鐵支。', '順子最大是 2-3-4-5-6，再來是 10-J-Q-K-A，最小是 A-2-3-4-5。', '這一輪 PASS 過就不能再出，要等這一輪結束。其他三家都 PASS 後，最後出牌的人重新出，大家又可以一起玩。', '計分：剩幾張扣幾分，10 張以上兩倍，一張都沒出三倍，全部給贏家。'],
 };
 const rulesDlg = g => dlg(`${head(GAMES[g].name + '怎麼玩')}<ol class="rules">${RULES[g].map(x => `<li>${x}</li>`).join('')}</ol>`);
 const sw = (a, on, t, sub = '') => `<button class="sw" data-a="${a}" aria-pressed="${!!on}"><span>${t}${sub ? `<br><span class="mut">${sub}</span>` : ''}</span><i></i></button>`;
@@ -410,7 +410,7 @@ function vGame(fresh) {
 function strip() {
   const el = $('#strip'), R = S.R, g = R?.g; if (!el || !g) return; if (g.t === 'mj') return $('#board').innerHTML ? bMJ() : 0; const m = mySeat();
   el.innerHTML = R.seats.map((s, i) => { const n = g.t === 'dr' ? g.pt[i] + ' 萬' : g.t === 'cc' ? CC.inGoal(g, i) + '／10' : g.hands[i].length + ' 張', hot = g.t === 'b2' && g.hands[i].length <= 2; const p = S.P[s.id], rank = g.rank?.indexOf(i) ?? -1;
-    return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : away(s.id) ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
+    return `<div class="seat ${g.t === 'b2' && B2.isOut(g, i) ? 'out' : ''} ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : away(s.id) ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
 }
 const board = () => ({ cc: bCC, rk: bRK, b2: bB2, mj: bMJ })[S.R.g.t]();
 function acts() {
@@ -507,7 +507,7 @@ function bB2() {
 function aB2(mine, who, stuck) {
   const g = S.R.g, s = mySeat(), h = s >= 0 && !curtain() ? [...g.hands[s]].sort((a, b) => S.sort === 'n' ? a - b : B2.su(a) - B2.su(b) || a - b) : [], per = innerWidth >= 640 ? 13 : S.big ? 5 : 7, cut = Math.ceil(h.length / Math.ceil(h.length / per)) || 1, sel = [...S.sel], k = B2.legal(g, s, sel), tp = tips();
   const rows = range(Math.ceil(h.length / cut)).map(i => h.slice(i * cut, i * cut + cut));
-  return `<p class="say">${mine ? sel.length ? (B2.kind(sel) ? kname(sel) + (k ? '' : g.first && !sel.includes(0) ? '，第一手要有梅花 3' : '，壓不過') : '還不成牌型') : tp && !tp.size ? '沒有牌壓得過，按 PASS' : g.top ? '輪到你，壓過它或 PASS' : '輪到你先出' : who}</p>${rows.length ? `<div class="hand">${rows.map(r => `<div class="hrow" style="--n:${Math.max(2, cut)}">${r.map(c => card(c, S.sel.has(c) ? 'sel' : tp && !tp.has(c) ? 'no' : '')).join('')}</div>`).join('')}</div>` : ''}
+  return `<p class="say">${mine ? sel.length ? (B2.kind(sel) ? kname(sel) + (k ? '' : g.first && !sel.includes(0) ? '，第一手要有梅花 3' : '，壓不過') : '還不成牌型') : tp && !tp.size ? '沒有牌壓得過，按 PASS' : g.top ? '壓過它，或 PASS（這輪就不能再出）' : '輪到你先出' : who}</p>${rows.length ? `<div class="hand">${rows.map(r => `<div class="hrow" style="--n:${Math.max(2, cut)}">${r.map(c => card(c, S.sel.has(c) ? 'sel' : tp && !tp.has(c) ? 'no' : '')).join('')}</div>`).join('')}</div>` : ''}
   <div class="row">${s < 0 || !h.length ? '' : `<button class="btn s" data-a="sort">${S.sort === 'n' ? '排花色' : '排點數'}</button>`}${mine ? `<button class="btn s" data-a="hint">${ic('bulb')}提示</button><button class="btn s y" data-a="pass" ${g.top ? '' : 'disabled'}>PASS</button><button class="btn s p" data-a="throw" ${k ? '' : 'disabled'}>出牌</button>` : stuck}</div>`;
 }
 

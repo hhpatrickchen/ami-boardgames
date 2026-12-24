@@ -378,18 +378,20 @@ const B2 = (() => {
     const d = shuffle(range(52)), hs = range(4).map(i => d.slice(i * 13, i * 13 + 13).sort((a, b) => a - b));
     return { t: 'b2', n: 0, hands: hs, turn: hs.findIndex(h => h.includes(0)), first: true, top: null, pass: 0, shown: [null, null, null, null], over: false, last: null, fx: null };
   }
+  // 這一輪 PASS 過就出局，等這一輪結束才能再出
+  const isOut = (g, i) => !!g.top && g.shown[i] === 'pass';
   function act(g0, s, a) {
-    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null;
+    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null; let lead = null;
     if (a.pass) {
-      need(g.top, '你先出，不能 PASS'); g.pass++; g.shown[s] = 'pass'; g.last = { s, k: 'pass' };
-      if (g.pass >= 3) { g.top = null; g.pass = 0; }
+      need(g.top, '你先出，不能 PASS'); g.shown[s] = 'pass'; g.last = { s, k: 'pass' };
+      if (range(4).every(i => i === g.top.s || isOut(g, i))) { lead = g.top.s; g.top = null; }   // 只剩最後出牌的人：由他重新出
     } else {
-      const cs = a.cards; need(cs.length && cs.every(c => g.hands[s].includes(c)), '先選要出的牌');
+      need(!isOut(g, s), '這一輪你已經 PASS，等下一輪再出'); const cs = a.cards; need(cs.length && cs.every(c => g.hands[s].includes(c)), '先選要出的牌');
       const k = kind(cs); need(k, '這幾張組不成牌型');
       need(!g.first || cs.includes(0), '第一手要包含梅花 3');
       need(beats(k, g.top), g.top && g.top.cards.length !== cs.length ? '要出跟桌上一樣的牌型' : '沒有比桌上的大');
       if (!g.top) g.shown = [null, null, null, null];
-      g.hands[s] = g.hands[s].filter(c => !cs.includes(c)); g.first = false; g.pass = 0;
+      g.hands[s] = g.hands[s].filter(c => !cs.includes(c)); g.first = false;
       g.top = { ...k, s, cards: order(cs, k) }; g.shown[s] = g.top.cards; g.last = { s, k: 'play', cards: g.top.cards };
       if (k.k === 'x' || k.k === 'q') g.fx = { s, text: NAME[k.k] + '！' };
       else if (k.k === 1 && rk(cs[0]) === 12 && su(cs[0]) === 3) g.fx = { s, text: '黑桃老二！' };
@@ -399,7 +401,7 @@ const B2 = (() => {
         g.pts = lose.map(x => -x); g.pts[s] = sum(lose); g.rank = range(4).sort((x, y) => g.pts[y] - g.pts[x]); g.over = true; g.fx = { s, text: '出完了！', big: 1 };
       }
     }
-    g.n++; if (!g.over) g.turn = (s + 1) % 4; return g;
+    g.pass = range(4).filter(i => isOut(g, i)).length; g.n++; if (!g.over) g.turn = lead ?? [1, 2, 3, 0].map(k => (s + k) % 4).find(i => !isOut(g, i)); return g;
   }
   const order = (cs, k) => {
     const c = [...cs].sort((a, b) => a - b);
@@ -407,6 +409,6 @@ const B2 = (() => {
     if (k.k === 'f' || k.k === 'q') return [...c.filter(x => rk(x) === k.v), ...c.filter(x => rk(x) !== k.v)];
     return c;
   };
-  return { name: '大老二', min: 4, max: 4, rk, su, FACE, NAME, kind, beats, legal, plays, init, act, ai };
+  return { name: '大老二', min: 4, max: 4, rk, su, FACE, NAME, kind, beats, legal, plays, isOut, init, act, ai };
 })();
 const GAMES = { cc: CC, rk: RK, b2: B2 };

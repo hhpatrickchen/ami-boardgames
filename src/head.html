@@ -68,7 +68,7 @@ claude-share,claude-people{--claude-background:#fff;--claude-color:#2a2454;--cla
 .seat{position:relative;flex:1 1 0;max-width:124px;text-align:center;padding:5px 3px 4px;border-radius:16px;background:rgba(255,255,255,.72);border:2.5px solid transparent;font-size:13px;line-height:1.25;font-weight:700}
 .seat .av{width:46px;margin:0 auto 1px}.seat .mt{display:block;font-size:13px;color:var(--soft)}.seat .mt.hot{color:#d3271b;font-weight:900}
 .seat.on{background:#fff;border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}.seat.on .av{animation:bob .7s ease-in-out infinite alternate;border-color:var(--red)}
-.seat.off .av{filter:grayscale(1);opacity:.6}.seat .pc{position:absolute;left:calc(50% + 12px);top:34px;width:17px;height:17px;border-radius:50%;border:2px solid var(--ink)}
+.seat.off .av{filter:grayscale(1);opacity:.6}.seat.out{background:rgba(255,255,255,.42)}.seat.out .av{opacity:.5}.seat.out::after{content:"PASS";position:absolute;left:50%;top:17px;transform:translateX(-50%) rotate(-8deg);background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:13px;font-weight:900;line-height:19px}.big .seat.out::after{font-size:15px;line-height:22px}.seat .pc{position:absolute;left:calc(50% + 12px);top:34px;width:17px;height:17px;border-radius:50%;border:2px solid var(--ink)}
 @keyframes bob{to{transform:translateY(-4px)}}
 .acts{display:grid;gap:8px}.acts .row{justify-content:center;gap:8px;flex-wrap:nowrap}.acts .btn{flex:1 1 auto;padding-inline:10px;max-width:260px}
 .say{text-align:center;font-weight:900;font-size:16px;min-height:24px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
