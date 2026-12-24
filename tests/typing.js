@@ -1,6 +1,6 @@
 // 真的一個鍵一個鍵打字（不能用 fill：fill 直接塞值，會漏掉「按鍵被擋掉」的問題）
 const L=require('./lib'),assert=require('assert');(async()=>{const s=await L.serve(),B=await L.broker(),b=await L.browser();const bad=[];
-const key=async(p,sel,t,want=t)=>{const e=p.locator(sel);await e.tap();await p.keyboard.press('ControlOrMeta+a');await p.keyboard.press('Backspace');await p.keyboard.type(t,{delay:8});const v=await e.inputValue(),ok=v===want;if(!ok)bad.push(sel);console.log(ok?'可以打':'打不進去',sel,JSON.stringify(v))};
+const key=async(p,sel,t,want=t)=>{const e=p.locator(sel);await e.tap();await p.keyboard.press('ControlOrMeta+a');await p.keyboard.press('Backspace');await p.keyboard.type(t,{delay:8});const v=await e.inputValue(),us=await e.evaluate(x=>getComputedStyle(x).userSelect),ok=v===want&&us!=='none';if(!ok)bad.push(sel);console.log(ok?'可以打':'打不進去',sel,JSON.stringify(v))};
 const mk=()=>L.page(b,{touch:true,isMobile:true,hasTouch:true,viewport:{width:390,height:664}}),quiet=p=>p.evaluate(()=>{Snd.voxOn=Snd.sfxOn=false});
 // 房主：取名字、改家庭密碼、開房
 const h=await mk();await h.goto('http://localhost:8099/');await quiet(h);await h.locator('[data-a=host]').tap();await key(h,'#pname','Papa1');await h.keyboard.press('Enter');await h.waitForSelector('#fkey');await key(h,'#fkey',L.FAM);await h.locator('#fok').tap();await h.waitForSelector('.code');const code=(await h.textContent('.code')).trim();

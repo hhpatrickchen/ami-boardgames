@@ -21,7 +21,7 @@ html,body,#app{height:100%}
 html{background:#cdeafb}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2f93e6,#8fd3f7 46%,#e6f6ff)}
 body{margin:0;color:var(--ink);font:500 16px/1.5 "Chiron GoRound TC","Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}h2{font-size:22px;font-weight:900;line-height:1.25}h3{font-size:17px;font-weight:900}
-button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button,input{font:inherit;color:inherit}/* iPhone：外層設了不能選取時，輸入框會跟著打不了字 */input,textarea{-webkit-user-select:text!important;user-select:text!important;touch-action:auto}button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 svg{display:block}[hidden]{display:none!important}
 .av{width:100%;aspect-ratio:1;background:var(--avb);border-radius:50%;border:var(--ln)}
