@@ -98,7 +98,7 @@ function joinDlg(code = '') {
 }
 const RULES = {
   dr: ['全家一起演一部五集短劇，每集演到最緊張的時候，就停下來玩一個小關卡。', '大家同時玩，全家平均分數過標準，劇情就往爽的方向走；沒過，反派就得逞。', '每個角色都有表面身分和隱藏身分。每集拿最多讚的人，身分會當場被揭穿。', '每個角色有一個絕招，整部戲只能用一次，在小關卡開始前發動。', '有一個人是內鬼，會偷偷希望大家失敗。看完五集一起投票抓出來。', '最後讚最多的人，就是本季戲精。', '有真人照片和口頭禪的人，會用自己的臉和聲音演出。'],
-  cc: ['把自己的 10 顆棋子全部搬到正對面的角落，最先完成的人贏。', '一次走一顆：可以走到旁邊的空格，也可以跳過緊鄰的一顆棋子（自己或別人的都行）。', '跳完還能繼續跳，就可以一路連跳。', '不能停在別人的角落，但可以跳過去。', '開啟「超級跳」後，中間隔一樣多的空格也能跳。'],
+  cc: ['把自己的 10 顆棋子全部搬到正對面的角落，最先完成的人贏。', '一次走一顆：可以走到旁邊的空格，也可以跳過緊鄰的一顆棋子（自己或別人的都行）。', '跳完還能繼續跳，就可以一路連跳。', '不能停在別人的角落，但可以跳過去。', '開啟「超級跳」後，中間隔一樣多的空格也能跳。', '有人先完成時，如果把你的棋子關在你家裡出不來，那顆會跟他還在外面的棋子換位。'],
   rk: ['每人 14 張牌，最先把手牌出完的人贏。', '同數字不同顏色 3～4 張，或同顏色連號 3 張以上，就是一組。', '第一次出牌要只用手牌湊滿 30 分（破冰），之後就能拆桌上的牌重新組合。', '每回合最後，桌上每一組都要成立。沒牌可出就抽一張，換下一位。', '鬼牌可以當任何一張；留在手上算 30 分。', '操作：點牌選起來，再點「＋」放過去，也可以直接拖。'],
   b2: ['點數大小：2 最大，接著 A、K、Q…到 3 最小。花色：黑桃 > 紅心 > 方塊 > 梅花。', '拿到梅花 3 的人先出，第一手要包含梅花 3。', '牌型：單張、對子、順子、葫蘆、鐵支、同花順。要跟桌上同牌型，而且更大。', '鐵支和同花順可以壓任何牌型；同花順大過鐵支。', '順子最大是 2-3-4-5-6，再來是 10-J-Q-K-A，最小是 A-2-3-4-5。', 'PASS 之後，輪回來還是可以出。連續三家 PASS，最後出牌的人重新出。', '計分：剩幾張扣幾分，10 張以上兩倍，一張都沒出三倍，全部給贏家。'],
 };
@@ -408,14 +408,18 @@ function bCC() {
     ${m >= 0 && !(S.net.local && humans() > 1) ? `<polygon points="${tri((g.home[m] + 3) % 6)}" fill="none" stroke="${PC[m]}" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>` : ''}<g id="ccd"></g><g id="ccp">${g.p.map((a, s) => a.map((_, i) => `<g class="pcg" id="p${s}_${i}"><g class="ball">${marble(0, 0, 10.4, PC[s])}</g></g>`).join('')).join('')}</g></svg>`;
     S.ccN = null;
   }
-  const anim = S.ccN != null && S.ccN < g.n && g.last;
+  const anim = S.ccN != null && S.ccN < g.n && g.last; if (S.ccN !== g.n) { S.ccA?.forEach(a => a.cancel()); S.ccA = null; }
   g.p.forEach((a, s) => a.forEach((c, i) => { const [x, y] = XY(c, k); $(`#p${s}_${i}`).setAttribute('transform', `translate(${x} ${y})`); }));
   if (anim) {
-    const { s, i, path } = g.last, e = $(`#p${s}_${i}`), pts = path.map(c => XY(c, k)), end = pts.at(-1); e.parentNode.append(e);
+    const { s, i, path, sw } = g.last, e = $(`#p${s}_${i}`), pts = path.map(c => XY(c, k)), end = XY(g.p[s][i], k); e.parentNode.append(e);
     const fr = []; pts.forEach((p, n) => { if (n) { const q = pts[n - 1]; fr.push({ transform: `translate(${(p[0] + q[0]) / 2 - end[0]}px,${(p[1] + q[1]) / 2 - end[1] - (path.length > 2 || Math.hypot(p[0] - q[0], p[1] - q[1]) > U * 1.5 ? 15 : 0)}px) scale(1.2)` }); } fr.push({ transform: `translate(${p[0] - end[0]}px,${p[1] - end[1]}px) scale(1)` }); });
-    e.firstChild.animate(fr, { duration: (path.length - 1) * 190 + 40, easing: 'linear' }); pts.slice(1).forEach((_, n) => setTimeout(() => Snd.fx('hop'), n * 190 + 120));
+    const mv = e.firstChild.animate(fr, { duration: (path.length - 1) * 190 + 40, easing: 'linear', fill: sw ? 'forwards' : 'none' }); S.ccA = [mv];
+    if (sw && S.ccP) g.p.forEach((a, q) => a.forEach((c, n) => {   // 完賽換位：等特寫播完，再讓棋子滑過去
+      const me = q === s && n === i, was = me ? path.at(-1) : S.ccP[q][n]; if (was === c) return; const [x, y] = XY(c, k), [u, v] = XY(was, k), el = $(`#p${q}_${n}`), at = `translate(${u - x}px,${v - y}px) scale(1)`; el.parentNode.append(el);
+      const an = el.firstChild.animate([{ transform: at }, { transform: `translate(${(u - x) / 2}px,${(v - y) / 2}px) scale(1.5)` }, { transform: 'none' }], { duration: 800, delay: (path.length - 1) * 190 + 1500, easing: 'ease-in-out', fill: me ? 'none' : 'backwards' }); S.ccA.push(an); if (me) an.onfinish = () => mv.cancel();
+    })); pts.slice(1).forEach((_, n) => setTimeout(() => Snd.fx('hop'), n * 190 + 120));
   }
-  S.ccN = g.n; dots();
+  S.ccN = g.n; S.ccP = g.p; dots();
 }
 function dots() {
   const g = S.R.g, k = S.ccView, from = S.sel.size ? [...S.sel][0] : null, d = $('#ccd'); if (!d) return; let h = '';
@@ -495,6 +499,7 @@ function effects(old, g) {
   const wait = g.t === 'cc' ? (l.path.length - 1) * 190 : 0; setTimeout(() => { if (g.fx) cutin(seat, g.fx.text, g.fx.big ? 'h' : ''); 
     voiceOf(g).forEach(k => { const c = k[0] === 'win' && quip(seat.id, 'cw') ? 'cw' : k[0]; if (c?.[0] === 'c' && quip(seat.id, c)) { Snd.say(seat, [c]); setTimeout(() => bubble(l.s, quip(seat.id, c)), 500); } else Snd.say(seat, k); });
     if (g.over) { Snd.fx('win'); const z = g.rank.at(-1), t = quip(S.R.seats[z]?.id, 'cl'); if (t && z !== l.s) { Snd.say(S.R.seats[z], ['cl']); setTimeout(() => bubble(z, t), 1200); } } }, wait);
+  if (g.t === 'cc' && l.sw) { const nm = i => S.R.seats[i].id === me().id && !(S.net.local && humans() > 1) ? '你' : S.R.seats[i].name; setTimeout(() => toast(l.sw.map(([r, o]) => `${nm(r)}先完成，${nm(o)}被關住的棋子換到外面了`).join('；'), 4200), wait + 1500); }
   if (myTurn() && !S.net.local) { if (!S.big) setTimeout(() => Snd.fx('turn'), wait + 500); try { navigator.vibrate?.(60); } catch { } }
 }
 function emote(id, i) { const k = S.R?.seats.findIndex(s => s.id === id), c = /^c[123]$/.test(i), t = c ? quip(id, i) : EMO[i | 0] ? EMO[i | 0] + '！' : ''; if (k >= 0 && t) { if (S.view === 'game') bubble(k, t); else toast(S.R.seats[k].name + '：' + t); Snd.say(S.R.seats[k], [c ? i : 'e' + (i | 0)]); } }

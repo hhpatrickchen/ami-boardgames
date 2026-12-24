@@ -61,6 +61,12 @@ const CC = (() => {
     const o = occOf(g);
     return n >= 7 && homes[(g.home[s] + 3) % 6].every(c => o[c] >= 0);   // 對手賴著不走也算贏
   }
+  // 完賽的人不再移動，還留在他終點裡的對手棋子會被永遠關住，所以跟他還在外面的棋子換位
+  function swapOut(g, s) {
+    const goal = homes[(g.home[s] + 3) % 6], out = range(10).filter(i => !goal.includes(g.p[s][i])), sw = [];
+    g.p.forEach((ps, o) => { if (o !== s) ps.forEach((c, i) => { if (!goal.includes(c) || !out.length) return; const k = out.pop(); ps[i] = g.p[s][k]; g.p[s][k] = c; sw.push(o); }); });
+    return sw;
+  }
   function init(n, opt) {
     const home = SEATS[n];
     return { t: 'cc', n: 0, home, far: !!opt.far, p: home.map(h => [...homes[h]]), prev: home.map(() => null), turn: Math.random() * n | 0, rank: [], over: false, last: null, fx: null };
@@ -86,6 +92,9 @@ const CC = (() => {
     const hops = path.length - 1;
     if (hops >= 4) g.fx = { s, text: hops + ' 連跳！' };
     if (!g.rank.includes(s) && finished(g, s)) { g.rank.push(s); g.fx = { s, text: g.rank.length === 1 ? '全員抵達！' : '第 ' + g.rank.length + ' 名！', big: 1 }; }
+    for (const r of [...g.rank]) if (g.rank.length < g.p.length - 1) for (const o of new Set(swapOut(g, r))) {
+      (g.last.sw ||= []).push([r, o]); if (!g.rank.includes(o) && finished(g, o)) g.rank.push(o);
+    }
     return next(g);
   }
   function ai(g, s, lv) {
