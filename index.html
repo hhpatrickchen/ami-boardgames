@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>阿米桌遊社</title>
-<meta name="claude:search" content="動漫風的家庭桌遊網頁，可以玩跳棋、拉密（Rummikub）和大老二。家人用房號連線，或在同一台手機輪流玩，缺人時由電腦補位。每個人可以錄自己的聲音，出牌時用本人的聲音報牌。藍天白雲、原創 Q 版角色、必殺技特寫演出。">
+<meta name="claude:search" content="動漫風的家庭桌遊網頁，可以玩跳棋、拉密（Rummikub）、大老二、台灣 16 張麻將和狗血劇場。家人用房號連線，或在同一台手機輪流玩，缺人時由電腦補位。每個人可以錄自己的聲音，出牌時用本人的聲音報牌。藍天白雲、原創 Q 版角色、必殺技特寫演出。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="阿米桌遊社">
 <meta name="theme-color" content="#2f93e6">
 <style>
-/* 設計：夏日藍天底、深紫藍描線、白色貼紙面板；黃＝跳棋、珊瑚＝拉密、靛藍＝大老二 */
+/* 設計：夏日藍天底、深紫藍描線、白色貼紙面板；黃＝跳棋、珊瑚＝拉密、靛藍＝大老二、翠綠＝麻將 */
 :root{color-scheme:light;--ink:#2a2454;--sky:#3fa4ec;--pale:#e6f6ff;--red:#ff5a4e;--yel:#ffd23f;--blu:#4257d6;--teal:#12a8a4;--soft:#5d5a85;--ln:2.5px solid var(--ink)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body,#app{height:100%}
@@ -42,11 +42,11 @@ claude-share,claude-people{--claude-background:#fff;--claude-color:#2a2454;--cla
 .logo span{color:var(--yel)}
 @media(min-width:760px){.hero{height:clamp(400px,36vw,520px)}.logo{top:26px}}
 .home{position:relative;margin-top:-18px;padding:0 max(14px,calc(50vw - 500px)) 40px;display:grid;gap:18px}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}@media(min-width:760px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .game{position:relative;border:var(--ln);border-radius:20px;padding:0 0 10px;background:var(--c);box-shadow:0 5px 0 var(--ink);font-weight:900;font-size:clamp(18px,5vw,24px);overflow:hidden;transition:transform .15s}
 .game svg{width:100%;height:clamp(96px,26vw,170px)}.game small{display:block;font-size:13px;font-weight:700;opacity:.85}
 .game[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 13px 0 var(--ink)}.game[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border:3px solid #fff;border-radius:14px;pointer-events:none}
-.g-rk,.g-b2{color:#fff}
+.g-rk,.g-b2,.g-mj{color:#fff}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modes .btn{min-height:58px}.modes .wide{grid-column:1/-1;min-height:64px;font-size:20px}
 .duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .me{display:flex;align-items:center;gap:14px}.me .av{width:68px;flex:none}
@@ -147,8 +147,29 @@ img.av{object-fit:cover;background:#fff}
 .big .rack{max-height:270px}.big .rack .tile{--w:clamp(44px,12.4vw,60px)}.big .rk .tile{--w:clamp(38px,10.4vw,50px)}.big .tile.tip{background:#ffe45c;box-shadow:0 0 0 3px var(--red),0 3px 0 3px var(--ink)}.big .tile.tip.sel{background:#fff2a8}
 @media(max-width:639px){.big .hrow{--W:clamp(70px,22.500cqw,96px)}.big .hrow+.hrow{margin-top:-52px}.big .strip .ic,.big .acts .ic{display:none}}@media(max-width:639px) and (max-height:690px){.big .hrow{--W:clamp(62px,19cqw,80px)}.big .hrow+.hrow{margin-top:-50px}.big .fan .card{--w:50px}.big .tag{bottom:4px;font-size:17px}}.big .hand .card.no{background:#d5d8e6;color:#8d8ba8}.big .hand .card.no svg{opacity:.45}.big .tag{font-size:19px}
 .games .g-dr{grid-column:1/-1;display:block;padding:0;text-align:left;color:#fff}.games .g-dr svg{height:clamp(104px,28vw,190px)}.games .g-dr span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:clamp(28px,8vw,48px);line-height:1.1;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}.games .g-dr small{font-size:15px;margin-top:6px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;opacity:1;max-width:9em}
-.game>span{display:block}.tabs.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.tabs.four button{padding:4px 2px;line-height:1.15}
+.game>span{display:block}.tabs.four{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(min-width:700px){.tabs.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}.tabs.four button{padding:4px 2px;line-height:1.15}
 .scs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px 10px;margin:0 -4px}.scs button{position:relative;flex:none;width:138px;height:196px;padding:0;border:var(--ln);border-radius:16px;overflow:hidden;background:#c2255c;color:#fff;text-align:left;scroll-snap-align:center}.scs [aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}.scs .bgv,.bgv{position:absolute;inset:0;width:100%;height:100%}.scs .fo{position:absolute;width:104px;left:17px;bottom:44px}.scs span{position:absolute;inset:auto 0 0;background:rgba(20,16,48,.86);padding:7px 9px}.scs b{display:block;line-height:1.2;font-size:16px}.scs small{font-size:13px;opacity:.9}.qq{position:absolute;inset:18% 0 auto;text-align:center;font-size:84px!important}
+/* ---- 麻將 ---- */
+.mjt{--w:22px;position:relative;display:inline-block;width:var(--w);height:calc(var(--w)*1.36);flex:none;padding:0;border:1.5px solid var(--ink);border-radius:calc(var(--w)*.16);background:#fffdf4;box-shadow:0 2px 0 #1f9d63;user-select:none;-webkit-user-select:none;vertical-align:middle;line-height:0}
+.mjt svg{width:86%;height:92%;margin:4% auto 0;pointer-events:none}.mjt.bk{background:#f0b445;box-shadow:0 2px 0 #fffdf4}.mjt.lt{background:#ffe98a;box-shadow:0 0 0 2.5px var(--red),0 2px 0 2.5px var(--ink);z-index:1}.mjt.f{border-style:dashed}
+.bb.up::before{top:auto;bottom:-8px;border-width:0 2.5px 2.5px 0}
+.mjp{grid-template-rows:auto minmax(0,1fr) auto}.mjp .strip{display:none}
+.mj{background:#17805a radial-gradient(circle at 50% 45%,#27a878 0,#17805a 68%);display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,auto) minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto;grid-template-areas:"t t t" "l c r" "b b b";gap:6px;padding:8px max(8px,calc(50% - 440px));overflow-y:auto}
+.mz{display:grid;gap:4px;align-content:start}.zt{grid-area:t}.zl{grid-area:l}.zr{grid-area:r}.zb{grid-area:b}
+.mh{display:flex;align-items:center;gap:4px;color:#fff;font-weight:900;max-width:100%;border-radius:14px;padding:2px 8px 2px 2px;background:rgba(8,54,38,.5);justify-self:start}.mh .av{width:34px;flex:none}.mh b{flex:none;width:21px;height:21px;margin-left:-11px;align-self:flex-end;border-radius:7px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:13px;line-height:1;border:2px solid var(--ink);z-index:1}.mh b.dl{background:var(--red);color:#fff}.mh.on{background:var(--yel);color:var(--ink)}.mh.on .av{border-color:var(--red)}.mh.off .av{filter:grayscale(1);opacity:.6}
+.mn2{line-height:1.15;font-size:14px}.mn2 small{display:block;font-size:12px;font-weight:700;white-space:nowrap}
+.fw{font-style:normal;justify-self:start;display:inline-flex;gap:1px;background:#fffdf4;border-radius:7px;padding:1px 4px;font-size:14px;line-height:1.25;font-weight:900}.fw u{text-decoration:none}.fw .r{color:#d8322c}.fw .b{color:#2456c9}
+.rv{display:flex;flex-wrap:wrap;gap:4px 1px;align-content:flex-start;min-height:4px}.mls{display:flex;flex-wrap:wrap;gap:4px 6px}.mld{display:inline-flex;gap:0}.mls .mjt{--w:18px}.zt,.zb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px}.zt .rv,.zb .rv{flex:1 0 100%;justify-content:center}.zb .rv{order:-1}.zb .mls .mjt{--w:24px}
+.zc{grid-area:c;display:grid;gap:4px;justify-items:center;align-content:center;color:#fff;text-align:center;font-weight:900;font-size:14px;line-height:1.25}.zc small{font-size:13px;font-weight:700;opacity:.95}.zc em{font-style:normal;font-size:18px;font-weight:900;color:var(--yel)}.zc .bg{--w:46px;border-width:2.5px;box-shadow:0 4px 0 #0c5a3c;animation:slam .2s ease-out}.zc .go{font-size:20px}
+.mjh{container-type:inline-size;display:grid;gap:9px;padding-top:10px}.mjh>div{display:flex;justify-content:center;gap:3px}.mjh .mjt{--w:min(46px,calc((100cqw - (var(--n) - 1)*3px - 8px)/var(--n)));border-width:2px;box-shadow:0 4px 0 #1f9d63,0 5.5px 0 var(--ink);touch-action:manipulation;transition:transform .08s}
+.mjh .dw{margin-left:8px;background:#fff7cf}.mjh .sel{transform:translateY(-10px);background:#ffe98a}.mjh .us{background:#ffe98a}.mjh .mjt svg{width:80%;height:80%;margin:17% auto 0}.mjt .dg{-webkit-text-stroke:3px #fffdf4;paint-order:stroke fill;position:absolute;left:3px;top:2px;font-style:normal;font-size:clamp(11px,calc(var(--w)*.3),16px);line-height:1;font-weight:900;color:#5d5a85}.mjt .tn{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-style:normal;font-size:12px;line-height:1.35;padding:0 5px;border-radius:7px;background:var(--red);color:#fff;border:1.5px solid var(--ink);font-weight:900}
+.acts .wr{flex-wrap:wrap}.acts .wr .btn{flex:1 1 auto;min-width:64px}.mn{display:inline-flex;gap:0;vertical-align:middle}.mjt.mi{--w:19px}.tg2{display:inline-flex;align-items:center;gap:4px;justify-content:center}.tg2 small{font-size:14px;margin-right:4px}
+.mj.fin{display:block;background:#e8f7ef}.mrs .hu{background:#fff;border:var(--ln);border-radius:18px;padding:10px 12px;display:grid;gap:8px;margin-bottom:8px}.mrs .hu .av{width:54px;flex:none}.mrs .hu .row{flex-wrap:nowrap}.mrs .dead{text-align:center;padding:22px}.mrs h3{font-size:20px}.tt{font-weight:900;white-space:nowrap}.tt b{font-size:34px;line-height:1;color:var(--red)}
+.wt{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center}.wt .mld{flex-wrap:wrap;gap:5px 0}.ti{display:flex;flex-wrap:wrap;gap:6px}.ti span{border:2px solid var(--ink);border-radius:10px;padding:1px 4px 1px 9px;font-weight:700;font-size:15px;background:#fff7d6}.ti b{display:inline-block;margin-left:6px;min-width:22px;text-align:center;border-radius:7px;background:var(--ink);color:#fff;font-size:14px;line-height:22px}
+.sc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-weight:900}.sc4>div{background:#fff;border-radius:14px;padding:6px 2px}.sc4 .av{width:40px;margin:auto}.sc4 em{display:block;font-style:normal;font-size:20px;line-height:1.2}.sc4 small{display:block;font-size:13px;color:var(--soft)}.sc4 .up{color:#0b7a55}.sc4 .dn{color:#b3261e}.mrs>.mut{text-align:center;margin-top:8px}
+@media(min-width:700px){.mjt{--w:28px}.mls .mjt{--w:24px}.zb .mls .mjt{--w:30px}.zc .bg{--w:60px}.mjh .mjt{--w:min(56px,calc((100cqw - 70px)/17))}.mjt.mi{--w:22px}}
+.big .mjt.tip{background:#ffe45c;box-shadow:0 0 0 3px var(--red),0 4px 0 3px var(--ink)}.big .mn2{font-size:16px}.big .mn2 small{font-size:14px}.big .fw{font-size:17px}.big .zc{font-size:17px}.big .zc small{font-size:15px}.big .mjt.mi{--w:23px}.big .ti span{font-size:18px}
+@media(max-width:699px) and (max-height:600px){.mjt{--w:19px}.mls .mjt{--w:16px}.zb .mls .mjt{--w:20px}.mh .av{width:28px}.zc .bg{--w:36px}.zc{gap:2px}.mj{padding:5px;gap:4px}}
 /* ---- 狗血劇場 ---- */
 .play.dram{grid-template-rows:auto auto minmax(0,1fr)}.seat.done::after{content:"✓";position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--teal);border:2px solid var(--ink);color:#fff;font-size:14px;line-height:18px;font-weight:900}
 .stg{position:relative;width:min(100%,64vh);margin:auto;height:100%;border:var(--ln);border-radius:24px;overflow:hidden;overflow:clip;background:#141030;color:#fff;user-select:none;-webkit-user-select:none}.stg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(14,10,40,.88));pointer-events:none;z-index:1}
@@ -596,6 +617,214 @@ const B2 = (() => {
 const GAMES = { cc: CC, rk: RK, b2: B2 };
 </script>
 <script>
+/* ===== 台灣 16 張麻將 =====
+   牌 0~143：0~135 每四張一種（id>>2），136~143 是花牌
+   種類 0~8 萬、9~17 筒、18~26 條、27~30 東南西北、31~33 中發白、34~37 春夏秋冬、38~41 梅蘭竹菊
+   別人打牌後，有人可以吃碰槓胡時，一個一個輪流問（胡 > 碰槓 > 吃），所以同一時間只有一個人能動作 */
+const MJ = (() => {
+  const kd = id => id < 136 ? id >> 2 : id - 102, NUM = [...'一二三四五六七八九'], WIND = [...'東南西北'], KEEP = 16, BASE = 30, PER = 10;
+  const name = k => k < 27 ? NUM[k % 9] + '萬筒條'[k / 9 | 0] : k < 31 ? WIND[k - 27] + '風' : k < 34 ? ['紅中', '發財', '白板'][k - 31] : '春夏秋冬梅蘭竹菊'[k - 34];
+  const count = ids => { const c = Array(34).fill(0); for (const i of ids) if (i < 136) c[i >> 2]++; return c; };
+  const windOf = (g, s) => (s - g.dealer + 4) % 4;
+
+  /* ---- 牌理：還差幾張聽牌（-1 是胡了，0 是聽牌） ---- */
+  const memo = new Map();   // 一種花色的張數 → t[有沒有眼][幾組] = 最多幾個搭子
+  function suit(c, honor) {
+    const key = (honor ? 'z' : '') + c.join(''), hit = memo.get(key); if (hit) return hit;
+    const best = [Array(6).fill(-1), Array(6).fill(-1)], i = c.findIndex(x => x);
+    if (i < 0) best[0][0] = 0;
+    else {
+      const go = (use, m, t, p) => { const d = [...c]; for (const k of use) d[k]--; const r = suit(d, honor); for (let q = 0; q + p < 2; q++) for (let n = 0; n + m < 6; n++) if (r[q][n] >= 0) best[q + p][n + m] = Math.max(best[q + p][n + m], r[q][n] + t); };
+      if (c[i] > 2) go([i, i, i], 1, 0, 0);
+      if (c[i] > 1) { go([i, i], 0, 0, 1); go([i, i], 0, 1, 0); }
+      if (!honor) { if (i < 7 && c[i + 1] && c[i + 2]) go([i, i + 1, i + 2], 1, 0, 0); if (i < 8 && c[i + 1]) go([i, i + 1], 0, 1, 0); if (i < 7 && c[i + 2]) go([i, i + 2], 0, 1, 0); }
+      go([i], 0, 0, 0);
+    }
+    if (memo.size > 6e4) memo.clear(); memo.set(key, best); return best;
+  }
+  function shan(c, N) {   // N：手上還要湊幾組
+    let G = [Array(6).fill(-1), Array(6).fill(-1)]; G[0][0] = 0;
+    for (let s = 0; s < 4; s++) {
+      const r = suit(c.slice(s * 9, s === 3 ? 34 : s * 9 + 9), s === 3), H = [Array(6).fill(-1), Array(6).fill(-1)];
+      for (let p = 0; p < 2; p++) for (let m = 0; m < 6; m++) if (G[p][m] >= 0) for (let q = 0; q + p < 2; q++) for (let n = 0; n + m < 6; n++) if (r[q][n] >= 0) H[p + q][m + n] = Math.max(H[p + q][m + n], G[p][m] + r[q][n]);
+      G = H;
+    }
+    let v = 99; for (let p = 0; p < 2; p++) for (let m = 0; m <= N; m++) if (G[p][m] >= 0) v = Math.min(v, 2 * (N - m) - Math.min(G[p][m], N - m) - p); return v;
+  }
+  const need5 = g => s => 5 - g.mel[s].length;
+  const own = (g, s) => { const c = count(g.hands[s]); g.mel[s].forEach(m => m.t.forEach(i => c[kd(i)]++)); return c; };
+  // 聽哪些牌（手上是沒摸牌的張數）；自己已經用掉四張的不算
+  function waits(hand, N, used) { const c = count(hand); if (shan(c, N) !== 0) return []; return range(34).filter(k => { if (c[k] > 3 || used?.[k] > 3) return false; c[k]++; const ok = shan(c, N) < 0; c[k]--; return ok; }); }
+  const wins = (c, N) => shan(c, N) < 0;
+
+  /* ---- 算台 ---- */
+  function splits(c, N) {   // 所有拆法：[{ eye, set: [[是不是刻子, 種類], …] }]
+    const out = [], set = [];
+    const run = (i, eye) => {
+      while (i < 34 && !c[i]) i++;
+      if (i === 34) { if (eye >= 0 && set.length === N) out.push({ eye, set: [...set] }); return; }
+      if (c[i] > 1 && eye < 0) { c[i] -= 2; run(i, i); c[i] += 2; }
+      if (c[i] > 2) { c[i] -= 3; set.push([1, i]); run(i, eye); set.pop(); c[i] += 3; }
+      if (i < 27 && i % 9 < 7 && c[i + 1] && c[i + 2]) { c[i]--; c[i + 1]--; c[i + 2]--; set.push([0, i]); run(i, eye); set.pop(); c[i]++; c[i + 1]++; c[i + 2]++; }
+    };
+    run(0, -1); return out;
+  }
+  // x：{ hand 手牌（含胡的那張）, mel, fl, w 胡的種類, self, rob, kong, last, first, wind, round }
+  function tai(x) {
+    const N = 5 - x.mel.length, open = x.mel.filter(m => m.k !== 'an'), clear = !open.length, c = count(x.hand); let best = null;
+    const rest = [...x.hand]; rest.splice(rest.findIndex(i => kd(i) === x.w), 1); const wt = waits(rest, N, null).length, all = [...x.hand, ...x.mel.flatMap(m => m.t)].map(kd);
+    const suits = new Set(all.filter(k => k < 27).map(k => k / 9 | 0)), honor = all.some(k => k > 26), mt = x.mel.filter(m => m.k !== 'chi').map(m => kd(m.t[0]));
+    for (const d of splits(c, N)) {
+      const spots = x.self ? [-1] : [...d.set.map((q, i) => (q[0] ? q[1] === x.w : x.w >= q[1] && x.w <= q[1] + 2) ? i : -2).filter(i => i > -2), ...(d.eye === x.w ? [-1] : [])];
+      for (const at of spots.length ? spots : [-1]) {
+        const L = [], add = (n, t) => L.push([n, t]), tri = [...mt, ...d.set.filter(q => q[0]).map(q => q[1])], dark = x.mel.filter(m => m.k === 'an').length + d.set.filter((q, i) => q[0] && i !== at).length;
+        const winds = tri.filter(k => k > 26 && k < 31), drag = tri.filter(k => k > 30), four = winds.length === 4 ? 2 : winds.length === 3 && d.eye > 26 && d.eye < 31 ? 1 : 0, three = drag.length === 3 ? 2 : drag.length === 2 && d.eye > 30 ? 1 : 0;
+        if (x.first) add(x.first === 1 ? '天胡' : '地胡', 16);
+        else {
+          if (x.self && clear) add('門清自摸', 3); else if (x.self) add('自摸', 1); else if (clear) add('門清', 1);
+          if (x.rob) add('搶槓', 1); if (x.kong) add('槓上開花', 1); if (x.last) add(x.self ? '海底撈月' : '河底撈魚', 1);
+          if (!x.self && open.length === 5) add('全求人', 2); else if (wt === 1) add('獨聽', 1);
+        }
+        if (four === 2) add('大四喜', 16); else if (four) add('小四喜', 8);
+        else { if (tri.includes(27 + x.wind)) add('門風 ' + WIND[x.wind], 1); if (tri.includes(27 + x.round)) add('圈風 ' + WIND[x.round], 1); }
+        if (three === 2) add('大三元', 8); else if (three) add('小三元', 4); else drag.forEach(k => add(name(k), 1));
+        if (dark > 4) add('五暗刻', 8); else if (dark === 4) add('四暗刻', 5); else if (dark === 3) add('三暗刻', 2);
+        if (!suits.size) add('字一色', 16); else { if (tri.length === 5) add('碰碰胡', 4); if (suits.size === 1) honor ? add('混一色', 4) : add('清一色', 8); }
+        const q = d.set[at], side = q && !q[0] && ((x.w === q[1] && q[1] % 9 !== 6) || (x.w === q[1] + 2 && q[1] % 9 !== 0));
+        if (!tri.length && !honor && !x.fl.length && !x.self && wt > 1 && side) add('平胡', 2);
+        flower(x, add);
+        const sumT = sum(L.map(l => l[1])); if (!best || sumT > best.tai) best = { tai: sumT, items: L };
+      }
+    }
+    return best;
+  }
+  function flower(x, add) { [[0, '春夏秋冬'], [4, '梅蘭竹菊']].forEach(([b, n]) => { const f = x.fl.map(i => i - 136 - b).filter(i => i >= 0 && i < 4); if (f.length === 4) add('花槓 ' + n, 2); else if (f.includes(x.wind)) add('正花 ' + n[x.wind], 1); }); }
+
+  /* ---- 流程 ---- */
+  function init(n, opt) { const g = { t: 'mj', n: 0, len: opt.len === false ? 0 : 1, dealer: Math.random() * 4 | 0, lian: 0, past: 0, no: 0, pts: [0, 0, 0, 0], over: false, rank: null, last: null, fx: null }; deal(g); return g; }
+  function deal(g, deck = shuffle(range(144))) {
+    g.wall = deck; g.hands = range(4).map(() => g.wall.splice(-16)); g.mel = [[], [], [], []]; g.fl = [[], [], [], []]; g.riv = [[], [], [], []]; g.q = []; g.want = null; g.hus = []; g.dis = null; g.add = null; g.res = null; g.fs = null; g.kong = 0; g.calm = 1; g.no++;
+    for (let i = 0; i < 4; i++) { const s = (g.dealer + i) % 4, h = g.hands[s]; for (let k = 0; k < h.length; k++) while (h[k] > 135) { g.fl[s].push(h[k]); h[k] = g.wall.shift(); } h.sort((a, b) => a - b); }
+    draw(g, g.dealer); g.fs = null;
+  }
+  function draw(g, s, tail) {   // 摸牌；tail 從尾巴補牌
+    g.fs = null; g.dis = null; g.q = []; g.want = null; g.hus = []; g.add = null; g.kong = tail ? 1 : 0;
+    for (;;) {
+      if (g.wall.length <= KEEP) return settle(g, []);
+      const t = tail ? g.wall.shift() : g.wall.pop(); if (t < 136) { g.hands[s].push(t); g.drew = t; g.turn = s; g.ph = 'play'; return g; }
+      g.fl[s].push(t); (g.fs ??= { s, t: [] }).t.push(t); tail = 1; if (g.fl[s].length === 8) { g.turn = s; return settle(g, [s], 1); }
+    }
+  }
+  const canHu = (g, s, id) => wins(count(id == null ? g.hands[s] : [...g.hands[s], id]), need5(g)(s));
+  function chis(g, s, id) {   // 可以怎麼吃：[[手上兩張], …]
+    const k = kd(id), h = g.hands[s], at = x => h.find(i => kd(i) === x), out = []; if (k > 26) return out;
+    for (const [a, b] of [[-2, -1], [-1, 1], [1, 2]]) { const x = k + a, y = k + b; if (Math.min(x, k) < 0 || (x / 9 | 0) !== (k / 9 | 0) || (y / 9 | 0) !== (k / 9 | 0)) continue; const p = at(x), q = at(y); if (p != null && q != null) out.push([p, q]); }
+    return out;
+  }
+  function opts(g, s, id, from) {   // 別人打出 id 時，s 能做什麼
+    const n = g.hands[s].filter(i => kd(i) === kd(id)).length, o = {}; if (canHu(g, s, id)) o.hu = 1; if (n > 1) o.pon = 1; if (n > 2 && g.wall.length > KEEP) o.kong = 1; if (s === (from + 1) % 4) { const c = chis(g, s, id); if (c.length) o.chi = c; }
+    return Object.keys(o).length ? o : null;
+  }
+  const kongs = (g, s) => { const c = count(g.hands[s]), out = []; if (g.wall.length <= KEEP) return out; c.forEach((n, k) => { if (n > 3 || (n && g.mel[s].some(m => m.k === 'pon' && kd(m.t[0]) === k))) out.push(k); }); return out; };
+  const rankOpt = o => o.hu ? 3 : o.pon || o.kong ? 2 : 1;
+  function ask(g) {   // 問下一位，或是大家都表態了就處理
+    const top = g.hus.length ? 3 : g.want ? (g.want.a.chi ? 1 : 2) : 0;
+    while (g.q.length && (g.hus.length ? !g.q[0].o.hu : rankOpt(g.q[0].o) <= top)) g.q.shift();
+    if (g.q.length) { g.ph = 'claim'; g.turn = g.q[0].s; return g; }
+    if (g.hus.length) return settle(g, g.hus);
+    const { s: from, id } = g.dis;
+    if (g.add) { const { s, m } = g.add; g.mel[s][m].k = 'kong'; g.mel[s][m].t.push(id); return draw(g, s, 1); }
+    if (!g.want) return draw(g, (from + 1) % 4);
+    const { s, a } = g.want, k = kd(id), mine = a.chi || g.hands[s].filter(i => kd(i) === k).slice(0, a.kong ? 3 : 2); g.want = null; g.q = [];
+    g.riv[from].pop(); g.hands[s] = g.hands[s].filter(i => !mine.includes(i)); g.calm = 0;
+    g.mel[s].push({ k: a.chi ? 'chi' : a.kong ? 'kong' : 'pon', f: from, t: a.chi ? [mine[0], id, mine[1]] : [...mine, id] }); g.last = { s, k: a.chi ? 'chi' : a.kong ? 'kong' : 'pon', id }; if (a.kong) g.fx = { s, text: '槓！' };
+    if (a.kong) return draw(g, s, 1); g.dis = null; g.drew = null; g.kong = 0; g.turn = s; g.ph = 'play'; return g;
+  }
+  function settle(g, hus, eight) {   // 胡牌或流局，算分
+    const d = [0, 0, 0, 0], self = !g.dis, last = g.wall.length <= KEEP; g.q = []; g.ph = 'sum';
+    const hu = hus.map(s => {
+      const id = self ? g.drew : g.dis.id, x = { hand: self ? g.hands[s] : [...g.hands[s], id], mel: g.mel[s], fl: g.fl[s], w: kd(id ?? 0), self, rob: !!g.add, kong: self && g.kong, last, wind: windOf(g, s), round: 0, first: self && g.calm && !g.riv[s].length && !g.mel[s].length ? (s === g.dealer ? 1 : 2) : 0 };
+      const r = eight ? { tai: 8, items: [['八仙過海', 8]] } : tai(x), zl = 1 + 2 * g.lian, side = s === g.dealer || (!self && g.dis.s === g.dealer), pay = p => BASE + PER * (r.tai + (s === g.dealer || p === g.dealer ? zl : 0));
+      for (const p of self ? range(4).filter(p => p !== s) : [g.dis.s]) { d[p] -= pay(p); d[s] += pay(p); }
+      const items = [...r.items]; if (side) items.push([g.lian ? `莊家 連${g.lian}拉${g.lian}` : '莊家', zl]);
+      return { s, id: eight ? null : id, self, from: self ? -1 : g.dis.s, items, tai: r.tai + (side ? zl : 0), more: self && s !== g.dealer ? zl : 0 };
+    });
+    g.res = { hu, d }; g.pts = g.pts.map((p, i) => p + d[i]);
+    if (hu.length) { const h = hu[0], big = [...h.items].sort((a, b) => b[1] - a[1])[0]; g.last = { s: h.s, k: self ? 'zimo' : 'hu', id: h.id, from: h.from }; g.fx = { s: h.s, text: big?.[1] > 3 && !/莊/.test(big[0]) ? big[0].split(' ')[0] + '！' : hu.length > 1 ? ['', '', '雙響！', '三響！'][hu.length] : self ? '自摸！' : '胡了！', big: 1 }; }
+    else { g.last = { s: g.dealer, k: 'dead' }; g.fx = null; }
+    const stay = !hu.length || hus.includes(g.dealer); g.next = stay ? { dealer: g.dealer, lian: g.lian + 1, past: g.past } : { dealer: (g.dealer + 1) % 4, lian: 0, past: g.past + 1 };
+    if (!g.len || g.next.past > 3) { g.over = true; g.rank = range(4).sort((a, b) => g.pts[b] - g.pts[a]); }
+    return g;
+  }
+  function act(g0, s, a) {
+    const g = clone(g0); need(!g.over, '這局結束了'); g.n++;
+    if (g.ph === 'sum') { need(a.next, '等下一局開始'); g.fx = null; Object.assign(g, g.next); deal(g); g.last = { s: g.dealer, k: 'next' }; return g; }
+    need(g.turn === s && !a.next, '還沒輪到你'); g.fx = null; g.fs = null;
+    if (g.ph === 'claim') {
+      const { o } = g.q.shift(); g.last = { s, k: 'pass' };
+      if (a.hu) { need(o.hu, '這張還不能胡'); g.hus.push(s); }
+      else if (a.kong || a.pon) { need(a.kong ? o.kong : o.pon, '湊不成'); g.want = { s, a: a.kong ? { kong: 1 } : { pon: 1 } }; }
+      else if (a.chi) { const c = o.chi?.find(c => c.every(i => a.chi.includes(i))); need(c, '這樣不能吃'); if (!g.want) g.want = { s, a: { chi: c } }; }
+      else need(a.pass, '選一個動作');
+      return ask(g);
+    }
+    if (a.hu) { need(canHu(g, s) && g.drew != null, '還沒胡牌'); return settle(g, [s]); }
+    if (a.k != null) {
+      need(kongs(g, s).includes(a.k), '這張不能槓'); const m = g.mel[s].findIndex(m => m.k === 'pon' && kd(m.t[0]) === a.k), four = g.hands[s].filter(i => kd(i) === a.k); g.calm = 0; g.fx = { s, text: '槓！' };
+      g.hands[s] = g.hands[s].filter(i => kd(i) !== a.k); g.hands[s].sort((x, y) => x - y);
+      if (four.length === 4) { g.mel[s].push({ k: 'an', f: s, t: four }); g.last = { s, k: 'an', id: four[0] }; return draw(g, s, 1); }
+      g.last = { s, k: 'add', id: four[0] }; g.dis = { s, id: four[0] }; g.add = { s, m }; g.q = range(3).map(i => (s + 1 + i) % 4).filter(p => canHu(g, p, four[0])).map(p => ({ s: p, o: { hu: 1 } })); return ask(g);
+    }
+    const i = g.hands[s].indexOf(a.d); need(i >= 0, '先選一張要打的牌'); g.hands[s].splice(i, 1); g.hands[s].sort((x, y) => x - y); g.riv[s].push(a.d); g.dis = { s, id: a.d }; g.drew = null; g.last = { s, k: 'd', id: a.d }; g.add = null; g.hus = []; g.want = null; g.kong = 0;
+    g.q = range(3).map(k => (s + 1 + k) % 4).map(p => ({ s: p, o: opts(g, p, a.d, s) })).filter(x => x.o).sort((x, y) => rankOpt(y.o) - rankOpt(x.o)); return ask(g);
+  }
+
+  /* ---- 電腦 ---- */
+  function seen(g, s) { const c = count(g.hands[s]); g.riv.forEach(r => r.forEach(i => c[kd(i)]++)); g.mel.forEach((ms, p) => ms.forEach(m => m.k === 'an' && p !== s ? 0 : m.t.forEach(i => c[kd(i)]++))); return c; }
+  function risk(g, s, k) {   // 打這張有多危險：對手吃碰越多、牌越少張越要小心
+    let v = 0; const late = Math.max(0, 1 - (g.wall.length - KEEP) / 56), sn = seen(g, s)[k];
+    for (let p = 0; p < 4; p++) if (p !== s) { const heat = late * 1.2 + g.mel[p].filter(m => m.k !== 'an').length * .28; if (heat < .7 || g.riv[p].some(i => kd(i) === k)) continue; v += heat * (k > 26 ? [3, 3, 2, 1, 0][sn] : 1.6 + (k % 9 > 1 && k % 9 < 7 ? 1 : 0)); }
+    return v;
+  }
+  function choose(g, s, hand, N, lv) {   // 打哪張：先看離聽牌多近，再看進張多不多
+    const c = count(hand), sn = seen(g, s), wd = 27 + windOf(g, s); let best = null; const list = [];
+    for (let k = 0; k < 34; k++) if (c[k]) { c[k]--; list.push({ k, sh: shan(c, N) }); c[k]++; }
+    const lo = Math.min(...list.map(x => x.sh));
+    for (const x of list) {
+      let v = -(x.sh - lo) * 60;
+      if (x.sh === lo) { c[x.k]--; if (lo > 0 || 1) for (let k = 0; k < 34; k++) if (sn[k] < 4) { if (k < 27 ? !(c[k] || (k % 9 && c[k - 1]) || (k % 9 < 8 && c[k + 1]) || (k % 9 > 1 && c[k - 2]) || (k % 9 < 7 && c[k + 2])) : !c[k]) continue; c[k]++; if (shan(c, N) < lo) v += 4 - sn[k]; c[k]--; } c[x.k]++; }
+      if (x.k > 26 && c[x.k] === 1) v += x.k > 30 || x.k === 27 || x.k === wd ? .3 : 1.2; else if (x.k < 27 && (x.k % 9 === 0 || x.k % 9 === 8)) v += .4;
+      if (lv) v -= risk(g, s, x.k) * (lo > 1 ? 5 : lo === 1 ? 1.6 : .5); else v += Math.random() * 9;
+      v += Math.random() * .2; if (!best || v > best.v) best = { ...x, v };
+    }
+    return best;
+  }
+  function ai(g, s, lv) {
+    if (g.ph === 'sum') return { next: 1 };
+    const h = g.hands[s], N = need5(g)(s);
+    if (g.ph === 'claim') {
+      const o = g.q[0].o, id = g.dis.id, k = kd(id); if (o.hu && (lv || Math.random() < .5)) return { hu: 1 }; if (!lv && Math.random() < .4) return { pass: 1 };
+      const now = shan(count(h), N), after = use => { const r = h.filter(i => !use.includes(i)); return choose(g, s, r, N - 1, 1).sh; }, same = h.filter(i => kd(i) === k), val = k > 30 || k === 27 || k === 27 + windOf(g, s);
+      if (o.kong && shan(count(h.filter(i => !same.includes(i))), N - 1) <= now) return { kong: 1 };
+      if (o.pon) { const t = after(same.slice(0, 2)); if (t < now || (val && t === now && now > 0)) return { pon: 1 }; }
+      if (o.chi) { const b = o.chi.map(c => ({ c, t: after(c) })).sort((x, y) => x.t - y.t)[0]; if (b.t < now) return { chi: b.c }; }
+      return { pass: 1 };
+    }
+    if (g.drew != null && canHu(g, s)) return { hu: 1 };
+    for (const k of kongs(g, s)) { const c = count(h), four = c[k] === 4, base = choose(g, s, h, N, 1).sh; c[k] = 0; if (shan(c, four ? N - 1 : N) <= base) return { k }; }
+    const b = choose(g, s, h, N, lv), same = h.filter(i => kd(i) === b.k); return { d: same.includes(g.drew) ? g.drew : same[0] };
+  }
+  // 給畫面用：打哪張會聽牌 → 聽什麼
+  function ting(g, s) {
+    const h = g.hands[s], N = need5(g)(s), used = own(g, s), out = {}; if (h.length % 3 !== 2) return out;
+    for (const k of new Set(h.map(kd))) { const r = [...h]; r.splice(r.findIndex(i => kd(i) === k), 1); const w = waits(r, N, used); if (w.length) out[k] = w; }
+    return out;
+  }
+  return { name: '麻將', min: 4, max: 4, KEEP, WIND, kd, tname: name, count, windOf, shan, waits: (g, s) => waits(g.hands[s], need5(g)(s), own(g, s)), tai, splits, seen, ting, canHu, kongs, chis, deal, init, act, ai };
+})();
+GAMES.mj = MJ;
+</script>
+<script>
 /* ===== 狗血劇場：劇本、角色身分、計分規則（純資料與邏輯，不碰畫面） =====
    台詞格式 [誰, 台詞]：n 旁白、V 反派、A 本集主角、B 本集搭檔。{A}{B} 換成名字，{Aj} 是 A 的表面職業 */
 const PERSONA = [
@@ -727,7 +956,7 @@ GAMES.dr = DR;
 /* ===== 天梯：每支手機各存一份戰績，連線時互相補齊，排名由戰績現算 =====
    一筆戰績：{ i: 牌局編號, t: 結束時間, g: 遊戲, p: [[玩家id, 名字, 角色, 得分], …] }，只記真人，至少兩位才算 */
 const Lad = (() => {
-  const TIER = [['見習生', -1e9], ['挑戰者', 1015], ['高手', 1050], ['達人', 1100], ['大師', 1160], ['傳說', 1240]], KING = { all: '總冠軍', cc: '跳棋王', rk: '拉密王', b2: '大老二王', dr: '戲精王' };
+  const TIER = [['見習生', -1e9], ['挑戰者', 1015], ['高手', 1050], ['達人', 1100], ['大師', 1160], ['傳說', 1240]], KING = { all: '總冠軍', cc: '跳棋王', rk: '拉密王', b2: '大老二王', mj: '麻將王', dr: '戲精王' };
   const season = t => { const d = new Date(t); return d.getFullYear() * 12 + d.getMonth(); }, sName = s => `${Math.floor(s / 12)} 年 ${s % 12 + 1} 月`;
   const tier = pt => { let i = 0; TIER.forEach((x, k) => { if (pt >= x[1]) i = k; }); return i; };
   // 外來戰績先檢查格式
@@ -891,6 +1120,9 @@ const WORDS = [
   ...['三', '四', '五', '六', '七', '八', '九', '十', 'J', 'Q', 'K', 'A', '老二'].map((w, i) => ['r' + i, w, '點數']),
   ...['梅花', '方塊', '紅心', '黑桃'].map((w, i) => ['u' + i, w, '花色']),
   ...['加油', '快點啦', '好強', '哈哈哈', '等我一下', '再來一局'].map((w, i) => ['e' + i, w, '喊話']),
+  ['mc', '吃', '麻將'], ['mp', '碰', '麻將'], ['mk', '槓', '麻將'], ['mh', '胡了', '麻將'], ['mz', '自摸', '麻將'], ['mf', '補花', '麻將'],
+  ['m1', '一', '麻將'], ['m2', '二', '麻將'], ['mw', '萬', '麻將'], ['mt', '筒', '麻將'], ['ms', '條', '麻將'],
+  ...['東風', '南風', '西風', '北風', '紅中', '發財', '白板'].map((w, i) => ['z' + i, w, '麻將']),
 ];
 const WTXT = Object.fromEntries(WORDS.map(w => [w[0], w[1]])), EMO = WORDS.filter(w => w[0][0] === 'e' && w[0].length === 2).map(w => w[1]);
 // 口頭禪：文字自己打，聲音自己錄；文字存在語音包的 _q 裡，跟錄音一起傳給同房的人
@@ -1268,15 +1500,101 @@ const MG = {
 const DA = { drskip() { D.skip = true; D.tap?.(); }, drgo: v => drAct(+v), drnowait() { const a = S.A[me().id]; if (a) { a.skip = 1; S.net.put('a', me().id, a); drTick(); } }, drs: v => lob(R => R.opt.dr = +v) };
 </script>
 <script>
+/* ===== 麻將：牌面、牌桌、操作 ===== */
+const MJG = '#178a57', MJB = '#2456c9', MJR = '#d8322c';
+const MJSPRITE = (() => {
+  const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * .66}" fill="none" stroke="#fff" stroke-width="${r * .2}"/><circle cx="${x}" cy="${y}" r="${r * .24}" fill="#fff"/>`;
+  const bam = (x, y, h, c, rz = 0) => `<g transform="translate(${x} ${y}) rotate(${rz})"><path d="M-4 ${-h / 2 + 2.500}q0-2.500 4-2.500t4 2.500q0 2.500-1.300 3.500V-3q1.800 1 1.800 3t-1.800 3v${h / 2 - 9}q1.300 1 1.300 3.500 0 2.500-4 2.500t-4-2.500q0-2.500 1.300-3.500V3Q-4.500 2-4.500 0t1.800-3v${-(h / 2 - 9)}Q-4 ${-h / 2 + 5}-4 ${-h / 2 + 2.500}Z" fill="${c}"/><path d="M-1 ${-h / 2 + 7}V-5M-1 5V${h / 2 - 7}" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".75"/></g>`;
+  const txt = (t, y, z, c, x = 30) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="900" fill="${c}">${t}</text>`;
+  const petal = (n, r, l, w, c, x = 30, y = 26) => range(n).map(i => `<ellipse cx="${x}" cy="${y - r}" rx="${w}" ry="${l}" fill="${c}" transform="rotate(${i * 360 / n} ${x} ${y})"/>`).join('');
+  const D = [
+    dot(30, 40, 25, MJG) + petal(8, 12, 6, 3.4, '#fff', 30, 40) + `<circle cx="30" cy="40" r="7.500" fill="${MJR}"/>`,
+    dot(30, 21, 14, MJG) + dot(30, 59, 14, MJB), dot(14, 16, 10.5, MJB) + dot(30, 40, 10.5, MJR) + dot(46, 64, 10.5, MJG),
+    dot(16, 21, 11.5, MJB) + dot(44, 21, 11.5, MJG) + dot(16, 59, 11.5, MJG) + dot(44, 59, 11.5, MJB), dot(14, 17, 10, MJB) + dot(46, 17, 10, MJG) + dot(30, 40, 10, MJR) + dot(14, 63, 10, MJG) + dot(46, 63, 10, MJB),
+    [16, 44].map(x => dot(x, 15, 10, MJG) + dot(x, 41, 10, MJR) + dot(x, 65, 10, MJR)).join(''), dot(12, 12, 8.5, MJG) + dot(30, 20, 8.5, MJG) + dot(48, 28, 8.5, MJG) + [17, 43].map(x => dot(x, 47, 9, MJR) + dot(x, 68, 9, MJR)).join(''),
+    [17, 43].map(x => [12, 31, 50, 69].map(y => dot(x, y, 8.8, MJB)).join('')).join(''), [12, 30, 48].map(x => dot(x, 14, 8.2, MJG) + dot(x, 40, 8.2, MJR) + dot(x, 66, 8.2, MJB)).join('')];
+  const bird = `<path d="M34 50Q52 52 55 74Q40 76 30 62Z" fill="${MJB}"/><path d="M30 52Q42 62 40 77Q27 74 23 60Z" fill="${MJG}"/><path d="M24 54Q28 66 21 76Q12 70 14 56Z" fill="${MJR}"/><path d="M12 36Q12 16 30 16Q47 17 47 34Q47 58 28 58Q12 57 12 36Z" fill="${MJG}"/><path d="M30 34Q46 32 49 46Q38 54 27 47Z" fill="#7fd0a4"/><path d="M27 16Q22 5 30 3Q30 9 34 8Q33 12 36 14Z" fill="${MJR}"/><path d="M13 29 3 33 13 37Z" fill="#f5a623"/><circle cx="22" cy="28" r="5" fill="#fff"/><circle cx="21" cy="28" r="2.600" fill="#23283c"/>`;
+  const S3 = (y, h, c = MJG, m = c) => bam(12, y, h, c) + bam(30, y, h, m) + bam(48, y, h, c);
+  const B = [bird, bam(30, 21, 34, MJG) + bam(30, 59, 34, MJB), bam(30, 21, 34, MJB) + bam(16, 59, 34, MJG) + bam(44, 59, 34, MJG), bam(16, 21, 34, MJG) + bam(44, 21, 34, MJB) + bam(16, 59, 34, MJB) + bam(44, 59, 34, MJG), bam(13, 21, 33, MJG) + bam(47, 21, 33, MJB) + bam(30, 40, 33, MJR) + bam(13, 59, 33, MJB) + bam(47, 59, 33, MJG),
+    S3(21, 34) + S3(59, 34, MJB), bam(30, 14, 23, MJR) + S3(40, 23) + S3(66, 23), bam(9, 21, 33, MJG) + bam(51, 21, 33, MJG) + bam(22, 23, 31, MJG, 26) + bam(38, 23, 31, MJG, -26) + bam(9, 59, 33, MJB) + bam(51, 59, 33, MJB) + bam(22, 57, 31, MJB, -26) + bam(38, 57, 31, MJB, 26), S3(14, 23, MJG, MJR) + S3(40, 23, MJG, MJR) + S3(66, 23, MJG, MJR)];
+  const flower = [petal(5, 9, 9, 7.500, '#ff8fb1') + '<circle cx="30" cy="26" r="4" fill="#ffd23f"/>', petal(8, 15, 5, 2.600, '#ff9f2e') + '<circle cx="30" cy="26" r="9.500" fill="#ffc21a"/>', '<path d="M30 7Q48 14 45 32Q38 42 30 44Q22 42 15 32Q12 14 30 7Z" fill="#e8622c"/><path d="M30 14V48M30 26 21 20M30 26 39 20M30 35 22 30M30 35 38 30" stroke="#fff" stroke-width="2" fill="none"/>', range(3).map(i => `<path d="M30 8V44M25 12 30 17 35 12M25 40 30 35 35 40" stroke="#3b9ce0" stroke-width="3.600" fill="none" stroke-linecap="round" transform="rotate(${i * 60} 30 26)"/>`).join(''),
+    petal(5, 9, 8, 7.500, MJR) + '<circle cx="30" cy="26" r="4" fill="#ffd23f"/>', petal(3, 10, 10, 6, '#8d5bd1') + petal(3, 7, 7, 4, '#c6a2f2', 30, 26).replace(/rotate\(/g, 'rotate(60 30 26) rotate(') + '<circle cx="30" cy="26" r="3.500" fill="#ffd23f"/>', bam(22, 27, 36, MJG) + `<path d="M28 20Q42 8 50 12Q44 24 28 22ZM28 32Q42 26 50 34Q40 42 28 35Z" fill="${MJG}"/>`, petal(12, 11, 7.5, 2.8, '#f0a500') + '<circle cx="30" cy="26" r="5" fill="#d97a00"/>'];
+  const face = k => k < 9 ? txt(MJ.tname(k)[0], 36, 34, '#1f3b8f') + txt('萬', 73, 35, MJR) : k < 18 ? D[k - 9] : k < 27 ? B[k - 18] : k < 31 ? txt(MJ.WIND[k - 27], 59, 52, '#1f2f6b') : k === 31 ? txt('中', 59, 52, MJR) : k === 32 ? txt('發', 58, 50, MJG) : k === 33 ? `<rect x="9" y="10" width="42" height="60" rx="5" fill="none" stroke="${MJB}" stroke-width="5"/><rect x="17" y="18" width="26" height="44" rx="2" fill="none" stroke="${MJB}" stroke-width="2"/>` : flower[k - 34] + txt(MJ.tname(k), 74, 26, k < 38 ? MJR : MJB) + txt((k - 34) % 4 + 1, 15, 16, k < 38 ? MJR : MJB, 8);
+  return range(42).map(k => `<symbol id="mj${k}" viewBox="0 0 60 80">${face(k)}</symbol>`).join('');
+})();
+const mjArt = (x, y, w, k, rz = 0) => `<g transform="translate(${x} ${y}) rotate(${rz})"><rect x="${-w / 2}" y="${-w * .67 + w * .12}" width="${w}" height="${w * 1.34}" rx="${w * .15}" fill="#1f9d63" stroke="${LINE}" stroke-width="${w * .06}"/><rect x="${-w / 2}" y="${-w * .67}" width="${w}" height="${w * 1.34}" rx="${w * .15}" fill="#fffdf4" stroke="${LINE}" stroke-width="${w * .06}"/><use href="#mj${k}" x="${-w * .4}" y="${-w * .535}" width="${w * .8}" height="${w * 1.07}"/></g>`;
+POSTER.mj = () => `<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><circle cx="60" cy="54" r="58" fill="#3cc088"/>${mjArt(29, 58, 36, 18, -13)}${mjArt(91, 58, 36, 32, 13)}${mjArt(60, 50, 42, 31, 0)}</svg>`;
+
+/* ---- 牌 ---- */
+const mjt = (id, cls = '', tag = 'span', more = '') => { const k = MJ.kd(id); return `<${tag} class="mjt ${cls}" data-id="${id}" ${tag === 'button' ? `aria-label="${MJ.tname(k)}"` : `role="img" aria-label="${MJ.tname(k)}"`}><svg viewBox="0 0 60 80"><use href="#mj${k}"/></svg>${more}</${tag}>`; };
+const mjk = (k, cls = '') => mjt(k < 34 ? k * 4 : k + 102, cls), mjName = s => { const x = S.R.seats[s]; return x.id === me().id && !(S.net.local && humans() > 1) ? '你' : esc(x.name); };
+const meld = m => `<span class="mld">${m.k === 'an' ? m.t.map((i, n) => n === 1 || n === 2 ? mjt(i) : '<span class="mjt bk"></span>').join('') : m.t.map(i => mjt(i)).join('')}</span>`;
+const mjLeft = (g, s, ks) => { const c = MJ.seen(g, s); return ks.map(k => `${mjk(k, 'mi')}<small>剩 ${4 - c[k]}</small>`).join(''); };
+
+/* ---- 牌桌 ---- */
+function bMJ() {
+  const g = S.R.g, el = $('#board'), m = Math.max(0, mySeat()); el.classList.toggle('fin', g.ph === 'sum'); if (g.ph === 'sum') { if (S.mjS !== g.no + '/' + S.R.round) el.scrollTop = 0; S.mjS = g.no + '/' + S.R.round; el.innerHTML = mjResult(g); return; }
+  const l = g.last, lastId = l && l.k !== 'next' && l.id != null ? l.id : null, fl = s => g.fl[s].length ? `<i class="fw">${g.fl[s].map(i => `<u class="${i < 140 ? 'r' : 'b'}">${MJ.tname(MJ.kd(i))}</u>`).join('')}</i>` : '';
+  const zone = (s, c) => { const x = S.R.seats[s], P = S.P[x.id]; return `<section class="mz ${c}"><div class="mh ${g.ph === 'play' && g.turn === s ? 'on' : ''} ${P?.off ? 'off' : ''}" data-s="${s}">${pav(x)}<b class="${s === g.dealer ? 'dl' : ''}">${MJ.WIND[MJ.windOf(g, s)]}</b><span class="mn2"><span class="nm">${mjName(s)}</span><small>${P?.left ? '電腦代打' : P?.off ? '離線' : g.pts[s] + ' 分'}</small></span></div>${fl(s)}${g.mel[s].length ? `<div class="mls">${g.mel[s].map(meld).join('')}</div>` : ''}<div class="rv">${g.riv[s].map(i => mjt(i, i === lastId ? 'lt' : '')).join('')}</div></section>`; };
+  const who = l && lastId != null ? ({ d: '打出', chi: '吃', pon: '碰', kong: '槓', an: '暗槓', add: '加槓', pass: '打出' })[l.k] : '', show = g.dis?.id ?? lastId, by = g.dis?.s ?? l?.s;
+  el.innerHTML = zone((m + 2) % 4, 'zt') + zone((m + 3) % 4, 'zl') + `<div class="zc"><small>東風圈${g.lian ? '・連 ' + g.lian : ''}</small>${show != null && l.k !== 'pass' || g.dis ? `${mjt(show, 'bg')}<b>${mjName(by)} ${g.dis && !g.add ? '打出' : who}</b>` : `<b class="go">第 ${g.no} 局</b>`}<small>還有 <em>${Math.max(0, g.wall.length - MJ.KEEP)}</em> 張</small></div>` + zone((m + 1) % 4, 'zr') + zone(m, 'zb');
+}
+function mjResult(g) {
+  const { hu, d } = g.res, R = S.R, nx = g.next, tiles = h => { const hand = [...g.hands[h.s]]; if (h.self && h.id != null) hand.splice(hand.indexOf(h.id), 1); return `<div class="wt">${g.mel[h.s].map(meld).join('')}<span class="mld">${hand.sort((a, b) => a - b).map(i => mjt(i)).join('')}</span>${h.id != null ? mjt(h.id, 'lt') : ''}${g.fl[h.s].map(i => mjt(i, 'f')).join('')}</div>`; };
+  return `<div class="mrs">${hu.length ? hu.map(h => `<section class="hu"><div class="row">${pav(R.seats[h.s], 'h')}<div class="grow"><h3>${mjName(h.s)}${h.self ? ' 自摸' : ' 胡了'}</h3><p class="mut">${h.self ? '三家都要付' : mjName(h.from) + ' 放槍'}${h.more ? `，莊家多付 ${h.more} 台` : ''}</p></div><div class="tt"><b>${h.tai}</b> 台</div></div>${tiles(h)}<div class="ti">${h.items.map(i => `<span>${esc(i[0])}<b>${+i[1]}</b></span>`).join('') || '<span>屁胡，只算底</span>'}</div></section>`).join('') : `<section class="hu dead"><h3>流局</h3><p class="mut">牌摸完了，沒有人胡，莊家連莊</p></section>`}
+  <div class="sc4">${range(4).map(i => (g.dealer + i) % 4).map(s => `<div data-s="${s}">${pav(R.seats[s], d[s] > 0 ? 'h' : d[s] < 0 ? 's' : '')}<span class="nm">${mjName(s)}</span><em class="${d[s] > 0 ? 'up' : d[s] < 0 ? 'dn' : ''}">${d[s] > 0 ? '+' : ''}${d[s]}</em><small>共 ${g.pts[s]}</small></div>`).join('')}</div>${g.over ? '' : `<p class="mut">下一局 ${mjName(nx.dealer)} 當莊${nx.lian ? `（連 ${nx.lian}）` : ''}${nx.past > 0 ? `，這圈還剩 ${4 - nx.past} 個莊` : ''}</p>`}</div>`;
+}
+function aMJ(mine, who, stuck) {
+  const g = S.R.g, s = mySeat(), hide = s < 0 || curtain(); if (hide) mine = false; const btn = (a, t, c = '', v = '') => `<button class="btn s ${c}" data-a="${a}" data-v="${v}">${t}</button>`;
+  if (g.ph === 'sum') return `<div class="row">${drBoss() ? '<button class="btn p" data-a="mjn">下一局</button>' : '<p class="say">等房主開下一局…</p>'}</div>`;
+  const hand = hide ? [] : [...g.hands[s]], N = 5 - (hide ? 0 : g.mel[s].length), full = hand.length % 3 === 2, drew = mine && g.ph === 'play' && hand.includes(g.drew) ? g.drew : null, sel = [...S.sel][0];
+  if (S.mjC?.R !== S.R || S.mjC.s !== s) S.mjC = { R: S.R, s, ting: !hide && mine && full ? MJ.ting(g, s) : {}, wait: !hide && !full && hand.length ? MJ.waits(g, s) : [], tip: S.big && mine && !hide ? MJ.ai(g, s, 1) : null };
+  const { wait, tip } = S.mjC, ting = drew != null && MJ.canHu(g, s) && sel == null ? {} : S.mjC.ting; let msg = g.ph === 'claim' && !mine ? '看看有沒有人要…' : who, b = '', use = [];
+  if (mine && g.ph === 'claim') {
+    const o = g.q[0].o, id = g.dis.id, mini = c => `<i class="mn">${[...c, id].sort((x, y) => x - y).map(i => mjt(i, i === id ? 'mi lt' : 'mi')).join('')}</i>`; use = o.chi && !o.pon ? o.chi.flat() : hand.filter(i => MJ.kd(i) === MJ.kd(id));
+    msg = `${mjName(g.dis.s)} ${g.add ? '加槓' : '打'} ${MJ.tname(MJ.kd(id))}，${o.hu ? '可以胡了！' : '要不要？'}`;
+    b = (o.hu ? btn('mjh', '胡！', 'p') : '') + (o.kong ? btn('mjg', '槓', 'y') : '') + (o.pon ? btn('mjp', '碰', 'y') : '') + (o.chi || []).map(c => btn('mjc', '吃' + mini(c), 'y', c.join())).join('') + btn('mjx', '過');
+  } else if (mine) {
+    const hu = drew != null && MJ.canHu(g, s), ks = MJ.kongs(g, s), t = sel != null && ting[MJ.kd(sel)], any = Object.keys(ting).length;
+    msg = hu && sel == null ? '自摸了！按「自摸」' : t ? `<span class="tg2">打這張就聽 ${mjLeft(g, s, t)}</span>` : sel != null ? `打 ${MJ.tname(MJ.kd(sel))}？再點一下就打出去` : any ? '可以聽牌了！打有「聽」字的牌' : tip?.d != null ? '輪到你，發亮的是建議打的牌' : '輪到你，選一張打出去';
+    b = (hu ? btn('mjh', '自摸！', 'p') : '') + ks.map(k => btn('mjk', '槓 ' + MJ.tname(k), 'y', k)).join('') + btn('hint', ic('bulb') + '提示') + `<button class="btn s ${hu ? '' : 'p'}" data-a="mjd" ${sel == null ? 'disabled' : ''}>打出</button>`;
+  } else { b = stuck; if (wait.length) msg = `<span class="tg2">聽牌中 ${mjLeft(g, s, wait)}</span>`; }
+  const list = hand.filter(i => i !== drew).sort((x, y) => x - y), per = innerWidth >= 700 ? 17 : S.big && innerHeight >= 740 ? 7 : 9, all = drew != null ? [...list, drew] : list, rows = range(Math.ceil(all.length / per)).map(i => all.slice(i * per, i * per + per));
+  const one = i => mjt(i, [sel === i ? 'sel' : '', i === drew ? 'dw' : '', use.includes(i) ? 'us' : '', tip?.d === i ? 'tip' : ''].join(' '), 'button', (MJ.kd(i) < 27 ? `<i class="dg">${MJ.kd(i) % 9 + 1}</i>` : '') + (ting[MJ.kd(i)] && mine ? '<i class="tn">聽</i>' : ''));
+  return `<p class="say">${msg}</p>${all.length ? `<div class="mjh" style="--n:${per}">${rows.map(r => `<div>${r.map(one).join('')}</div>`).join('')}</div>` : ''}${b ? `<div class="row wr">${b}</div>` : ''}`;
+}
+function tapMJ(id) {
+  const g = S.R.g; if (!myTurn() || g.ph !== 'play') return; if (S.sel.has(id)) { if (play({ d: id })) Snd.fx('place'); return; } S.sel.clear(); S.sel.add(id); Snd.fx('tap'); acts();
+}
+
+/* ---- 演出 ---- */
+const mjSay = k => k < 27 ? [k % 9 < 2 ? 'm' + (k % 9 + 1) : 'r' + (k % 9 - 2), 'm' + 'wts'[k / 9 | 0]] : ['z' + (k - 27)];
+function fxMJ(g) {
+  const l = g.last, seat = S.R.seats[l.s], say = (s, k) => Snd.say(S.R.seats[s], k), W = { chi: ['吃！', 'mc'], pon: ['碰！', 'mp'], kong: ['', 'mk'], an: ['', 'mk'], add: ['', 'mk'], hu: ['', 'mh'], zimo: ['', 'mz'] }[l.k];
+  if (l.k === 'd') { Snd.fx('place'); say(l.s, mjSay(MJ.kd(l.id))); } else if (l.k === 'next') Snd.fx('draw'); else if (l.k === 'dead') { toast('流局，莊家連莊', 3000); Snd.fx('draw'); }
+  if (W) { Snd.fx('place'); if (W[0]) bubble(l.s, W[0]); say(l.s, [W[1]]); }
+  if (g.fx) { cutin(S.R.seats[g.fx.s], g.fx.text, g.fx.big ? 'h' : ''); if (g.fx.big) { const c = quip(seat.id, 'cw') ? 'cw' : ''; if (c) { say(l.s, [c]); setTimeout(() => bubble(l.s, quip(seat.id, c)), 500); } Snd.fx('win'); } }
+  if (g.fs) { const { s, t } = g.fs; setTimeout(() => bubble(s, '補花 ' + t.map(i => MJ.tname(MJ.kd(i))).join('')), 350); if (Snd.waiting < 2) say(s, ['mf']); }
+  if (g.over) { const z = g.rank.at(-1), t = quip(S.R.seats[z]?.id, 'cl'); if (t && z !== l.s) { say(z, ['cl']); setTimeout(() => bubble(z, t), 1200); } }
+  if (myTurn() && !S.net.local) { if (!S.big) setTimeout(() => Snd.fx('turn'), 400); try { navigator.vibrate?.(60); } catch { } }
+}
+const MA = {
+  mjd: () => { const id = [...S.sel][0]; if (id != null) play({ d: id }); }, mjh: () => play({ hu: 1 }), mjk: v => play({ k: +v }), mjg: () => play({ kong: 1 }), mjp: () => play({ pon: 1 }), mjc: v => play({ chi: v.split(',').map(Number) }), mjx: () => play({ pass: 1 }), mjn: () => play({ next: 1 }), len: () => lob(R => R.opt.len = R.opt.len === false),
+};
+function mjHint(a) {
+  if (a.d != null) { S.sel.clear(); S.sel.add(a.d); acts(); } else toast(a.hu ? '可以胡了，恭喜！' : a.k != null || a.kong ? '建議槓' : a.pon ? '建議碰' : a.chi ? `建議用 ${a.chi.map(i => MJ.tname(MJ.kd(i))).join('、')} 去吃` : '這張不用拿，按「過」');
+}
+</script>
+<script>
 /* ===== 畫面 ===== */
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const SUIT = ['M12 3a4.6 4.600 0 0 0-3.900 7A4.700 4.700 0 1 0 11 17.500L10 21.500h4l-1-4A4.700 4.700 0 1 0 15.900 10 4.600 4.600 0 0 0 12 3Z', 'M12 2 20 12 12 22 4 12Z', 'M12 21C4 15 2 11.500 2 8a5 5 0 0 1 10-1.800A5 5 0 0 1 22 8c0 3.500-2 7-10 13Z', 'M12 2C5 8 2.500 11 2.500 14.200A4.300 4.300 0 0 0 10.900 17L10 21.500h4L13.100 17a4.300 4.300 0 0 0 8.400-2.800C21.500 11 19 8 12 2Z'];
-$('#defs').innerHTML = SPRITE + NSPRITE + SUIT.map((d, i) => `<symbol id="su${i}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')
+$('#defs').innerHTML = SPRITE + NSPRITE + MJSPRITE + SUIT.map((d, i) => `<symbol id="su${i}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')
   + ['<circle cx="6" cy="6" r="5"/>', '<path d="M6 1 11.500 11H.5Z"/>', '<rect x="1.500" y="1.500" width="9" height="9"/>', '<path d="m6 .5 1.700 3.600 3.900.5-2.900 2.700.8 3.900L6 9.300l-3.500 1.900.8-3.900L.4 4.600l3.900-.5Z"/>'].map((d, i) => `<symbol id="mk${i}" viewBox="0 0 12 12">${d}</symbol>`).join('');
 const ICON = { back: 'M15 5l-7 7 7 7', on: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11', off: 'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5', help: 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.1', chat: 'M4 5h16v11h-9l-5 4v-4H4z', x: 'M5 5l14 14M19 5L5 19', plus: 'M12 5v14M5 12h14', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M6 11a6 6 0 0 0 12 0M12 17v4', send: 'M4 12l16-7-6 16-3-7z', bulb: 'M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2H9c0-.5-.2-1.200-1-2', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9', set: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5', phone: 'M7 3h10v18H7zM11 18h2', cam: 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7', cup: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v4M8 20h8' };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const GINFO = { cc: { c: 'var(--yel)', t: 'var(--ink)', sub: '2～6 人' }, rk: { c: 'var(--red)', t: '#fff', sub: '2～4 人' }, b2: { c: 'var(--blu)', t: '#fff', sub: '4 人' }, dr: { c: '#c2255c', t: '#fff', sub: '3～6 人，全家一起演短劇' } };
+const GINFO = { cc: { c: 'var(--yel)', t: 'var(--ink)', sub: '2～6 人' }, rk: { c: 'var(--red)', t: '#fff', sub: '2～4 人' }, b2: { c: 'var(--blu)', t: '#fff', sub: '4 人' }, mj: { c: '#178a57', t: '#fff', sub: '4 人，台灣 16 張' }, dr: { c: '#c2255c', t: '#fff', sub: '3～6 人，全家一起演短劇' } };
 const PC = ['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c', '#a35bf0', '#ff86c3'];
 
 /* ---- 存檔 ---- */
@@ -1370,6 +1688,7 @@ const RULES = {
   dr: ['全家一起演一部五集短劇，每集演到最緊張的時候，就停下來玩一個小關卡。', '大家同時玩，全家平均分數過標準，劇情就往爽的方向走；沒過，反派就得逞。', '每個角色都有表面身分和隱藏身分。每集拿最多讚的人，身分會當場被揭穿。', '每個角色有一個絕招，整部戲只能用一次，在小關卡開始前發動。', '有一個人是內鬼，會偷偷希望大家失敗。看完五集一起投票抓出來。', '最後讚最多的人，就是本季戲精。', '有真人照片和口頭禪的人，會用自己的臉和聲音演出。'],
   cc: ['把自己的 10 顆棋子全部搬到正對面的角落，最先完成的人贏。', '一次走一顆：可以走到旁邊的空格，也可以跳過緊鄰的一顆棋子（自己或別人的都行）。', '跳完還能繼續跳，就可以一路連跳。', '不能停在別人的角落，但可以跳過去。', '開啟「超級跳」後，中間隔一樣多的空格也能跳。', '有人先完成時，如果把你的棋子關在你家裡出不來，那顆會跟他還在外面的棋子換位。'],
   rk: ['每人 14 張牌，最先把手牌出完的人贏。', '同數字不同顏色 3～4 張，或同顏色連號 3 張以上，就是一組。', '第一次出牌要只用手牌湊滿 30 分（破冰），之後就能拆桌上的牌重新組合。', '每回合最後，桌上每一組都要成立。沒牌可出就抽一張，換下一位。', '鬼牌可以當任何一張；留在手上算 30 分。', '操作：點牌選起來，再點「＋」放過去，也可以直接拖。'],
+  mj: ['四個人玩，每人 16 張。輪到你就摸一張、打一張，先湊成五組加一對（眼睛）就胡牌。', '一組可以是同花色連號三張（順子），或一模一樣三張（刻子）。字牌不能組順子。', '別人打出的牌：下家可以「吃」成順子，任何人都可以「碰」成刻子、「槓」四張，湊滿就能「胡」。先後順序是胡、碰槓、吃。', '別人打的牌讓你胡，只有他付分數；自己摸到叫「自摸」，三家都要付。同一張牌可以好幾家一起胡。', '摸到花牌會自動亮出來，再補一張。', '分數是底 30，每一台加 10。常見的台：門清 1、自摸 1（門清自摸 3）、獨聽 1、紅中發財白板各 1、門風圈風各 1、正花 1、平胡 2、三暗刻 2、碰碰胡 4、混一色 4、清一色 8。', '莊家多算 1 台，每連莊一次再加 2 台。莊家胡牌或流局就連莊。牌山剩 16 張還沒人胡就是流局。', '打一圈是四個人都當過莊才結束。台數各家習慣不同，這裡用台灣常見的算法。'],
   b2: ['點數大小：2 最大，接著 A、K、Q…到 3 最小。花色：黑桃 > 紅心 > 方塊 > 梅花。', '拿到梅花 3 的人先出，第一手要包含梅花 3。', '牌型：單張、對子、順子、葫蘆、鐵支、同花順。要跟桌上同牌型，而且更大。', '鐵支和同花順可以壓任何牌型；同花順大過鐵支。', '順子最大是 2-3-4-5-6，再來是 10-J-Q-K-A，最小是 A-2-3-4-5。', 'PASS 之後，輪回來還是可以出。連續三家 PASS，最後出牌的人重新出。', '計分：剩幾張扣幾分，10 張以上兩倍，一張都沒出三倍，全部給贏家。'],
 };
 const rulesDlg = g => dlg(`${head(GAMES[g].name + '怎麼玩')}<ol class="rules">${RULES[g].map(x => `<li>${x}</li>`).join('')}</ol>`);
@@ -1380,7 +1699,7 @@ const soundDlg = () => dlg(`${head('設定')}<div>${sw('big', S.big, '長輩模�
 const saveVoice = id => { const ok = disk.set('v.' + id, hasPack(id) ? Snd.packs[id] : null); if (!ok) toast('這台裝置存不下了，關掉網頁後錄音會不見'); try { navigator.storage?.persist?.().catch(() => { }); } catch { } shareVoice(); };
 function voicesDlg() {
   const list = () => S.profs.map(p => { const n = voiceCount(p.id); return `<div class="vp"><div class="row"><div style="width:52px">${pav(p)}</div><div class="grow"><b class="nm">${esc(p.name) || '未命名'}</b><span class="mut">${n ? `已錄 ${n}／${WORDS.length} 個詞` : '還沒錄報牌'}</span></div>${n ? `<button class="btn s" data-t="${p.id}">試聽</button>` : ''}</div><div class="row two"><button class="btn s y" data-r="${p.id}">${n ? '修改報牌' : '錄報牌'}</button><button class="btn s" data-q="${p.id}">口頭禪</button><button class="btn s" data-ph="${p.id}">照片</button></div></div>`; }).join('');
-  dlg(`${head('家人語音和照片')}<p class="mut">每人照著唸 ${WORDS.length} 個短詞，大約兩分鐘。連線時，名字相同的家人會自動套用。</p><div style="display:grid;gap:10px">${list()}</div><button class="btn s" id="vadd">${ic('plus')}加一位家人</button><div class="row two"><button class="btn s" id="vout" ${S.profs.some(p => hasPack(p.id)) || S.rec.length ? '' : 'disabled'}>備份</button><label class="btn s">還原<input type="file" id="vin" accept=".txt,.json,text/plain,application/json" hidden></label></div><p class="mut">錄音和照片只存在這台裝置；開房連線時，才會加密傳給同一個房間的人。換手機或重裝前，先按「備份」，錄音、照片和天梯戰績會存成一個檔案。請本人同意再錄、再拍。</p>`, () => { if (S.view === 'home') vHome(); });
+  dlg(`${head('家人語音和照片')}<p class="mut">每人照著唸 ${WORDS.length} 個短詞，大約三分鐘。連線時，名字相同的家人會自動套用。</p><div style="display:grid;gap:10px">${list()}</div><button class="btn s" id="vadd">${ic('plus')}加一位家人</button><div class="row two"><button class="btn s" id="vout" ${S.profs.some(p => hasPack(p.id)) || S.rec.length ? '' : 'disabled'}>備份</button><label class="btn s">還原<input type="file" id="vin" accept=".txt,.json,text/plain,application/json" hidden></label></div><p class="mut">錄音和照片只存在這台裝置；開房連線時，才會加密傳給同一個房間的人。換手機或重裝前，先按「備份」，錄音、照片和天梯戰績會存成一個檔案。請本人同意再錄、再拍。</p>`, () => { if (S.view === 'home') vHome(); });
   $('#vout').onclick = backup; $('#vin').onchange = e => e.target.files[0] && restore(e.target.files[0]);
   $('#vadd').onclick = () => { const p = { id: rid(), name: '', av: range(8).find(i => !S.profs.some(q => q.av === i)) ?? 0 }; profDlg(p, '這位家人是誰？', () => { S.profs.push(p); saveProfs(); recDlg(p); }); };
   $('#dlg').onclick = e => { const t = e.target.closest('[data-t]'), r = e.target.closest('[data-r]'), q = e.target.closest('[data-q]'), h = e.target.closest('[data-ph]'); if (h) photoDlg(S.profs.find(p => p.id === h.dataset.ph), voicesDlg); if (q) quipDlg(S.profs.find(p => p.id === q.dataset.q)); if (t) sample(S.profs.find(p => p.id === t.dataset.t)); if (r) recDlg(S.profs.find(p => p.id === r.dataset.r)); };
@@ -1523,7 +1842,7 @@ const rankOf = p => { const b = Lad.board(S.rec, 'all', Lad.season(Date.now())),
 const badge = pt => { const t = Lad.tier(pt); return `<span class="bd t${t}">${Lad.TIER[t][0]}</span>`; };
 function vRank(g = S.rankG || 'all') {
   S.view = 'rank'; S.rankG = g; const now = Lad.season(Date.now()), b = Lad.board(S.rec, g, now), d = new Date(), left = new Date(d.getFullYear(), d.getMonth() + 1, 1) - d, days = Math.ceil(left / 864e5), mine = me();
-  const past = [...new Set(S.rec.map(r => Lad.season(r.t)))].filter(s => s < now).sort((a, b) => b - a).slice(0, 12), col = { all: '#fff', cc: 'var(--yel)', rk: 'var(--red)', b2: 'var(--blu)', dr: '#c2255c' }, tx = { all: 'var(--ink)', cc: 'var(--ink)', rk: '#fff', b2: '#fff', dr: '#fff' };
+  const past = [...new Set(S.rec.map(r => Lad.season(r.t)))].filter(s => s < now).sort((a, b) => b - a).slice(0, 12), col = { all: '#fff', cc: 'var(--yel)', rk: 'var(--red)', b2: 'var(--blu)', mj: '#178a57', dr: '#c2255c' }, tx = { all: 'var(--ink)', cc: 'var(--ink)', rk: '#fff', b2: '#fff', mj: '#fff', dr: '#fff' };
   const pod = [b[1], b[0], b[2]].map((e, i) => { const n = [2, 1, 3][i]; return e ? `<div class="pd p${n}">${n === 1 ? `<span class="kg">${Lad.KING[g]}</span>` : ''}${pav(e, n === 1 ? 'h' : '')}<b class="nm">${esc(e.name)}</b><span class="pt">${e.pt}</span><div class="bx">${n}</div></div>` : `<div class="pd p${n} no"><div class="bx">${n}</div></div>`; }).join('');
   app.innerHTML = `<main class="lobby rank"><div class="bar"><button class="ib" data-a="home" aria-label="回首頁">${ic('back')}</button><h2>天梯排行</h2><button class="ib" data-a="rankhelp" aria-label="天梯說明">${ic('help')}</button></div>
   <div class="tabs four">${[['all', '總榜'], ...Object.keys(GAMES).map(k => [k, k === 'dr' ? '劇場' : GAMES[k].name])].map(([k, t]) => `<button data-a="rank" data-v="${k}" style="--c:${k === 'all' ? 'var(--teal)' : col[k]};--t:${k === 'all' ? '#fff' : tx[k]}" aria-pressed="${k === g}">${t}</button>`).join('')}</div>
@@ -1538,8 +1857,8 @@ const isHost = () => !!S.net?.local || S.R?.host === me().id || (S.P[S.R?.host]?
 const mySeat = () => S.net?.local ? (S.vs >= 0 ? S.vs : S.R.seats.findIndex(s => !s.ai)) : S.R.seats.findIndex(s => s.id === me().id);
 const isBot = s => !!(s.ai || S.P[s.id]?.left);
 const humans = () => S.R.seats.filter(s => !s.ai).length;
-const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.t === 'dr' || g.over || R.status !== 'play') return false; return g.turn === mySeat() && !isBot(R.seats[g.turn]); };
-const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && g.t !== 'dr' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
+const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.t === 'dr' || g.ph === 'sum' || g.over || R.status !== 'play') return false; return g.turn === mySeat() && !isBot(R.seats[g.turn]); };
+const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && g.t !== 'dr' && g.ph !== 'sum' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
 const pl = () => ({ id: me().id, name: me().name, av: me().av, off: 0, left: 0, e: S.e || null });
 function commit(R) { R = clone(R); R.seq++; R.by = me().id; R.at = Date.now(); S.net.put('s', '0', R); applyR(R); }
 // 長輩模式：輪到你時跳大字提醒，25 秒沒動作再提醒一次
@@ -1586,7 +1905,7 @@ const freshR = (code, seats) => ({ code, game: S.game, opt: { lv: 1, far: false,
 const seatOf = p => ({ id: p.id, name: p.name || CAST[p.av].name, av: p.av });
 function local(kind) {
   leaveQuiet(); S.net = { local: true, put() { }, close() { }, ok: () => true }; S.P = {}; S.code = null;
-  const R = freshR('', [seatOf(me())]); if (kind === 'solo') while (R.seats.length < (S.game === 'b2' || S.game === 'dr' ? 4 : 3)) R.seats.push(bot(R)); else { const q = S.profs[1]; R.seats.push(q ? seatOf(q) : { id: 'loc' + rid(), name: CAST[NEXTAV(R)].name, av: NEXTAV(R) }); }
+  const R = freshR('', [seatOf(me())]); if (kind === 'solo') while (R.seats.length < (GAMES[S.game].min === 4 || S.game === 'dr' ? 4 : 3)) R.seats.push(bot(R)); else { const q = S.profs[1]; R.seats.push(q ? seatOf(q) : { id: 'loc' + rid(), name: CAST[NEXTAV(R)].name, av: NEXTAV(R) }); }
   applyR(R);
 }
 const onNet = (kind, id, o) => { try { if (kind === 's') { const R = clean(o); if (!R?.seats || !GAMES[R.game]) return; R.seats = R.seats.map(okSeat); S.net ? applyR(R) : S.first = R; } else if (kind === 'p') gotP(id, o); else if (kind === 'a') { if (S.A) { S.A[id] = clean(o); if (S.R?.g?.t === 'dr') drTick(); } } else if (kind === 'v') gotVoice(id, o); else if (kind === 'r' && Array.isArray(o?.m)) { if (addRecs(o.m)) { if (S.R && S.view === 'lobby') vLobby(); shareRec(2500); } } } catch (e) { console.warn(e); } };
@@ -1617,9 +1936,10 @@ function play(a) {
 }
 function schedule() {   // 電腦（或離線代打）出手
   if (S.R?.g?.t === 'dr') return drTick();
-  clearTimeout(S.aiT); const R = S.R, g = R?.g; if (!g || g.over || R.status !== 'play') return; const seat = R.seats[g.turn], seq = R.seq;
+  clearTimeout(S.aiT); const R = S.R, g = R?.g; if (!g || g.over || R.status !== 'play') return;
+  if (g.ph === 'sum') { if (!S.net.local) S.aiT = setTimeout(() => S.R === R && play({ next: 1 }), 30e3 + (isHost() ? 0 : 6000 + mySeat() * 2500)); return; } const seat = R.seats[g.turn], seq = R.seq;
   if (!isBot(seat)) { if (!S.net.local && g.turn !== mySeat()) S.aiT = setTimeout(acts, Math.max(500, 41e3 - (Date.now() - R.at))); return; }
-  const wait = (isHost() ? 0 : 5000 + mySeat() * 2500) + 850 + (g.fx ? 1900 : 0) + (g.t === 'cc' && g.last ? g.last.path.length * 190 : 0), t0 = Date.now();
+  const wait = (isHost() ? 0 : 5000 + mySeat() * 2500) + (g.ph === 'claim' ? 450 : 850) + (g.fx ? 1900 : 0) + (g.t === 'cc' && g.last ? g.last.path.length * 190 : 0), t0 = Date.now();
   const go = () => { if (S.R?.seq !== seq) return; if (Snd.waiting && Date.now() - t0 < wait + 3500) return S.aiT = setTimeout(go, 200); botMove(); }; S.aiT = setTimeout(go, wait);
 }
 const botMove = () => { const { R } = S, g = R.g; play(GAMES[R.game].ai(g, g.turn, R.opt.lv)); };
@@ -1631,11 +1951,11 @@ function vLobby() {
   app.innerHTML = `<main class="lobby"><div class="bar"><button class="ib" data-a="leave" aria-label="離開">${ic('back')}</button><h2>${loc ? '準備開始' : '等家人加入'}</h2><button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div>
   ${loc ? '' : `<section class="panel" style="text-align:center;display:grid;gap:10px;justify-items:center"><p class="mut">房號</p><div class="code">${esc(R.code)}</div><div class="row" style="justify-content:center"><button class="btn s" data-a="copy" data-v="${esc(txt)}">${ic('copy')}${link ? '複製連結' : '複製房號'}</button><a class="btn s" style="background:#4cd964" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(txt)}">${ic('send')}用 LINE 傳</a></div>${inClaude ? '' : `<p class="mut">家庭密碼：<b style="color:var(--ink);font-size:17px">${esc(disk.get('fam', ''))}</b><br>點連結進來的人不用輸入。連結含密碼，只傳給家人就好。</p>`}</section>`}
   <div class="tabs four">${Object.keys(GAMES).map(k => `<button data-a="game" data-v="${k}" style="--c:${GINFO[k].c};--t:${GINFO[k].t}" aria-pressed="${k === R.game}" ${h ? '' : 'disabled'}>${GAMES[k].name}</button>`).join('')}</div>
-  <section class="panel" style="display:grid;gap:14px"><div class="row"><h3 class="grow">座位 ${R.seats.length}／${G.max}</h3>${R.game === 'b2' && R.seats.length < 4 ? '<span class="mut">空位開始時由電腦補上</span>' : ''}</div><div class="seats">
+  <section class="panel" style="display:grid;gap:14px"><div class="row"><h3 class="grow">座位 ${R.seats.length}／${G.max}</h3>${G.min === 4 && R.seats.length < 4 ? '<span class="mut">空位開始時由電腦補上</span>' : ''}</div><div class="seats">
   ${R.seats.map((s, i) => { const rk = real(s) ? rankOf(s) : null; return `<div class="st"><button class="st" ${loc && !s.ai ? `data-a="seatname" data-v="${i}"` : 'disabled style="color:inherit"'}>${pav(s)}<b>${esc(s.name)}</b><small>${s.ai ? '電腦' : s.id === R.host && !loc ? '房主' + (rk ? '・' + rk.pt : '') : loc ? '點我改名' : rk ? `${Lad.TIER[Lad.tier(rk.pt)][0]} ${rk.pt}` : voiceCount(s.id) ? '有本人語音' : '已加入'}</small></button>${h && s.id !== me().id ? `<button class="x" data-a="kick" data-v="${i}" aria-label="移除 ${esc(s.name)}">${ic('x')}</button>` : ''}</div>`; }).join('')}
   ${h && R.seats.length < G.max ? `${loc ? `<button class="st" data-a="addp"><span class="add">${ic('plus')}</span><b>加一位家人</b><small>同一台玩</small></button>` : ''}<button class="st" data-a="addbot"><span class="add">${ic('plus')}</span><b>加電腦</b><small>補位</small></button>` : ''}</div></section>
   ${R.game === 'dr' ? `<section class="panel"><h3>選一部短劇</h3><div class="scs">${[-1, ...range(SCRIPTS.length)].map(i => { const x = SCRIPTS[i], on = (R.opt.dr ?? -1) === i; return `<button data-a="drs" data-v="${i}" aria-pressed="${on}" ${h ? '' : 'disabled'}>${x ? scene(x.eps[0].bg) + `<svg class="fo" viewBox="0 0 120 120"><use href="#np${x.foe}"/></svg>` : '<b class="qq">？</b>'}<span><b>${x ? x.title : '隨機'}</b><small>${x ? x.tag : '讓命運決定'}</small></span></button>`; }).join('')}</div></section>` : ''}
-  ${h ? `<section class="panel" style="padding-block:8px">${sw('lv', R.opt.lv, '電腦認真打', R.game === 'dr' ? '關掉後電腦放水，過關標準也變低' : '關掉會放水，適合小朋友和長輩')}${R.game === 'cc' ? sw('far', R.opt.far, '超級跳', '中間隔一樣多的空格也能跳') : ''}</section><button class="btn p" style="min-height:62px;font-size:21px" data-a="start">開始${G.name}</button>` : '<p class="say">等房主按開始…</p>'}</main>`;
+  ${h ? `<section class="panel" style="padding-block:8px">${sw('lv', R.opt.lv, '電腦認真打', R.game === 'dr' ? '關掉後電腦放水，過關標準也變低' : '關掉會放水，適合小朋友和長輩')}${R.game === 'cc' ? sw('far', R.opt.far, '超級跳', '中間隔一樣多的空格也能跳') : ''}${R.game === 'mj' ? sw('len', R.opt.len !== false, '打一圈', '四個人都當過莊才結束；關掉就是一局定勝負') : ''}</section><button class="btn p" style="min-height:62px;font-size:21px" data-a="start">開始${G.name}</button>` : '<p class="say">等房主按開始…</p>'}</main>`;
 }
 
 /* ---- 牌桌 ---- */
@@ -1643,25 +1963,25 @@ function vGame(fresh) {
   const R = S.R, g = R.g, key = R.code + '|' + R.round + '|' + g.t;
   if (fresh || S.skel !== key) {
     S.skel = key; S.ccView = null;
-    app.innerHTML = `<main class="play"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${GAMES[g.t].name}${R.code ? '・' + esc(R.code) : ''}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div><div class="${g.t === 'cc' ? 'cc' : 'felt ' + g.t}" id="board"></div><div class="acts" id="acts"></div></main>`;
+    app.innerHTML = `<main class="play ${g.t === 'mj' ? 'mjp' : ''}"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${GAMES[g.t].name}${R.code ? '・' + esc(R.code) : ''}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div><div class="${g.t === 'cc' ? 'cc' : 'felt ' + g.t}" id="board"></div><div class="acts" id="acts"></div></main>`;
   }
   strip(); board(); acts();
   if (curtain()) setTimeout(() => { if (S.R !== R || !curtain()) return; const s = R.seats[g.turn]; dlg(`<div class="mic"><div style="width:120px">${pav(s, 'h')}</div><h2>換 ${esc(s.name)} 了</h2><p class="mut">把手機交給 ${esc(s.name)}，其他人先別偷看</p><button class="btn p" data-a="reveal">我是 ${esc(s.name)}，開始</button></div>`); }, fresh ? 0 : g.fx ? 2000 : 450);
-  if (g.over && S.shownEnd !== R.round) { S.shownEnd = R.round; setTimeout(() => S.R?.round === R.round && S.R.g?.over && vEnd(), fresh ? 0 : 2300); }
+  if (g.over && S.shownEnd !== R.round) { S.shownEnd = R.round; setTimeout(() => S.R?.round === R.round && S.R.g?.over && S.endBy !== R.t0 && vEnd(), fresh ? 0 : g.t === 'mj' ? 12e3 : 2300); }
 }
 function strip() {
-  const el = $('#strip'), R = S.R, g = R?.g; if (!el || !g) return; const m = mySeat();
+  const el = $('#strip'), R = S.R, g = R?.g; if (!el || !g) return; if (g.t === 'mj') return $('#board').innerHTML ? bMJ() : 0; const m = mySeat();
   el.innerHTML = R.seats.map((s, i) => { const n = g.t === 'dr' ? g.pt[i] + ' 萬' : g.t === 'cc' ? CC.inGoal(g, i) + '／10' : g.hands[i].length + ' 張', hot = g.t === 'b2' && g.hands[i].length <= 2; const p = S.P[s.id], rank = g.rank?.indexOf(i) ?? -1;
     return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : p?.left ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
 }
-const board = () => ({ cc: bCC, rk: bRK, b2: bB2 })[S.R.g.t]();
+const board = () => ({ cc: bCC, rk: bRK, b2: bB2, mj: bMJ })[S.R.g.t]();
 function acts() {
   if (S.R?.g?.t === 'dr') return;
   const el = $('#acts'), R = S.R, g = R?.g; if (!el || !g) return; const s = R.seats[g.turn], mine = myTurn();
-  if (g.over) return void (el.innerHTML = `<div class="row"><button class="btn y" data-a="end">看結果</button></div>`);
+  if (g.over) return void (el.innerHTML = `<div class="row"><button class="btn y" data-a="end">${g.t === 'mj' && g.len ? '看這一圈的成績' : '看結果'}</button></div>`);
   const stuck = !mine && !S.net.local && !isBot(s) && (S.P[s.id]?.off || Date.now() - R.at > 40e3) && mySeat() >= 0 ? `<button class="btn s" data-a="sub">請電腦幫 ${esc(s.name)} 出這一手</button>` : '';
   const who = mine ? '' : mySeat() < 0 ? `觀戰中，輪到 ${esc(s.name)}` : `等 ${esc(s.name)} ${g.t === 'cc' ? '走棋' : '出牌'}…`;
-  el.innerHTML = ({ cc: aCC, rk: aRK, b2: aB2 })[g.t](mine, who, stuck);
+  el.innerHTML = ({ cc: aCC, rk: aRK, b2: aB2, mj: aMJ })[g.t](mine, who, stuck);
 }
 
 /* 跳棋 */
@@ -1754,7 +2074,7 @@ function aB2(mine, who, stuck) {
 }
 
 /* ---- 演出 ---- */
-function bubble(i, t) { const el = $(`.seat[data-s="${i}"]`); if (!el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bb'; b.textContent = t; b.style.top = r.bottom + 6 + 'px'; $('#bub').append(b); const w = b.offsetWidth / 2 + 6; b.style.left = Math.max(w, Math.min(innerWidth - w, r.left + r.width / 2)) + 'px'; setTimeout(() => b.remove(), 1900); }
+function bubble(i, t) { const el = $(`[data-s="${i}"]`); if (!el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bb'; b.textContent = t; const up = el.closest('.zb'); b.classList.toggle('up', !!up); b.style.top = (up ? r.top - 46 : r.bottom + 6) + 'px'; $('#bub').append(b); const w = b.offsetWidth / 2 + 6; b.style.left = Math.max(w, Math.min(innerWidth - w, r.left + r.width / 2)) + 'px'; setTimeout(() => b.remove(), 1900); }
 const CUTC = ['#ff9db0', '#6f93f5', '#ffc04d', '#f0a066', '#62c4e0', '#8fa0ee', '#c9a6e8', '#5fd3cb'];
 function cutin(seat, t, mood) { const x = seat.ai ? '' : photo(seat, 'x'), el = document.createElement('div'); el.className = 'cutin' + (x ? ' real' : '') + (t.length > 6 ? ' long' : ''); el.style.setProperty('--cb', CUTC[seat.av]);
   el.innerHTML = (x ? `<div class="shot"><img alt="" src="data:image/jpeg;base64,${x}"></div>` : av(seat.av, mood)) + `<b>${esc(t)}</b>`; $('#cut').replaceChildren(el); Snd.fx('cut'); setTimeout(() => el.remove(), x ? 1950 : 1500); }
@@ -1764,6 +2084,7 @@ function voiceOf(g) {
   const k = B2.kind(l.cards), c = l.cards[0], n = g.hands[l.s].length; return [k.k === 1 ? ['u' + B2.su(c), 'r' + B2.rk(c)] : k.k === 2 ? ['pair', 'r' + B2.rk(c)] : [k.k], n === 1 ? ['one'] : n ? k.k === 'x' || k.k === 'q' ? ['cx'] : [] : ['win']];
 }
 function effects(old, g) {
+  if (g.t === 'mj') return fxMJ(g);
   const l = g.last, seat = S.R.seats[l.s]; if (g.t !== 'cc') Snd.fx(l.k === 'play' ? 'place' : 'draw');
   const t = g.t === 'b2' ? (l.k === 'pass' ? 'PASS' : '') : g.t === 'rk' ? (l.k === 'draw' ? '抽一張' : l.k === 'pass' ? '跳過' : '出 ' + l.fresh.length + ' 張') : ''; if (t) bubble(l.s, t);
   const wait = g.t === 'cc' ? (l.path.length - 1) * 190 : 0; setTimeout(() => { if (g.fx) cutin(seat, g.fx.text, g.fx.big ? 'h' : ''); 
@@ -1774,8 +2095,8 @@ function effects(old, g) {
 }
 function emote(id, i) { const k = S.R?.seats.findIndex(s => s.id === id), c = /^c[123]$/.test(i), t = c ? quip(id, i) : EMO[i | 0] ? EMO[i | 0] + '！' : ''; if (k >= 0 && t) { if (S.view === 'game') bubble(k, t); else toast(S.R.seats[k].name + '：' + t); Snd.say(S.R.seats[k], [c ? i : 'e' + (i | 0)]); } }
 function vEnd() {
-  const R = S.R, g = R.g, h = isHost(), many = R.round > 1; noteGame(R); const lad = S.noted?.id === R.t0 ? S.noted.d : null; Snd.fx('win');
-  dlg(`<h2 style="text-align:center">${g.t === 'dr' ? '本季戲精：' + esc(R.seats[g.rank[0]].name) : esc(R.seats[g.rank[0]].name) + ' 獲勝！'}</h2><div class="res">${g.rank.map((i, n) => `<div>${pav(R.seats[i], n === 0 ? 'h' : n === g.rank.length - 1 ? 's' : '')}<span class="nm">${esc(R.seats[i].name)}</span><em>${g.pts[i] > 0 ? '+' : ''}${+g.pts[i]}${many ? `<small>累計 ${+R.sc[R.seats[i].id] || 0}</small>` : ''}${lad?.[R.seats[i].id] ? `<small class="${lad[R.seats[i].id].d < 0 ? 'dn' : 'up'}">天梯 ${lad[R.seats[i].id].d > 0 ? '+' : ''}${lad[R.seats[i].id].d}${lad[R.seats[i].id].up ? '，升上' + lad[R.seats[i].id].up : ''}</small>` : ''}</em></div>`).join('')}</div>${h ? `<button class="btn p" data-a="again">再來一局</button><div class="row" style="justify-content:center"><button class="btn s" data-a="tolobby">換遊戲或換人</button><button class="btn s" data-a="close">${g.t === 'dr' ? '關閉' : '看牌桌'}</button></div>` : `<p class="say">等房主開下一局…</p><button class="btn s" data-a="close">看牌桌</button>`}`);
+  S.endBy = S.R.t0; const R = S.R, g = R.g, h = isHost(), many = R.round > 1; noteGame(R); const lad = S.noted?.id === R.t0 ? S.noted.d : null; Snd.fx('win');
+  dlg(`<h2 style="text-align:center">${g.t === 'dr' ? '本季戲精：' + esc(R.seats[g.rank[0]].name) : g.pts.every(x => !x) ? '流局，不分勝負' : esc(R.seats[g.rank[0]].name) + ' 獲勝！'}</h2><div class="res">${g.rank.map((i, n) => `<div>${pav(R.seats[i], n === 0 ? 'h' : n === g.rank.length - 1 ? 's' : '')}<span class="nm">${esc(R.seats[i].name)}</span><em>${g.pts[i] > 0 ? '+' : ''}${+g.pts[i]}${many ? `<small>累計 ${+R.sc[R.seats[i].id] || 0}</small>` : ''}${lad?.[R.seats[i].id] ? `<small class="${lad[R.seats[i].id].d < 0 ? 'dn' : 'up'}">天梯 ${lad[R.seats[i].id].d > 0 ? '+' : ''}${lad[R.seats[i].id].d}${lad[R.seats[i].id].up ? '，升上' + lad[R.seats[i].id].up : ''}</small>` : ''}</em></div>`).join('')}</div>${h ? `<button class="btn p" data-a="again">${g.t === 'mj' && g.len ? '再打一圈' : '再來一局'}</button><div class="row" style="justify-content:center"><button class="btn s" data-a="tolobby">換遊戲或換人</button><button class="btn s" data-a="close">${g.t === 'dr' ? '關閉' : '看牌桌'}</button></div>` : `<p class="say">等房主開下一局…</p><button class="btn s" data-a="close">看牌桌</button>`}`);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let i = 0; i < 26; i++) { const p = document.createElement('i'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}vw;--x:${Math.random() * 160 - 80}px;animation-duration:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 1.6}s`; document.body.append(p); setTimeout(() => p.remove(), 8000); }
 }
 
@@ -1801,16 +2122,17 @@ const A = {
   sort() { S.sort = S.sort === 'n' ? 'c' : 'n'; acts(); }, put: putTiles, draw: () => play({ draw: 1 }), done: () => play({ sets: draft().sets }), pass: () => play({ pass: 1 }), throw: () => play({ cards: [...S.sel] }),
   undo() { const d = draft(), p = d.undo.pop(); if (p) Object.assign(d, p); S.sel.clear(); bRK(); acts(); },
   hint() {
-    const g = S.R.g, s = g.turn, a = GAMES[g.t].ai(g, s, 1); S.sel.clear();
+    const g = S.R.g, s = g.turn, a = GAMES[g.t].ai(g, s, 1); if (g.t === 'mj') return mjHint(a); S.sel.clear();
     if (g.t === 'cc') { S.sel.add(a.from); S.hintTo = a.to; dots(); acts(); } else if (g.t === 'b2') { if (a.pass) toast('這手 PASS 比較好'); else a.cards.forEach(c => S.sel.add(c)); acts(); }
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
-Object.assign(A, DA);
+Object.assign(A, DA, MA);
 let drag = null, dragged = false;
 document.addEventListener('click', e => {
-  if (dragged) { dragged = false; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
+  if (dragged) { dragged = false; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw' && b.dataset.a !== 'mjd') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
   if (e.target.closest('#cc')) return tapCC(e); const t = e.target.closest('.rack .tile, #board .tile'); if (t && S.R?.g?.t === 'rk') return tapTile(+t.dataset.id);
+  const mt = e.target.closest('.mjh .mjt'); if (mt) return tapMJ(+mt.dataset.id);
   const c = e.target.closest('.hand .card'); if (c) { const id = +c.dataset.id; S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); Snd.fx('tap'); acts(); }
 });
 document.addEventListener('pointerdown', e => {

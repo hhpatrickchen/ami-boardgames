@@ -1,6 +1,6 @@
 # 阿米桌遊社
 
-跟家人一起玩的網頁桌遊：跳棋、拉密、大老二，還有全家一起演短劇的「狗血劇場」。
+跟家人一起玩的網頁桌遊：跳棋、拉密、大老二、台灣 16 張麻將，還有全家一起演短劇的「狗血劇場」。
 
 **開始玩：https://hhpatrickchen.github.io/ami-boardgames/**
 
@@ -13,6 +13,8 @@
 | `index.html` | 上線的網頁，由 `build.js` 產生，**不要直接改** |
 | `src/head.html` | 樣式和頁首 |
 | `src/engine.js` | 跳棋、拉密、大老二的規則和電腦對手 |
+| `src/mahjong.js` | 麻將的規則、算台和電腦對手 |
+| `src/mjui.js` | 麻將的牌面、牌桌和操作 |
 | `src/drama.js` | 狗血劇場的劇本、角色和規則 |
 | `src/dramaui.js` | 狗血劇場的演出畫面和八種小關卡 |
 | `src/ladder.js` | 天梯計分 |
@@ -37,7 +39,7 @@ node build.js
 ```
 npm install
 npx playwright install chromium
-npm test                       # 建置後跑全部，約 25 分鐘
+npm test                       # 建置後跑全部，約 30 分鐘
 node tests/run.js drama        # 只跑檔名有 drama 的
 ```
 

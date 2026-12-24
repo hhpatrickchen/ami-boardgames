@@ -1,6 +1,6 @@
 // 產生測試素材到 tests/out/：畫出來的假照片（橫存＋EXIF 旋轉，跟手機直拍一樣）和合成的假錄音，都不是真人
 const L = require('./lib'), fs = require('fs');
-const wav = () => { const sr = 44100, n = sr * 55.5, b = Buffer.alloc(44 + n * 2); b.write('RIFF'); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+const wav = () => { const sr = 44100, n = sr * 82.5, b = Buffer.alloc(44 + n * 2); b.write('RIFF'); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
   for (let i = 0; i < n; i++) { const t = i / sr, u = t % 1.5, e = u < .7 ? Math.sin(Math.PI * u / .7) ** .5 : 0, f = 150 + 40 * Math.sin(t * 7); let v = 0; for (let h = 1; h < 9; h++) v += Math.sin(2 * Math.PI * f * h * u) / h; b.writeInt16LE((v * e * 7000 + (Math.random() - .5) * 60) | 0, 44 + i * 2); } return b; };
 const EXIF = Buffer.from('ffe100224578696600004d4d002a00000008000101120003000000010006000000000000', 'hex');
 (async () => {
