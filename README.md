@@ -16,7 +16,7 @@
 | `src/mahjong.js` | 麻將的規則、算台和電腦對手 |
 | `src/mjui.js` | 麻將的牌面、牌桌和操作 |
 | `src/drama.js` | 狗血劇場的劇本、角色和規則 |
-| `src/dramaui.js` | 狗血劇場的演出畫面和八種小關卡 |
+| `src/dramaui.js` | 狗血劇場的演出畫面和十八種小關卡 |
 | `src/ladder.js` | 天梯計分 |
 | `src/art.js`、`src/scenes.js` | 角色和場景圖 |
 | `src/voice.js` | 家人語音、口頭禪、照片；中繼站網址也在這裡 |
