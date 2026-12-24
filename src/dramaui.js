@@ -118,7 +118,7 @@ function drAct(i) {
 function drWrite(i, use, done) {
   const ep = DR.epOf(S.R.g); D.mode = 'mini'; ov(`<div class="dc"><small>${esc(S.R.seats[i].name)} 的神台詞</small><h2>「${ep.q}」</h2><input class="field" id="dtx" maxlength="24" placeholder="自己寫，或點下面的" autocomplete="off"><div class="ln sug">${shuffle([...ep.sug]).slice(0, 3).map(x => `<button>${x}</button>`).join('')}</div><button class="btn p" id="dok">就這句！</button></div>`);
   $('.sug').onclick = e => { const b = e.target.closest('button'); if (b) $('#dtx').value = b.textContent; }; const go = () => { const x = clean($('#dtx').value.trim()).slice(0, 24); if (!x) return toast('先寫一句，或點一句現成的'); done({ x, u: use }); };
-  $('#dok').onclick = go; $('#dtx').onkeydown = e => e.key === 'Enter' && !e.isComposing && go();
+  $('#dok').onclick = go; onEnter($('#dtx'), go);
 }
 function drResult(ids) {
   const R = S.R, g = R.g, r = g.res[g.ep], i = ids[0], pk = ids.length === 1 || !S.net.local ? g.peek[i] : null; D.mode = 'act';

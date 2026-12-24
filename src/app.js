@@ -23,7 +23,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); askInstall = 
 /* ---- 小工具 ---- */
 let toastT; const toast = (m, ms = 2600) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); };
 let onClose = null; const dlg = (html, bye) => { closeDlg(); $('#dlg').innerHTML = `<div class="panel">${html}</div>`; $('#dlg').hidden = false; onClose = bye; };
-const closeDlg = () => { const f = onClose; onClose = null; $('#dlg').hidden = true; $('#dlg').innerHTML = ''; f?.(); };
+const closeDlg = () => { const f = onClose; onClose = null; $('#dlg').onclick = $('#dlg').onkeydown = null; $('#dlg').hidden = true; $('#dlg').innerHTML = ''; f?.(); };
+// 按 Enter 送出。一定要用大括號，不能回傳 false，不然其他按鍵會全部被擋掉、打不了字
+const onEnter = (el, f) => { el.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) f(e); }; };
 const head = t => `<div class="row"><h2 class="grow">${t}</h2><button class="ib" data-a="close" aria-label="關閉">${ic('x')}</button></div>`;
 // 外來資料先洗過：字串去掉標記符號並限長
 const clean = (o, d = 0) => typeof o === 'string' ? o.replace(/[<>&"'`]/g, '').slice(0, 40) : typeof o === 'number' || typeof o === 'boolean' || o == null ? o : d > 8 ? null : Array.isArray(o) ? o.slice(0, 200).map(x => clean(x, d + 1)) : Object.fromEntries(Object.entries(o).slice(0, 60).map(([k, v]) => [k.replace(/[^\w-]/g, ''), clean(v, d + 1)]));
@@ -73,7 +75,7 @@ function profDlg(p, title, done) {
   $('#dlg .avs').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { a = +b.dataset.i; draw(); Snd.fx('tap'); } };
   const ok = () => { p.av = a; p.name = clean($('#pname').value.trim()).slice(0, 10) || CAST[a].name; saveProfs(); closeDlg(); done?.(); };
   if ($('#pph')) $('#pph').onclick = () => { p.av = a; p.name = clean($('#pname').value.trim()).slice(0, 10) || p.name; saveProfs(); photoDlg(p, () => profDlg(p, title, done)); };
-  $('#pok').onclick = ok; $('#pname').onkeydown = e => e.key === 'Enter' && !e.isComposing && ok();
+  $('#pok').onclick = ok; onEnter($('#pname'), ok);
 }
 const named = f => me().name ? f() : profDlg(me(), '先選個角色', () => { if (S.view === 'home') vHome(); f(); });
 const hasFam = () => famNorm(disk.get('fam', '')).length >= 8;
@@ -94,7 +96,7 @@ function joinDlg(code = '') {
     $('#jok').disabled = true; $('#jok').textContent = '連線中…';
     try { await enter(c); closeDlg(); } catch (e) { toast(e instanceof Oops ? e.message : '連線失敗，請再試一次', 4000); if ($('#jok')) { $('#jok').disabled = false; $('#jok').textContent = '加入'; if (!inClaude && !$('#jfam')) $('#jchg')?.click(); } }
   };
-  $('#jok').onclick = go; $('#dlg').onkeydown = e => e.key === 'Enter' && e.target.matches('.field') && $('#jok') && !$('#jok').disabled && go(); if (!code) $('#jcode').focus(); else $('#jfam')?.focus();
+  $('#jok').onclick = go; onEnter($('#dlg'), e => { if (e.target.matches('.field') && !$('#jok').disabled) go(); }); if (!code) $('#jcode').focus(); else $('#jfam')?.focus();
 }
 const RULES = {
   dr: ['全家一起演一部五集短劇，每集演到最緊張的時候，就停下來玩一個小關卡。', '大家同時玩，全家平均分數過標準，劇情就往爽的方向走；沒過，反派就得逞。', '每個角色都有表面身分和隱藏身分。每集拿最多讚的人，身分會當場被揭穿。', '每個角色有一個絕招，整部戲只能用一次，在小關卡開始前發動。', '有一個人是內鬼，會偷偷希望大家失敗。看完五集一起投票抓出來。', '最後讚最多的人，就是本季戲精。', '有真人照片和口頭禪的人，會用自己的臉和聲音演出。'],
