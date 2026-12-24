@@ -10,6 +10,7 @@ const PWA = `<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f93e6">`;
 if (!html.includes('<!--PWA-->')) throw new Error('head.html 少了 <!--PWA-->');
 for (const f of FILES) new Function(read(f + '.js'));   // 語法檢查
+new Function(FILES.map(f => read(f + '.js')).join('\n;\n'));   // 合起來再查一次，抓不同檔案取到一樣的名字
 fs.mkdirSync(at('dist'), { recursive: true });
 fs.writeFileSync(at('index.html'), html.replace('<!--PWA-->', () => PWA));
 fs.writeFileSync(at('dist', 'claude.html'), html.replace('<!--PWA-->\n', ''));

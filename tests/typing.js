@@ -11,5 +11,5 @@ const inn=await j.waitForFunction(()=>S.R?.seats.length===2,null,{timeout:8000})
 const k=await mk();await k.goto('http://localhost:8099/');await k.evaluate(()=>{S.profs[0].name='小寶';saveProfs();vHome()});await quiet(k);await k.locator('[data-a=join]').tap();await k.locator('#dlg [data-a=close]').tap();await k.locator('[data-a=voices]').tap();await k.locator('[data-q]').first().tap();await key(k,'#q_c1','OK 123');await k.evaluate(()=>closeDlg());
 // 狗血劇場自己寫台詞
 await k.evaluate(()=>{S.game='dr';local('solo');startGame();const R=clone(S.R);R.g=DR.init(4,{dr:0});R.g.ep=SCRIPTS[0].eps.findIndex(e=>e.g==='line');R.g.ph='ep';R.g.at=Date.now();R.t0=Date.now()+1;S.A={};commit(R)});
-for(let i=0;i<80&&!await k.$('#dtx');i++){await k.evaluate(()=>{D.skip=true;D.tap?.();document.querySelector('#dok')?.click()});await k.waitForTimeout(100)}await key(k,'#dtx','Go go 88');
+for(let i=0;i<80&&!await k.$('#dtx');i++){await k.evaluate(()=>{D.skip=true;D.tap?.();document.querySelector('.dd button')?.click();document.querySelector('#dok')?.click()});await k.waitForTimeout(100)}await key(k,'#dtx','Go go 88');
 console.log('errs',[h,j,k].flatMap(x=>x.errs));assert.deepEqual(bad,[],'打不進去的欄位');await b.close();process.exit()})().catch(e=>{console.log(e.message);process.exit(1)})

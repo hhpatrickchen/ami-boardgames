@@ -125,6 +125,10 @@ const SCRIPTS = [
       bad: [['n', '莫總沒有拆那份禮物。他把它放進保險箱，上了三道鎖。'], ['n', '隔年十二月，{M}的手機響了：「今年，也幫我留個門。」續集，敬請期待。']] } },
 ];
 
+/* 內鬼值 heat：全家共用 0～100，沒過關或有人搞破壞就上升，玩得好就下降；大結局前滿 100，內鬼直接得逞。
+   每集大家都偷偷選一件事（did）：內鬼選 潛伏 0／搞破壞 1，其他人選 加油 0／查線索 1。
+   有人搞破壞就給一份公開名單（內鬼一定在裡面）；查線索的人多拿一條只有自己看得到的提示。
+   每集結束指一個人，最多人指的下一集被盯上（hold），內鬼被盯上就不能動手 */
 /* 每個階段等大家都交出結果（sub），再由房主算下一步：
    cast 看身分 → [ ep 演戲＋小關卡 → (vote 投票) → show 揭曉 ] ×5 → accuse 抓內鬼 → 結束 */
 const DR = (() => {
@@ -132,7 +136,7 @@ const DR = (() => {
   const lim = x => Math.max(0, Math.min(100, Math.round(+x || 0))), EPS = 5;
   function init(n, opt = {}) {
     const all = range(SCRIPTS.length), sc = opt.dr >= 0 && SCRIPTS[opt.dr] ? opt.dr : shuffle(all.filter(i => i !== opt.prev))[0], z = v => Array(n).fill(v);
-    return { t: 'dr', n: 0, turn: -1, sc, alt: mix(sc), lead: shuffle(range(n)), mole: Math.random() * n | 0, ep: 0, ph: 'cast', at: Date.now(), sub: z(null), pt: z(0), used: z(-1), shown: z(0), peek: z(null), sk: [], txt: [], res: [], win: -1, over: false, last: null, fx: null, rank: null };
+    return { t: 'dr', n: 0, turn: -1, sc, alt: mix(sc), lead: shuffle(range(n)), mole: Math.random() * n | 0, ep: 0, ph: 'cast', at: Date.now(), sub: z(null), pt: z(0), used: z(-1), shown: z(0), peek: z(null), heat: 20, sus: z(0), hold: -1, clue: [], tip: range(n).map(() => []), did: z(0), mb: 0, sk: [], txt: [], res: [], win: -1, over: false, last: null, fx: null, rank: null };
   }
   // 同一集可能有兩種小關卡（alt），開演時抽一種；x 換掉開場的最後一句
   const epOf = (g, i = g.ep) => { const e = SCRIPTS[g.sc].eps[i]; return g.alt?.[i] && e.alt ? { ...e, ...e.alt, a: [...e.a.slice(0, -1), e.alt.x] } : e; };
@@ -143,37 +147,52 @@ const DR = (() => {
     range(n).forEach(i => { if (g.sk[i]) g.used[i] = g.ep; });
     on(6).forEach(i => s[i] = Math.max(75, s[i]));
     if (on(4).length) { const lo = s.indexOf(Math.min(...s)); s[lo] = Math.max(60, s[lo]); }
-    const avg = Math.min(100, Math.round(sum(s) / n + 15 * on(3).length)), goal = Math.max(20, (lv ? 63 : 50) - 15 * on(1).length), ok = avg >= goal, add = [...s];
+    range(n).forEach(i => { if (!g.did[i]) s[i] = Math.min(100, s[i] + 8); });
+    const sab = !!g.did[g.mole] && g.hold !== g.mole, raw0 = sum(s) / n;
+    const avg = Math.max(0, Math.min(100, Math.round(raw0 + 15 * on(3).length - (sab ? 12 : 0)))), goal = Math.max(20, (lv ? 63 : 50) - 15 * on(1).length), ok = avg >= goal, add = [...s];
     on(0).forEach(i => add[i] *= 2); on(7).forEach(i => add[i] += 5 + (Math.random() * 46 | 0));
     on(5).forEach(i => { const o = range(n).filter(k => k !== i), top = o.reduce((a, b) => add[b] > add[a] ? b : a), d = Math.min(20, add[top]); add[top] -= d; add[i] += d; });
     g.peek = g.peek.map(() => null); on(2).forEach(i => { const o = shuffle(range(n).filter(k => k !== i))[0]; g.peek[i] = { who: o, bad: o === g.mole }; });
     const best = Math.max(...add), win = shuffle(range(n).filter(i => add[i] === best))[0]; add[win] += 10;
-    range(n).forEach(i => { if (ok && i !== g.mole) add[i] += 10; if (!ok && i === g.mole) add[i] += 45; g.pt[i] += add[i]; });
-    g.res.push({ s, add, avg, goal, ok, win, sk: range(n).filter(i => g.sk[i]) }); g.win = win; g.shown[win]++; enter(g, 'show');
+    range(n).forEach(i => { if (ok) add[i] += 10; g.pt[i] += add[i]; });
+    // 內鬼的獎金先記著，最後才發，免得從加分看出是誰
+    g.mb += sab ? 12 : 0; g.heat = Math.max(0, Math.min(100, g.heat + (sab ? 24 : 2) + (ok ? -4 - Math.round((avg - goal) / 4) : 18)));
+    const ot = range(n).filter(i => i !== g.mole), size = n === 4 || n === 5 ? 3 : 4, set = sab && n > 3 ? [g.mole, ...shuffle(ot).slice(0, size - 1)].sort((a, b) => a - b) : null; g.clue.push({ sab, set });
+    ot.forEach(i => { if (!g.did[i]) return; const c = set ? shuffle(set.filter(k => k !== i && k !== g.mole))[0] ?? shuffle(ot.filter(k => k !== i))[0] : -1; g.tip[i].push(c >= 0 ? { e: g.ep, w: c } : { e: g.ep, hi: s[g.mole] >= raw0 }); });
+    g.res.push({ sab, h: g.heat, s, add, avg, goal, ok, win, sk: range(n).filter(i => g.sk[i]) }); g.win = win; g.shown[win]++; enter(g, 'show');
   }
+  function wrap(g, caught) {
+    const good = g.res.filter(r => r.ok).length, n = g.pt.length; g.pt[g.mole] += caught ? 0 : g.mb + (g.blown ? 70 : n === 3 ? 25 : 45); g.caught = caught; g.end = g.blown ? 'bad' : good >= 3 && caught ? 'best' : good >= 3 || caught ? 'mid' : 'bad';
+    g.ph = 'end'; g.over = true; g.pts = [...g.pt]; g.rank = range(n).sort((a, b) => g.pt[b] - g.pt[a]); g.at = Date.now();
+  }
+  // 照公開名單和自己的提示推理：還有嫌疑的人
+  function cand(g, i, own = true) { const n = g.pt.length; let c = range(n).filter(k => k !== i); for (const x of g.clue) if (x.set) c = c.filter(k => x.set.includes(k)); if (own && i >= 0) for (const t of g.tip[i]) if (t.w != null) c = c.filter(k => k !== t.w); return c; }
+  function guess(g, i) { const n = g.pt.length, o = range(n).filter(k => k !== i), c = cand(g, i); if (i === g.mole) return shuffle(o)[0]; if (!c.length || Math.random() < .2) return shuffle(o)[0]; if (n === 3) { const t = g.tip[i].at(-1), r = g.res[t?.e]; if (t && r && r.s[c[0]] !== r.s[c[1]] && Math.random() < .8) return c.sort((a, b) => r.s[b] - r.s[a])[t.hi ? 0 : 1]; } return shuffle(c)[0]; }
   function step(g0, seats, lv) {
     const g = clone(g0), n = seats.length, S = g.sub.map(x => x || {}); g.n++;
     if (g.ph === 'cast') enter(g, 'ep');
     else if (g.ph === 'ep') {
-      g.sk = S.map((x, i) => !!x.k && g.used[i] < 0);
+      g.sk = S.map((x, i) => !!x.k && g.used[i] < 0); g.did = S.map(x => x.d ? 1 : 0);
       if (epOf(g).g === 'line') { g.txt = S.map(x => String(x.x || '……').slice(0, 24)); const pool = shuffle(epOf(g).sug.filter(t => !g.txt.includes(t))); g.txt.forEach((t, i) => { if (seats?.[i]?.ai && g.txt.some((u, j) => u === t && j !== i) && pool.length) g.txt[i] = pool.pop(); }); enter(g, 'vote'); } else finish(g, S.map(x => x.s), seats, lv);
     } else if (g.ph === 'vote') {
       const v = Array(n).fill(0); S.forEach((x, i) => { if (x.v >= 0 && x.v < n && x.v !== i) v[x.v]++; }); g.votes = v; const m = Math.max(1, ...v); finish(g, v.map(x => 35 + 65 * x / m), seats, lv);
-    } else if (g.ph === 'show') { if (g.ep < EPS - 1) { g.ep++; enter(g, 'ep'); } else enter(g, 'accuse'); }
+    } else if (g.ph === 'show') {
+      const v = Array(n).fill(0); S.forEach((x, i) => { if (x.v != null && x.v >= 0 && x.v < n && x.v !== i) v[x.v]++; }); v.forEach((x, i) => g.sus[i] += x); const m = Math.max(...v); g.hold = m >= Math.max(2, Math.ceil(n / 2)) && v.filter(x => x === m).length === 1 ? v.indexOf(m) : -1;
+      if (g.ep < EPS - 1) { g.ep++; enter(g, 'ep'); } else if (g.heat >= 100) { g.blown = true; g.votes = Array(n).fill(0); wrap(g, false); } else enter(g, 'accuse');
+    }
     else if (g.ph === 'accuse') {
       const v = Array(n).fill(0); S.forEach((x, i) => { if (x.v >= 0 && x.v < n && x.v !== i) v[x.v]++; }); g.votes = v;
-      const m = Math.max(...v), caught = v[g.mole] === m && v.filter(x => x === m).length === 1, good = g.res.filter(r => r.ok).length;
-      S.forEach((x, i) => { if (i !== g.mole && x.v === g.mole) g.pt[i] += 40; if (caught && i !== g.mole) g.pt[i] += 20; }); if (!caught) g.pt[g.mole] += 90;
-      g.caught = caught; g.end = good >= 3 && caught ? 'best' : good >= 3 || caught ? 'mid' : 'bad'; g.ph = 'end'; g.over = true; g.pts = [...g.pt]; g.rank = range(n).sort((a, b) => g.pt[b] - g.pt[a]); g.at = Date.now();
+      const m = Math.max(...v), caught = v[g.mole] === m && v.filter(x => x === m).length === 1;
+      S.forEach((x, i) => { if (i !== g.mole && x.v === g.mole) g.pt[i] += 40; if (caught && i !== g.mole) g.pt[i] += 20; }); wrap(g, caught);
     }
     return g;
   }
   // 電腦（或逾時沒交的人）怎麼交卷
   function auto(g, i, lv, lazy) {
     const n = g.sub.length, other = () => shuffle(range(n).filter(k => k !== i))[0], ep = epOf(g);
-    if (g.ph === 'ep') { const k = !lazy && g.used[i] < 0 && (Math.random() < .18 || g.ep === EPS - 1); return ep.g === 'line' ? { x: lazy ? '（緊張到忘詞）' : shuffle(ep.sug)[0], k } : { s: lazy ? 30 : lim((lv ? 42 : 25) + Math.random() * 48 - (i === g.mole ? 18 : 0)), k }; }
-    if (g.ph === 'vote') return { v: other() }; if (g.ph === 'accuse') return { v: i !== g.mole && Math.random() < .42 ? g.mole : other() }; return { ok: 1 };
+    if (g.ph === 'ep') { const k = !lazy && g.used[i] < 0 && (Math.random() < .18 || g.ep === EPS - 1), d = lazy || (i === g.mole && g.hold === i) ? 0 : +(Math.random() < (i === g.mole ? .6 : .5)); return ep.g === 'line' ? { x: lazy ? '（緊張到忘詞）' : shuffle(ep.sug)[0], k, d } : { s: lazy ? 30 : lim((lv ? 42 : 25) + Math.random() * 48), k, d }; }
+    if (g.ph === 'vote') return { v: other() }; if (g.ph === 'accuse') return { v: lazy ? other() : guess(g, i) }; if (g.ph === 'show') return { v: lazy || (!g.clue.some(x => x.sab) && Math.random() < .5) ? -1 : guess(g, i) }; return { ok: 1 };
   }
-  return { name: '狗血劇場', min: 3, max: 6, EPS, init, step, auto, epOf, pick, act() { throw new Oops('這個遊戲不用輪流'); }, ai() { return {}; } };
+  return { name: '狗血劇場', min: 3, max: 6, EPS, init, step, auto, epOf, pick, cand, act() { throw new Oops('這個遊戲不用輪流'); }, ai() { return {}; } };
 })();
 GAMES.dr = DR;
