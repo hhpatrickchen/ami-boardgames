@@ -146,6 +146,36 @@ img.av{object-fit:cover;background:#fff}
 .big .mut,.big .st small{font-size:16px}.big .seat{font-size:16px}.big .seat .mt{font-size:16px;color:var(--ink)}.big .seat .av{width:50px}.big .say{font-size:20px;min-height:30px;line-height:30px;white-space:normal}.big .btn{font-size:20px}.big .btn.s{font-size:18px;min-height:52px}.big .acts .btn{padding-inline:8px}.big .rules{font-size:18px}.big .bb{font-size:20px}
 .big .rack{max-height:270px}.big .rack .tile{--w:clamp(44px,12.4vw,60px)}.big .rk .tile{--w:clamp(38px,10.4vw,50px)}.big .tile.tip{background:#ffe45c;box-shadow:0 0 0 3px var(--red),0 3px 0 3px var(--ink)}.big .tile.tip.sel{background:#fff2a8}
 @media(max-width:639px){.big .hrow{--W:clamp(70px,22.500cqw,96px)}.big .hrow+.hrow{margin-top:-52px}.big .strip .ic,.big .acts .ic{display:none}}@media(max-width:639px) and (max-height:690px){.big .hrow{--W:clamp(62px,19cqw,80px)}.big .hrow+.hrow{margin-top:-50px}.big .fan .card{--w:50px}.big .tag{bottom:4px;font-size:17px}}.big .hand .card.no{background:#d5d8e6;color:#8d8ba8}.big .hand .card.no svg{opacity:.45}.big .tag{font-size:19px}
+.games .g-dr{grid-column:1/-1;display:block;padding:0;text-align:left;color:#fff}.games .g-dr svg{height:clamp(104px,28vw,190px)}.games .g-dr span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:clamp(28px,8vw,48px);line-height:1.1;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}.games .g-dr small{font-size:15px;margin-top:6px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;opacity:1;max-width:9em}
+.game>span{display:block}.tabs.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.tabs.four button{padding:4px 2px;line-height:1.15}
+.scs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px 10px;margin:0 -4px}.scs button{position:relative;flex:none;width:138px;height:196px;padding:0;border:var(--ln);border-radius:16px;overflow:hidden;background:#c2255c;color:#fff;text-align:left;scroll-snap-align:center}.scs [aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}.scs .bgv,.bgv{position:absolute;inset:0;width:100%;height:100%}.scs .fo{position:absolute;width:104px;left:17px;bottom:44px}.scs span{position:absolute;inset:auto 0 0;background:rgba(20,16,48,.86);padding:7px 9px}.scs b{display:block;line-height:1.2;font-size:16px}.scs small{font-size:13px;opacity:.9}.qq{position:absolute;inset:18% 0 auto;text-align:center;font-size:84px!important}
+/* ---- 狗血劇場 ---- */
+.play.dram{grid-template-rows:auto auto minmax(0,1fr)}.seat.done::after{content:"✓";position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--teal);border:2px solid var(--ink);color:#fff;font-size:14px;line-height:18px;font-weight:900}
+.stg{position:relative;width:min(100%,64vh);margin:auto;height:100%;border:var(--ln);border-radius:24px;overflow:hidden;overflow:clip;background:#141030;color:#fff;user-select:none;-webkit-user-select:none}.stg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(14,10,40,.88));pointer-events:none;z-index:1}
+.actor{position:absolute;bottom:17%;width:60%;transition:transform .25s,filter .25s;filter:brightness(.6)}.actor svg{width:100%}.actor.l{left:-6%}.actor.r{right:-6%}.actor.on{filter:none;transform:scale(1.1) translateY(-3%);z-index:1}
+.sub{position:absolute;inset:auto 14px 18px;z-index:2;text-align:center;font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.35;text-wrap:balance;pointer-events:none}.sub p{-webkit-text-stroke:5px #141030;paint-order:stroke fill}.sub b{display:inline-block;background:var(--yel);color:var(--ink);border:var(--ln);border-radius:12px;padding:0 12px;font-size:17px;margin-bottom:6px}.sub.foe b{background:#c2255c;color:#fff}.sub.nar p{color:#ffe9a8}
+.ept{position:absolute;left:12px;top:12px;z-index:3;font-size:14px;font-weight:700;background:rgba(20,16,48,.72);border-radius:12px;padding:5px 12px;line-height:1.3;pointer-events:none}.ept:empty{display:none}.ept b{display:block;font-size:18px;font-weight:900}.skip{position:absolute;right:10px;top:12px;z-index:3;min-height:44px;border:2px solid #fff;border-radius:14px;background:rgba(20,16,48,.72);color:#fff;font-weight:700;font-size:15px;padding:0 14px}
+#stg.cov .sub,#stg.cov #dmk,#stg.min #act,#stg.min .ept{visibility:hidden}
+#dmk{position:absolute;inset:14% 0 52%;overflow:hidden;z-index:1;pointer-events:none}#dmk span{position:absolute;left:100%;white-space:nowrap;font-weight:700;font-size:17px;-webkit-text-stroke:4px rgba(20,16,48,.8);paint-order:stroke fill;animation:dm linear forwards}@keyframes dm{to{transform:translateX(calc(-100vw - 100%))}}
+.ov{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:12px;pointer-events:none;overflow-y:auto}.ov>*{pointer-events:auto}.ov.full{padding:0}
+.dc{width:100%;max-width:400px;background:#fff;color:var(--ink);border:var(--ln);border-radius:22px;box-shadow:0 6px 0 rgba(10,6,40,.6);padding:16px;display:grid;gap:10px;text-align:center;animation:pop2 .22s cubic-bezier(.3,1.5,.6,1)}@keyframes pop2{from{transform:scale(.85);opacity:0}}.dc small{font-size:14px;color:var(--soft);font-weight:700}.dc h2{font-size:25px}.dc .big{width:112px;margin:auto}.dc .btn{width:100%}.dc .btn[hidden]{display:none}
+.sec{background:#eef6ff;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.45}.role.bad .sec{background:#ffe1de}.hid b{display:block;font-size:22px;color:#c2255c;font-weight:900;line-height:1.3}
+.skl{border:var(--ln);border-radius:16px;background:#fff7d6;padding:10px 12px;display:grid;gap:2px;text-align:center}.skl span{font-size:14px;color:var(--soft)}.skl[aria-pressed=true]{background:var(--yel);box-shadow:0 0 0 4px var(--red)}.skl[aria-pressed=true] span{color:var(--ink)}
+.who{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.who .av{width:48px}.who span{opacity:.45}.who .ok{opacity:1}.poster{align-self:stretch;width:100%;display:grid;align-content:end;gap:10px;text-align:center;padding:24px 18px 34px;background:linear-gradient(transparent 20%,rgba(20,10,50,.92) 72%)}.poster h1{font-size:clamp(40px,12vw,64px);font-weight:900;line-height:1.1;color:var(--yel);-webkit-text-stroke:.16em #141030;paint-order:stroke fill;transform:rotate(-3deg);text-wrap:balance}.poster small{font-size:16px;font-weight:700}.poster p{font-size:18px;font-weight:700}.poster span{font-size:15px}.poster .who .av{width:54px}
+.ln{display:grid;gap:8px}.ln button{min-height:50px;border:var(--ln);border-radius:14px;background:#fff;font-weight:700;font-size:17px;padding:8px 12px;line-height:1.35}.ln button:active{background:var(--yel)}.sug button{background:#f3f6fd;border-width:2px;font-size:16px;min-height:44px}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sus button{border:var(--ln);border-radius:16px;background:#f3f6fd;padding:8px 6px;min-width:0}.sus .av{width:58px;margin:auto}.sus b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brs{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:34px;margin-top:4px}.brs i{flex:0 1 9px;background:var(--teal);border-radius:3px 3px 0 0}.brs i.lo{background:var(--red,#e5484d)}.mole{display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px}.mole .av{width:70px}
+.sco{font-size:88px;font-weight:900;line-height:1;color:var(--red);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}.gd{color:#0b7a55}.bd2{color:#b3261e}.fam{position:relative;height:22px;border:var(--ln);border-radius:12px;background:#eef1fa}.fam i{display:block;height:100%;border-radius:8px;background:var(--teal)}.fam u{position:absolute;top:-7px;bottom:-7px;width:5px;margin-left:-2px;background:var(--red);border-radius:3px}
+.rl{display:grid;gap:5px;text-align:left}.rl>div{display:flex;align-items:center;gap:10px;background:#eef6ff;border-radius:14px;padding:4px 10px}.rl .top{background:var(--yel)}.rl .av{width:42px;flex:none}.rl span{flex:1;font-weight:900}.rl span small{display:block;color:#c2255c;font-size:13px}.rl em{font-style:normal;font-weight:900;font-size:20px;text-align:right;line-height:1.1}.rl em small{display:block;font-size:13px}
+.mg{position:relative;width:100%;height:100%;background:rgba(20,14,56,.78);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px;padding:12px;touch-action:none}.tb{height:16px;border:2px solid #fff;border-radius:10px;overflow:hidden}.tb i{display:block;height:100%;width:100%;background:var(--yel)}.hud{text-align:center;font-size:24px;font-weight:900;min-height:36px;line-height:36px}.mf{position:relative;display:grid;place-items:center;touch-action:none}.mf button{touch-action:none}.cd{font-size:140px;font-weight:900;color:var(--yel);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+.holes,.nums,.fg{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:10px;width:min(100%,50vh)}.holes button{position:relative;aspect-ratio:1;border:var(--ln);border-radius:50%;background:radial-gradient(#1a1338 55%,#4a3b7c);overflow:hidden;padding:0}.holes span{position:absolute;inset:0;transform:translateY(100%);transition:transform .1s}.holes .up span{transform:translateY(4%)}.holes .av{border:0;background:none;border-radius:0}.holes .hit{background:var(--red)}.pw{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--yel);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:pop2 .15s;pointer-events:none}.pw.x{color:#fff;font-size:22px}
+.fld{position:absolute;inset:0;overflow:hidden}.bsk{position:absolute;bottom:2%;left:0;width:84px;border-radius:50%}.bsk::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-8px;height:26px;background:#d98a4b;border:var(--ln);border-radius:8px 8px 22px 22px;z-index:1}.bsk.ow{filter:hue-rotate(-60deg) saturate(3)}.it{position:absolute;left:0;top:0;font-style:normal;font-weight:900;font-size:19px;padding:9px 13px;border:var(--ln);border-radius:10px;color:var(--ink);white-space:nowrap}.it.g{background:#fff7d6;border-color:#b98500;box-shadow:0 0 0 3px var(--yel)}.it.b{background:#c62839;color:#fff;border-radius:4px}
+.fg{gap:6px}.fg button{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:3px}.fg .av{border:0;border-radius:12px}.fg .no{background:var(--red)}.nums button{aspect-ratio:1.15;border:var(--ln);border-radius:18px;background:#fff;color:var(--ink);font-size:36px;font-weight:900}.nums .ok{background:var(--teal);color:#fff;opacity:.45}.nums .no{background:var(--red);color:#fff}
+.sg{width:100%;display:grid;gap:12px;justify-items:center;text-align:center;font-weight:700}.tg{font-size:44px;font-weight:900;color:var(--yel);line-height:1.1}.nu{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.nu.ok{color:#7dffcf}.nu.no{color:#ffb3ab}.rail{position:relative;width:100%;height:30px;border:3px solid #fff;border-radius:16px;background:#1a1338}.rail u{position:absolute;top:-6px;bottom:-6px;width:34px;margin-left:-17px;background:var(--yel);opacity:.85;border-radius:8px}.rail i{position:absolute;top:-10px;bottom:-10px;width:10px;margin-left:-5px;background:var(--red);border:2px solid #fff;border-radius:6px}.btn.big{min-height:92px;font-size:34px;width:100%}
+.desk{width:100%;height:100%;border:0;background:none;color:#fff;display:grid;align-content:center;justify-items:center;gap:26px}.desk b{font-size:clamp(56px,17vw,84px);font-weight:900;line-height:1.1;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}.desk .go{color:var(--yel)}.desk .no{color:#ffb3ab}.desk span{background:#c98f52;border:var(--ln);border-radius:26px;box-shadow:0 12px 0 #7c4a2a;width:88%;padding:34px 0;font-size:32px;font-weight:900;color:var(--ink)}.desk.dn span{transform:translateY(10px);box-shadow:0 2px 0 #7c4a2a}
+.rg{width:100%;height:78%;border:0;background:none;color:#fff;display:grid;justify-items:center;align-content:center;gap:8px}.rg span{width:min(62%,30vh);transform:scale(var(--z,1));filter:drop-shadow(0 0 14px var(--yel))}.rg svg{width:100%}.rg b{font-size:44px;font-weight:900;color:var(--yel);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}.rg:active span{transform:scale(calc(var(--z,1)*.94))}.pw2{width:100%;height:28px;border:3px solid #fff;border-radius:16px;overflow:hidden;align-self:start}.pw2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--red))}
+.ec{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,46vh)}.ec button{aspect-ratio:1;border:4px solid var(--ink);border-radius:28px;background:var(--k);padding:12%;opacity:.6}.ec .av{border:0;background:none;border-radius:0}.ec .lit{opacity:1;box-shadow:0 0 0 7px #fff;transform:scale(1.05)}
+.cutin.long b{font-size:clamp(26px,7.8vw,70px)}
+.big .sub{font-size:clamp(24px,6.8vw,32px)}.big .dc{font-size:18px}.big .dc small,.big .sec{font-size:17px}.big .dc h2{font-size:28px}.big .skip{font-size:18px}
 </style>
 </head>
 <body>
@@ -557,10 +587,138 @@ const B2 = (() => {
 const GAMES = { cc: CC, rk: RK, b2: B2 };
 </script>
 <script>
+/* ===== 狗血劇場：劇本、角色身分、計分規則（純資料與邏輯，不碰畫面） =====
+   台詞格式 [誰, 台詞]：n 旁白、V 反派、A 本集主角、B 本集搭檔。{A}{B} 換成名字，{Aj} 是 A 的表面職業 */
+const PERSONA = [
+  { job: '實習生', real: '失散多年的集團繼承人', sk: '繼承人光環', sd: '這一集自己的讚加倍', rv: '{N}慢慢摘下實習證，露出一塊祖傳玉佩。{N}竟然是失散多年的集團繼承人！' },
+  { job: '外送員', real: '退隱三年的戰神', sk: '戰神護體', sd: '這一集全家的過關標準降低', rv: '{N}放下外送箱，輕輕轉了轉手腕。退隱三年的戰神，回來了！' },
+  { job: '冷面助理', real: '活了九百年的貓仙', sk: '貓眼看穿', sd: '偷看一個人是不是內鬼', rv: '燈光一閃，{N}的影子長出九條尾巴。活了九百年的貓仙，就在眼前！' },
+  { job: '菜攤老闆', real: '隱形首富', sk: '全場我買單', sd: '這一集全家平均加 15 分', rv: '{N}從菜籃裡拿出一張黑卡：「這條街，我買了。」原來是隱形首富！' },
+  { job: '修車師傅', real: '全球第一神醫', sk: '妙手回春', sd: '這一集最低分的人補到 60 分', rv: '{N}擦掉手上的機油，三根銀針已經夾在指間。全球第一神醫，竟然在修車！' },
+  { job: '公園下棋的', real: '掌控半個商界的大佬', sk: '打一通電話', sd: '從這一集第一名搬走 20 個讚', rv: '{N}只打了一通電話，全城的股票都停了。原來是掌控半個商界的大佬！' },
+  { job: '掃地的', real: '重生三次的武林盟主', sk: '再重生一次', sd: '這一集至少拿 75 分', rv: '{N}一揮掃把，落葉排成一條龍。重生三次的武林盟主，深藏不露！' },
+  { job: '網咖店員', real: '帶著系統的時空旅人', sk: '系統抽獎', sd: '這一集隨機加 5 到 50 個讚', rv: '{N}面前跳出一排藍色字幕：「叮！系統已啟動。」原來是時空旅人！' },
+];
+const AGAIN = ['{N}什麼都沒說，全場已經自動讓出一條路。', '記者的閃光燈全部轉向{N}。', '{N}轉身離開，背後剛好爆炸。', '{N}推了推不存在的墨鏡：「基本操作。」'];
+const DMK = ['前方高能！', '這反轉我給滿分', '笑死，我家也這樣', '演技爆棚', '快給我下一集', '爽！', '心疼{A}三秒', '反派快點下線', '我就知道！', '這誰頂得住', '編劇出來領獎', '等等，我鍋子還在火上', '{B}是不是知道什麼', '內鬼先不要笑', '全家都是戲精', '一口氣看到第五集', '{A}殺瘋了', '這集要重播十次'];
+const FOES = [{ name: '金霸天', av: 0 }, { name: '王主委', av: 1 }, { name: '冷如霜', av: 2 }, { name: '咕嚕嚕大王', av: 3 }];
+const HOW = {
+  slap: '點跳出來的壞人，別打到自己家人！', cash: '左右拖曳去接，閃開不該接的。', find: '找出表情不一樣的那一個，找越多越好。', sign: '數字轉到目標時按下去，越準越好，共三次。',
+  flip: '看到「反轉！」才拍，其他的字都是陷阱！', safe: '從 1 開始，照順序點數字，越快越好。', rage: '用力狂點，把能量集滿！', echo: '記住亮起來的順序，照樣點一遍，會越來越長。', line: '寫一句神台詞，等一下全家投票。',
+};
+const SCRIPTS = [
+  { title: '百億滷肉飯', tag: '豪門・打臉・美食', log: '一碗三十五元的滷肉飯，竟然藏著價值百億的祖傳秘方！', foe: 0, eps: [
+    { t: '三天內搬走', bg: 'street', g: 'slap', m: '把保鑣請出去', a: [['n', '老街口的滷肉飯攤，一開就是四十年。這天中午，開來一輛比巷子還長的禮車。'], ['V', '這塊地，我金霸天要蓋一百層大樓。三天內，通通搬走！'], ['A', '我只是個{Aj}。但這鍋滷汁，誰都別想動。'], ['V', '好大的口氣！來人，把鍋子給我端走！'], ['B', '客人還在吃飯耶！先把人請出去再說！']],
+      w: [['n', '黑衣人排隊離開，滷汁一滴都沒灑。'], ['V', '你、你到底是什麼人？！']], l: [['n', '鍋子是保住了，攤車卻被推走一台。'], ['V', '明天，我帶兩倍的人來。']] },
+    { t: '開價一個億', bg: 'hall', g: 'sign', m: '喊價要喊準', u: ' 萬', goal: [3500, 6666, 9999], btn: '簽！', a: [['n', '隔天，全家被請進金家豪宅。光是門口的腳踏墊，就比滷肉飯攤還大。'], ['V', '合約在這裡。要多少錢自己喊，喊得準我就認！'], ['B', '不要怕，我們見過世面。這張椅子可以坐嗎？'], ['A', '筆給我。']],
+      w: [['n', '{A}一筆簽下，數字分毫不差。律師團當場起立鼓掌。'], ['V', '不可能……這個價，剛好是我的底線！']], l: [['n', '少寫一個零。一碗滷肉飯，差點賣成三塊五。'], ['V', '哈哈哈！你們連零都數不清！']] },
+    { t: '全台直播', bg: 'studio', g: 'line', m: '神台詞', q: '對金總，你有什麼話想說？', sug: ['這碗飯，你高攀不起。', '先去排隊，前面還有八十個人。', '金總，你領帶沾到滷汁了。', '大樓再高，高不過阿嬤的標準。', '加滷蛋要十塊，謝謝。', '禮車擋到我們的機車格了。', '錢你留著，滷汁我留著。', '我阿公說，香味是買不走的。'], a: [['n', '事情鬧大了。六家電視台同時直播，連隔壁國家都在看。'], ['V', '他們只是想紅！有本事，當著全台灣講一句話！'], ['n', '麥克風塞到{A}嘴邊，全場安靜。']],
+      w: [['n', '這句話一播出，全台滷肉飯賣到缺貨。'], ['V', '把直播給我關掉！快關掉！']], l: [['n', '收音沒收好，全台只聽見一聲飽嗝。'], ['V', '哈！笑死我了！']] },
+    { t: '地窖保險箱', bg: 'vault', g: 'safe', m: '解開保險箱', a: [['n', '深夜，{A}掀開攤車下的地磚，底下竟然有一座地窖。'], ['B', '四十年了，我們天天踩在這上面煮飯？！'], ['n', '牆上是祖傳保險箱。門外，腳步聲越來越近。'], ['V', '秘方一定在裡面！給我撞門！']],
+      w: [['n', '喀噠一聲，箱子開了。裡面只有一張紙，寫著八個字。'], ['A', '「少放點糖，多回家吃。」……']], l: [['n', '門被撞開，紙條被搶走一半。'], ['V', '「少放點糖」？就這樣？！另一半呢！']] },
+    { t: '真假滷肉飯', bg: 'street', g: 'find', m: '抓出冒牌店員', a: [['n', '金霸天連夜開了一百家分店，端出一模一樣的滷肉飯。'], ['V', '從今天起，我這碗才是正宗！'], ['B', '等一下，他連店員都長得跟我們一樣！'], ['A', '冒牌貨，總會露出馬腳。']],
+      w: [['n', '冒牌店員現出原形，一百家分店同時拉下鐵門。'], ['V', '我不服！你們一定有內應……不對，是我有內應！']], l: [['n', '客人分不出真假，老街冷冷清清。'], ['V', '感謝你們家那位朋友，幫了我大忙。']] }],
+    acc: [['n', '監視器拍到一個熟悉的背影，把秘方塞進金總的信箱。'], ['n', '內鬼，就在我們之中。']],
+    end: { best: [['n', '{M}低頭認錯，理由是：「想讓更多人吃到。」'], ['V', '我輸了。……可以給我一碗嗎？要加滷蛋。'], ['n', '從此老街多了一張長桌，全家到齊才開飯。']], mid: [['n', '攤子保住了，秘方也傳開了。'], ['n', '只是每次吃飯，總有人默默多夾一顆滷蛋，不敢看大家的眼睛。']], bad: [['n', '一百層大樓蓋好了。一樓，開了一家滷肉飯。'], ['n', '老闆戴著墨鏡，笑得特別開心。續集，敬請期待。']] } },
+
+  { title: '烤肉被駁回一百次', tag: '現實・管委會・逆襲', log: '中秋節只想在頂樓烤一片吐司，沒想到對手是最守規矩的主委。', foe: 1, eps: [
+    { t: '第一百次申請', bg: 'office', g: 'flip', m: '拍桌抗議', a: [['n', '永福社區，中秋烤肉申請表。第一百次，蓋上紅章：駁回。'], ['V', '理由：格式不符。原子筆要用 0.5 的。'], ['A', '上次你說要 0.7 的！'], ['B', '我們只是想在頂樓，烤一片吐司。'], ['V', '要抗議請拍桌，而且只能在我說「反轉」的時候拍。']],
+      w: [['n', '這一掌拍得驚天動地，隔壁棟的住戶都站起來鼓掌。'], ['V', '本席……本席先休息五分鐘。']], l: [['n', '拍錯時機，全家被請去重上一次《住戶禮儀》。'], ['V', '規約第三條，拍桌要輕。']] },
+    { t: '四百條規約', bg: 'office', g: 'echo', m: '背住戶規約', a: [['n', '要翻案只有一個辦法：當場背出住戶規約。'], ['V', '四百條。背錯一條，罰掃樓梯一個月。'], ['A', '我可是{Aj}，記性好是職業病。'], ['B', '我連昨天吃什麼都忘了……']],
+      w: [['n', '{A}倒背如流，還順便指出第兩百零七條有錯字。'], ['V', '那條……是我寫的。']], l: [['n', '背到第五條，變成在唸超市特價單。'], ['V', '掃把在樓梯間，請。']] },
+    { t: '住戶大會', bg: 'studio', g: 'line', m: '神台詞', q: '為什麼這個社區，一定要烤肉？', sug: ['因為我已經買了二十斤肉。', '我烤肉你出醬，就是一家人。', '不烤肉，我就開始學薩克斯風。', '月亮都圓了，還在吵冷氣滴水。', '鄰居不該只在停車時見面。', '規約沒寫不能幸福吧？', '主委，你的那份我也串好了。', '香腸不會等人，中秋也不會。'], a: [['n', '全社區到齊，連三年沒出門的五樓先生都來了。'], ['V', '給你們一句話的時間說服大家。計時開始！'], ['n', '{A}走上台，緊張到同手同腳。']],
+      w: [['n', '全場沉默三秒，然後有人喊：「我家有烤網！」'], ['V', '秩序！秩序！……你們要用什麼醬？']], l: [['n', '台下舉起一排手：「請問冷氣滴水何時處理？」'], ['V', '散會！']] },
+    { t: '連署大作戰', bg: 'street', g: 'cash', m: '接住連署書', good: '連署', bad: '罰單', a: [['n', '只要連署過半，主委就得同意。連署書從每一扇窗戶飛下來！'], ['V', '想得美！來人，同時開罰單！'], ['B', '小心！那張是冷氣滴水的罰單！']],
+      w: [['n', '連署書疊起來，比主委還高。'], ['V', '這……這一張怎麼是我媽簽的？！']], l: [['n', '連署沒過半，罰單倒是收集了全套。'], ['V', '歡迎分期付款。']] },
+    { t: '頂樓生火', bg: 'night', g: 'rage', m: '狂搧木炭', a: [['n', '中秋夜，頂樓。月亮很大，風更大，木炭怎麼都點不著。'], ['V', '九點一到就得熄火。現在，八點五十九分！'], ['A', '全家聽好，扇子拿起來！']],
+      w: [['n', '轟！火光照亮整座社區，像一顆小太陽。'], ['V', '……好香。']], l: [['n', '火沒起來，煙倒是飄到三條街外。'], ['V', '消防局的電話，我設在快速鍵第一個。']] }],
+    acc: [['n', '有人發現，主委的抽屜裡，有一張只有自己家才有的照片。'], ['n', '這一百次駁回，是有人在通風報信。']],
+    end: { best: [['n', '{M}坦白：「怕大家烤肉不找我，才一直拖。」'], ['V', '其實……我也是。從來沒有人約過我。'], ['n', '那一晚主委負責翻面，翻得比誰都守規矩。']], mid: [['n', '肉烤好了，只是少了一盒。全社區至今還在查。'], ['n', '查案小組的組長，就是{M}。']], bad: [['n', '第一百零一次申請，駁回。理由：中秋節已經過了。'], ['n', '沒關係，還有跨年。']] } },
+
+  { title: '重生一九九六', tag: '重生・年代・懷舊', log: '一覺醒來回到三十年前，而且只有我們家記得未來！', foe: 2, eps: [
+    { t: '頭獎號碼', bg: 'retro', g: 'sign', m: '喊出頭獎號碼', u: '', goal: [1996, 5168, 8888], btn: '停！', a: [['n', '{A}一睜開眼，牆上的日曆寫著：一九九六年。'], ['B', '電視怎麼這麼胖？我的手機呢？！'], ['A', '別慌。這一期的頭獎號碼，我背了三十年。'], ['V', '真巧。我也背了三十年。']],
+      w: [['n', '三個號碼全中！雜貨店老闆把鎮店的大罐彩虹糖都送了。'], ['V', '你……你也是重生的？']], l: [['n', '差一號，只拿到安慰獎：一包衛生紙。'], ['V', '那期頭獎，我收下了。']] },
+    { t: '呼叫器密碼', bg: 'retro', g: 'echo', m: '破解呼叫器', a: [['n', '呼叫器突然狂響，一串密碼不斷閃動。'], ['B', '這是什麼？數字……還會唱歌？'], ['A', '是未來的我們傳來的暗號。快記下來！']],
+      w: [['n', '解開了：「別買那棟樓，會漏水。」'], ['A', '這則訊息，值三千萬。']], l: [['n', '解錯了，打過去是一家披薩店。'], ['V', '你們訂的三十個披薩，我幫忙取消了。不客氣。']] },
+    { t: '我來自未來', bg: 'class', g: 'line', m: '神台詞', q: '三十年後的世界，是什麼樣子？', sug: ['電話變大，電視變薄。', '大家都說沒看到訊息。', '排隊三小時，只為了拍一杯飲料。', '我們會很想念現在這碗冰。', '最貴的不是房子，是專心。', '便當漲價了，營養午餐是夢。', '老師，考卷現在是用滑的。', '全家一起吃飯，變成限量版。'], a: [['n', '一轉眼，全家被抓回學校上課，椅子小到膝蓋頂著下巴。'], ['V', '我是新來的老師。{A}，你說你來自未來？證明給我看。'], ['n', '全班轉頭，粉筆停在半空中。']],
+      w: [['n', '下課鐘響了，沒有一個人想走。'], ['V', '……我也很想念。']], l: [['n', '全班笑成一團，{A}被請去走廊吹風。'], ['V', '胡說八道，去走廊站好。']] },
+    { t: '夜市惡霸', bg: 'market', g: 'slap', m: '夜市打地痞', a: [['n', '夜市裡，收保護費的地痞從攤位底下，一個一個冒出來。'], ['B', '這不就是打地鼠嗎？我全校第一！'], ['V', '三十年前，你們家的攤子就是今晚倒的。'], ['A', '這一次，不會了。']],
+      w: [['n', '地痞落荒而逃，還留下一隻拖鞋。整條夜市請吃蚵仔煎。'], ['V', '歷史……被改寫了？']], l: [['n', '地痞跑了一半，攤子也翻了一半。'], ['V', '歷史，沒那麼容易改。']] },
+    { t: '搶救時光膠囊', bg: 'night', g: 'cash', m: '接住老照片', good: '照片', bad: '招牌', a: [['n', '颱風來了。埋在樹下的時光膠囊被吹開，老照片滿天飛。'], ['B', '照片要是沒了，我們就回不去了！'], ['V', '讓它飛吧。過去有什麼好留的。'], ['A', '全部接住，一張都不能少！']],
+      w: [['n', '最後一張照片落在掌心，背面寫著：要記得回來吃飯。'], ['V', '那是……我的字。']], l: [['n', '照片少了幾張，有些人的臉越來越模糊。'], ['V', '算了，記得名字就好。']] }],
+    acc: [['n', '有人一直把未來的消息，偷偷寫信告訴冷如霜。'], ['n', '信上的字跡，是自己人的。']],
+    end: { best: [['n', '{M}說：「她也是我們家的人。我只是想讓她回家。」'], ['V', '原來……晚餐還有我的位子。'], ['n', '一九九六年的飯桌上，多擺了一副碗筷。']], mid: [['n', '全家回到現在。房子沒變大，冰箱上卻多了一張老照片。'], ['n', '照片角落，{M}比著勝利手勢，沒有人敢問。']], bad: [['n', '一覺醒來歷史全亂了，全家變成冷氏集團的員工。'], ['n', '薪水袋上寫著：三十年後再領。']] } },
+
+  { title: '我家掃地的是戰神', tag: '腦洞・外星・戰神', log: '一掃把把隕石掃進垃圾桶，銀河系最強的人竟然在我家？', foe: 3, eps: [
+    { t: '一掃把的威力', bg: 'living', g: 'rage', m: '掃把集氣', a: [['n', '今天輪到{A}掃地。才揮一下，門口的隕石就碎了。'], ['B', '那顆隕石不是早上才從天上掉下來的嗎？'], ['n', '天空裂開一道縫，一艘長得像電鍋的飛船降落在陽台。'], ['V', '銀河戰神！本王找你三萬年了！'], ['A', '你認錯人了，我只是個{Aj}。']],
+      w: [['n', '一道金光，飛船被掃到對面大樓的頂樓。'], ['V', '就是這個掃法！果然是你！']], l: [['n', '氣沒集滿，只把陽台掃得很乾淨。'], ['V', '戰神退步了？咕嚕嚕嚕嚕！']] },
+    { t: '滿屋子分身', bg: 'living', g: 'find', m: '揪出分身', a: [['n', '大王按下按鈕，客廳瞬間擠滿一模一樣的臉。'], ['V', '本王的分身術，連你們家冰箱都認不出來！'], ['B', '可惡，每一個都知道零食放哪裡！'], ['A', '仔細看，假的表情會慢半拍。']],
+      w: [['n', '分身一個個破掉，飄出滷味的香氣。'], ['V', '怎麼可能！本王練了八百年！']], l: [['n', '分身吃光了冰箱，還幫忙洗了碗。'], ['V', '至少本王的分身很有禮貌。']] },
+    { t: '銀河法庭', bg: 'court', g: 'line', m: '神台詞', q: '請用一句話，證明地球值得留下來。', sug: ['你們有珍珠奶茶嗎？沒有嘛。', '拆可以，先把押金還我。', '我們連吵架都會先問吃飽沒。', '地球很吵，是有人在等你回家。', '最後一塊，我們會推來推去。', '夜市還沒收攤，不方便毀滅。', '要拆先抽號碼牌，謝謝。', '我媽還沒說可以。'], a: [['n', '一道光，全家被吸到銀河法庭。陪審團是十二顆眼睛。'], ['V', '庭上！地球人又吵又愛排隊，建議直接拆除！'], ['n', '法官的槌子舉起來了，{A}被推到最前面。']],
+      w: [['n', '十二顆眼睛一起流淚，槌子輕輕放下。'], ['V', '庭上你怎麼哭了！']], l: [['n', '法官聽不懂，判決先拆月球試試看。'], ['V', '好耶！']] },
+    { t: '電鍋飛船', bg: 'ship', g: 'safe', m: '輸入飛船密碼', a: [['n', '趁大王在慶祝，全家溜進電鍋飛船的駕駛艙。'], ['B', '按鈕全是外星文，只有一個寫著「煮飯」。'], ['V', '誰在裡面？！那是本王的晚餐！'], ['A', '先輸入密碼，快！']],
+      w: [['n', '飛船啟動，順便煮好一鍋飯，粒粒分明。'], ['V', '你們……連水量都抓得剛剛好？']], l: [['n', '按成「保溫」，全家在裡面待了三小時。'], ['V', '熟了沒？']] },
+    { t: '最後的反轉', bg: 'space', g: 'flip', m: '看準反轉', a: [['n', '最終決戰。大王使出絕招「狗血反轉拳」，真真假假。'], ['V', '反省！反正！反胃！你們分得清楚嗎？'], ['A', '只有真正的「反轉」，才值得出手。']],
+      w: [['n', '一掌拍出，整個銀河系安靜了零點五秒。'], ['V', '師父！徒兒找您三萬年了！']], l: [['n', '拍錯了，打到路過的衛星，全城沒有網路。'], ['V', '這下全地球都恨你們了。']] }],
+    acc: [['n', '飛船的通訊紀錄裡，有人每天跟大王互傳貼圖。'], ['n', '內鬼，正在跟大家一起演戲。']],
+    end: { best: [['n', '{M}解釋：「我只是想學怎麼養外星寵物。」'], ['V', '師父，我可以留下來掃地嗎？'], ['n', '從此家裡的地板，亮到看得見銀河。']], mid: [['n', '大王回家了，臨走前順手帶走了電鍋。'], ['n', '{M}的手機，又收到一張貼圖。']], bad: [['n', '地球沒有被拆，只是變成銀河系最大的停車場。'], ['n', '停一小時，三十元。']] } },
+];
+
+/* 每個階段等大家都交出結果（sub），再由房主算下一步：
+   cast 看身分 → [ ep 演戲＋小關卡 → (vote 投票) → show 揭曉 ] ×5 → accuse 抓內鬼 → 結束 */
+const DR = (() => {
+  const lim = x => Math.max(0, Math.min(100, Math.round(+x || 0))), EPS = 5;
+  function init(n, opt = {}) {
+    const all = range(SCRIPTS.length), sc = opt.dr >= 0 && SCRIPTS[opt.dr] ? opt.dr : shuffle(all.filter(i => i !== opt.prev))[0], z = v => Array(n).fill(v);
+    return { t: 'dr', n: 0, turn: -1, sc, lead: shuffle(range(n)), mole: Math.random() * n | 0, ep: 0, ph: 'cast', at: Date.now(), sub: z(null), pt: z(0), used: z(-1), shown: z(0), peek: z(null), sk: [], txt: [], res: [], win: -1, over: false, last: null, fx: null, rank: null };
+  }
+  const epOf = g => SCRIPTS[g.sc].eps[g.ep];
+  const enter = (g, ph) => { g.ph = ph; g.sub = g.sub.map(() => null); g.at = Date.now(); };
+  function finish(g, raw, seats, lv) {
+    const n = raw.length, s = raw.map(lim), on = a => range(n).filter(i => g.sk[i] && seats[i].av === a);
+    range(n).forEach(i => { if (g.sk[i]) g.used[i] = g.ep; });
+    on(6).forEach(i => s[i] = Math.max(75, s[i]));
+    if (on(4).length) { const lo = s.indexOf(Math.min(...s)); s[lo] = Math.max(60, s[lo]); }
+    const avg = Math.min(100, Math.round(sum(s) / n + 15 * on(3).length)), goal = Math.max(20, (lv ? 63 : 50) - 15 * on(1).length), ok = avg >= goal, add = [...s];
+    on(0).forEach(i => add[i] *= 2); on(7).forEach(i => add[i] += 5 + (Math.random() * 46 | 0));
+    on(5).forEach(i => { const o = range(n).filter(k => k !== i), top = o.reduce((a, b) => add[b] > add[a] ? b : a), d = Math.min(20, add[top]); add[top] -= d; add[i] += d; });
+    g.peek = g.peek.map(() => null); on(2).forEach(i => { const o = shuffle(range(n).filter(k => k !== i))[0]; g.peek[i] = { who: o, bad: o === g.mole }; });
+    const best = Math.max(...add), win = shuffle(range(n).filter(i => add[i] === best))[0]; add[win] += 10;
+    range(n).forEach(i => { if (ok && i !== g.mole) add[i] += 10; if (!ok && i === g.mole) add[i] += 45; g.pt[i] += add[i]; });
+    g.res.push({ s, add, avg, goal, ok, win, sk: range(n).filter(i => g.sk[i]) }); g.win = win; g.shown[win]++; enter(g, 'show');
+  }
+  function step(g0, seats, lv) {
+    const g = clone(g0), n = seats.length, S = g.sub.map(x => x || {}); g.n++;
+    if (g.ph === 'cast') enter(g, 'ep');
+    else if (g.ph === 'ep') {
+      g.sk = S.map((x, i) => !!x.k && g.used[i] < 0);
+      if (epOf(g).g === 'line') { g.txt = S.map(x => String(x.x || '……').slice(0, 24)); const pool = shuffle(epOf(g).sug.filter(t => !g.txt.includes(t))); g.txt.forEach((t, i) => { if (seats?.[i]?.ai && g.txt.some((u, j) => u === t && j !== i) && pool.length) g.txt[i] = pool.pop(); }); enter(g, 'vote'); } else finish(g, S.map(x => x.s), seats, lv);
+    } else if (g.ph === 'vote') {
+      const v = Array(n).fill(0); S.forEach((x, i) => { if (x.v >= 0 && x.v < n && x.v !== i) v[x.v]++; }); g.votes = v; const m = Math.max(1, ...v); finish(g, v.map(x => 35 + 65 * x / m), seats, lv);
+    } else if (g.ph === 'show') { if (g.ep < EPS - 1) { g.ep++; enter(g, 'ep'); } else enter(g, 'accuse'); }
+    else if (g.ph === 'accuse') {
+      const v = Array(n).fill(0); S.forEach((x, i) => { if (x.v >= 0 && x.v < n && x.v !== i) v[x.v]++; }); g.votes = v;
+      const m = Math.max(...v), caught = v[g.mole] === m && v.filter(x => x === m).length === 1, good = g.res.filter(r => r.ok).length;
+      S.forEach((x, i) => { if (i !== g.mole && x.v === g.mole) g.pt[i] += 40; if (caught && i !== g.mole) g.pt[i] += 20; }); if (!caught) g.pt[g.mole] += 90;
+      g.caught = caught; g.end = good >= 3 && caught ? 'best' : good >= 3 || caught ? 'mid' : 'bad'; g.ph = 'end'; g.over = true; g.pts = [...g.pt]; g.rank = range(n).sort((a, b) => g.pt[b] - g.pt[a]); g.at = Date.now();
+    }
+    return g;
+  }
+  // 電腦（或逾時沒交的人）怎麼交卷
+  function auto(g, i, lv, lazy) {
+    const n = g.sub.length, other = () => shuffle(range(n).filter(k => k !== i))[0], ep = epOf(g);
+    if (g.ph === 'ep') { const k = !lazy && g.used[i] < 0 && (Math.random() < .18 || g.ep === EPS - 1); return ep.g === 'line' ? { x: lazy ? '（緊張到忘詞）' : shuffle(ep.sug)[0], k } : { s: lazy ? 30 : lim((lv ? 42 : 25) + Math.random() * 48 - (i === g.mole ? 18 : 0)), k }; }
+    if (g.ph === 'vote') return { v: other() }; if (g.ph === 'accuse') return { v: i !== g.mole && Math.random() < .42 ? g.mole : other() }; return { ok: 1 };
+  }
+  return { name: '狗血劇場', min: 3, max: 6, EPS, init, step, auto, epOf, act() { throw new Oops('這個遊戲不用輪流'); }, ai() { return {}; } };
+})();
+GAMES.dr = DR;
+</script>
+<script>
 /* ===== 天梯：每支手機各存一份戰績，連線時互相補齊，排名由戰績現算 =====
    一筆戰績：{ i: 牌局編號, t: 結束時間, g: 遊戲, p: [[玩家id, 名字, 角色, 得分], …] }，只記真人，至少兩位才算 */
 const Lad = (() => {
-  const TIER = [['見習生', -1e9], ['挑戰者', 1015], ['高手', 1050], ['達人', 1100], ['大師', 1160], ['傳說', 1240]], KING = { all: '總冠軍', cc: '跳棋王', rk: '拉密王', b2: '大老二王' };
+  const TIER = [['見習生', -1e9], ['挑戰者', 1015], ['高手', 1050], ['達人', 1100], ['大師', 1160], ['傳說', 1240]], KING = { all: '總冠軍', cc: '跳棋王', rk: '拉密王', b2: '大老二王', dr: '戲精王' };
   const season = t => { const d = new Date(t); return d.getFullYear() * 12 + d.getMonth(); }, sName = s => `${Math.floor(s / 12)} 年 ${s % 12 + 1} 月`;
   const tier = pt => { let i = 0; TIER.forEach((x, k) => { if (pt >= x[1]) i = k; }); return i; };
   // 外來戰績先檢查格式
@@ -662,6 +820,53 @@ const SPRITE = CAST.map((_, i) => ['', 'h', 's'].map(m => `<symbol id="av${i}${m
 const av = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:${CAST[i].bg}" viewBox="0 0 120 120" aria-hidden="true"><use href="#av${i}${m}"/></svg>`;
 </script>
 <script>
+/* ===== 狗血劇場的反派與場景（原創，全部用 SVG 畫） ===== */
+function npc(i, sad) {
+  const S = `stroke="${LINE}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`, P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${S} ${x}/>`, L = (d, w = 2.4, c = LINE) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const mir = s => s + `<g transform="matrix(-1 0 0 1 120 0)">${s}</g>`, head = skin => mir(P('M26 66C18 60 15 72 20 79C23 83 27 82 29 78Z', skin)) + P('M25 56C22 88 40 107 60 107C80 107 98 88 95 56C95 32 80 22 60 22C40 22 25 32 25 56Z', skin);
+  const eyes = c => sad ? L('M35 62L48 68L35 74M85 62L72 68L85 74', 3.4) : mir(`<path d="M31 62L54 67Q51 77 42 77Q33 76 31 62Z" fill="#fff" ${S}/><circle cx="44" cy="70" r="4" fill="${c}"/>`) + mir(L('M29 55L54 62', 4.5));
+  const mouth = sad ? P('M50 92Q60 82 70 92Q68 98 60 98Q52 98 50 92Z', '#7a1f33') : P('M46 88Q62 92 76 82Q74 97 60 97Q50 96 46 88Z', '#fff'), drop = sad ? P('M97 34C92 42 92 47 97 48C102 47 102 42 97 34Z', '#8fd8ff') : '';
+  if (i === 0) return P('M12 124C13 104 38 99 60 99C82 99 107 104 108 124Z', '#f2b632') + P('M46 99L60 124L74 99Z', '#fff') + P('M56 104H64L67 122H53Z', '#c62839') + head('#f0bf94') + eyes('#5b3a1a') + mouth + P('M42 85C48 78 56 79 60 83C64 79 72 78 78 85C72 87 65 87 60 85C55 87 48 87 42 85Z', '#3a2a22')
+    + P('M22 58C16 24 40 8 62 8C88 8 104 26 98 58C94 44 86 36 74 33C58 40 38 38 30 40C26 46 24 52 22 58Z', '#3a2a22') + L('M36 28C46 18 60 16 72 20M42 34C52 27 64 24 78 28', 2.4, '#8a6a4e') + `<circle cx="80" cy="69" r="13" fill="#fff" fill-opacity=".2" stroke="#ffd23f" stroke-width="3.500"/>` + L('M91 77Q98 92 92 106', 2, '#ffd23f') + drop;
+  if (i === 1) return P('M14 124C15 105 40 99 60 99C80 99 105 105 106 124Z', '#6d7f94') + P('M47 99L60 122L73 99Z', '#fff') + P('M56 105H64L66 123H54Z', '#2f7d5b') + head('#f6d0ac') + eyes('#333') + (sad ? mouth : L('M48 92H72', 3.4)) + mir(`<rect x="29" y="57" width="26" height="22" rx="4" fill="#fff" fill-opacity=".25" stroke="#22283a" stroke-width="3.400"/>`) + L('M55 66H65', 3.4, '#22283a')
+    + P('M22 56C18 26 38 12 60 12C84 12 102 26 98 56C95 48 92 42 88 38L40 34C32 38 25 46 22 56Z', '#51483f') + L('M40 34C44 26 52 20 60 18', 2.4, '#8a7c6c') + `<g transform="rotate(12 98 108)"><rect x="86" y="98" width="26" height="18" rx="3" fill="#e0262b" ${S}/><path d="M94 98V86H104V98Z" fill="#c98f52" ${S}/></g>` + drop;
+  if (i === 2) return P('M18 44C6 74 10 112 20 120H100C110 112 114 74 102 44Z', '#1f3a5f') + P('M14 124C16 106 40 100 60 100C80 100 104 106 106 124Z', '#e9eef7') + P('M44 101L60 118L76 101L70 97H50Z', '#1f3a5f') + head('#ffe6d6') + (sad ? eyes('#1f3a5f') : P('M27 58H93L89 74Q78 82 66 74L62 66H58L54 74Q42 82 31 74Z', '#1b2238') + L('M35 64L46 74M72 64L83 74', 2.6, '#5f7bb0')) + (sad ? mouth : P('M50 90Q60 86 70 90Q60 98 50 90Z', '#c62839'))
+    + P('M20 62C16 24 40 8 60 8C80 8 104 24 100 62C97 54 95 50 92 48H28C25 50 23 54 20 62Z', '#2b4f80') + L('M34 30C44 20 56 18 68 20', 4, '#7fa3d6') + mir(`<circle cx="21" cy="86" r="4" fill="#ffd23f" ${S}/>`) + drop;
+  if (i === 3) { const e = (x, y, r) => sad ? L(`M${x - r * .7} ${y - r * .5}L${x + r * .5} ${y}L${x - r * .7} ${y + r * .5}`, 3) : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/><circle cx="${x + 1.5}" cy="${y + 1.5}" r="${r * .5}" fill="${LINE}"/>`;
+    return P('M8 124C10 100 34 94 60 94C86 94 110 100 112 124Z', '#7a3fc4') + P('M30 98Q60 116 90 98L84 92H36Z', '#ffd23f') + L('M40 26C36 12 28 8 22 8M80 26C84 12 92 8 98 8', 4) + `<circle cx="21" cy="8" r="6" fill="#ff86c3" ${S}/><circle cx="99" cy="8" r="6" fill="#ff86c3" ${S}/>` + P('M16 66C14 36 34 22 60 22C86 22 106 36 104 66C102 92 84 106 60 106C36 106 18 92 16 66Z', '#5fd0b8') + `<path d="M24 56C28 38 42 30 56 29" stroke="#c9fff2" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#36a68f"><circle cx="26" cy="80" r="4"/><circle cx="94" cy="78" r="5"/><circle cx="86" cy="90" r="3"/></g>`
+      + e(38, 60, 11) + e(60, 48, 13) + e(82, 60, 11) + (sad ? P('M44 86Q60 74 76 86Q70 94 60 94Q50 94 44 86Z', '#7a1f33') : P('M38 78Q60 90 82 78Q78 98 60 98Q42 98 38 78Z', '#7a1f33') + P('M48 82L53 90L58 84ZM64 84L69 90L74 82Z', '#fff')) + P('M42 22L46 6L54 15L60 2L66 15L74 6L78 22Z', '#ffd23f') + drop; }
+  return P('M10 124C12 104 38 98 60 98C82 98 108 104 110 124Z', '#22283a') + P('M48 98L60 116L72 98Z', '#fff') + P('M57 102H63L65 118H55Z', '#22283a') + head('#f3cba8') + (sad ? eyes('#222') : P('M28 58H92L88 73Q76 80 66 72L62 65H58L54 72Q44 80 32 73Z', '#111')) + (sad ? mouth : L('M50 91Q60 87 70 91', 3.2)) + P('M24 52C24 28 42 16 60 16C78 16 96 28 96 52C88 40 76 36 60 36C44 36 32 40 24 52Z', '#2c2f3a') + (sad ? `<g fill="#ffd23f" ${S}><path d="m18 20 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/></g>` : '');
+}
+const NSPRITE = range(5).map(i => ['', 's'].map(m => `<symbol id="np${i}${m}" viewBox="0 0 120 120" overflow="hidden">${npc(i, m)}</symbol>`).join('')).join('');
+const nav = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:#ffe1e1" viewBox="0 0 120 120" aria-hidden="true"><use href="#np${i}${m === 'h' ? '' : m}"/></svg>`;
+
+function scene(id) {
+  const R = (x, y, w, h, f, r = 0, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`, C = (x, y, r, f, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`, P = (d, f, o = 1) => `<path d="${d}" fill="${f}" opacity="${o}"/>`, k = `stroke="${LINE}" stroke-width="4"`;
+  const sky = (a, b) => `<defs><linearGradient id="g_${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${R(-100, 0, 600, 640, `url(#g_${id})`)}`, stars = (n, y) => range(n).map(i => C(-90 + (i * 137) % 580, (i * 71) % y, i % 4 ? 1.8 : 3.2, '#fff', .9)).join('');
+  const lantern = (x, y, c = '#ff5a4e') => `<path d="M${x} ${y - 34}V${y - 16}" ${k}/><ellipse cx="${x}" cy="${y}" rx="19" ry="17" fill="${c}" ${k}/>${R(x - 9, y - 21, 18, 6, '#ffd23f')}${R(x - 9, y + 14, 18, 6, '#ffd23f')}`;
+  const house = (x, w, h, c, sign) => R(x, 400 - h, w, h, c, 0, k) + range(Math.floor(h / 80)).map(j => range(2).map(q => R(x + 16 + q * (w / 2 - 4), 418 - h + j * 74, w / 2 - 28, 40, '#fff3cf', 4, k)).join('')).join('') + R(x + w - 12, 430 - h, 26, 92, sign, 6, k);
+  const out = {
+    street: () => sky('#6cc3f2', '#fdeec4') + cloud(40, 110, .5) + cloud(290, 70, .4) + house(-60, 130, 250, '#e9a98a', '#ff5a4e') + house(76, 120, 310, '#f3d08d', '#2f7df0') + house(204, 126, 230, '#9ccfc0', '#ffd23f') + house(338, 130, 290, '#e8b7c0', '#16b39c') + R(-100, 400, 600, 260, '#cdb7a2') + P('M-100 400H500V424H-100Z', '#a99280') + R(-20, 330, 250, 100, '#d98a4b', 8, k) + `<path d="M-34 330L-10 276H220L244 330Z" fill="#fff" ${k}/>` + range(4).map(i => P(`M${-10 + i * 58} 276h29l6 54h-34Z`, '#ff5a4e')).join('') + `<ellipse cx="60" cy="334" rx="44" ry="14" fill="#5b3421" ${k}/>` + range(3).map(i => `<path d="M${40 + i * 20} 316q-9 -14 0 -26t0 -26" stroke="#fff" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/>`).join('') + lantern(258, 300) + lantern(-40, 300),
+    hall: () => sky('#7a2440', '#c9566a') + range(4).map(i => R(-70 + i * 148, 60, 44, 400, '#f7e6c4', 4, k) + R(-80 + i * 148, 44, 64, 24, '#ffd23f', 4, k) + R(-80 + i * 148, 440, 64, 26, '#ffd23f', 4, k)).join('') + R(124, 130, 152, 220, '#26407a', 76, k) + C(222, 190, 22, '#ffe9a8') + stars(10, 160) + `<path d="M200 0V40M130 74Q200 120 270 74M150 60Q200 20 250 60" stroke="#ffd23f" stroke-width="7" fill="none"/>` + range(7).map(i => C(130 + i * 23, 80 + Math.sin(i / 6 * 3.14) * 22, 9, '#fff6c9')).join('') + R(-100, 460, 600, 200, '#5b1a30') + P('M130 460H270L380 640H20Z', '#e03a4e') + P('M130 460H142L48 640H20ZM258 460H270L380 640H352Z', '#ffd23f'),
+    studio: () => sky('#142a5e', '#3f6fd1') + P('M30 0L-60 420H120Z', '#fff', .16) + P('M200 0L110 420H290Z', '#fff', .2) + P('M370 0L280 420H460Z', '#fff', .16) + range(3).map(i => R(6 + i * 170, 0, 50, 30, '#22283a', 6, k) + C(31 + i * 170, 34, 14, '#fff6c9')).join('') + R(50, 120, 300, 180, '#0f7285', 14, k) + range(5).map(i => R(74 + i * 52, 250 - i % 3 * 34, 30, 40 + i % 3 * 34, ['#ffd23f', '#ff5a4e', '#fff'][i % 3], 4)).join('') + R(290, 134, 44, 24, '#ff5a4e', 6) + R(-100, 420, 600, 240, '#22387a') + `<ellipse cx="200" cy="450" rx="210" ry="40" fill="#5a83e6" ${k}/>` + range(9).map(i => C(-20 + i * 56, 640, 34, '#0f1c45')).join(''),
+    vault: () => sky('#2b2338', '#5d4a58') + range(9).map(r => range(8).map(c => R(-100 + c * 84 - (r % 2) * 42, r * 54, 80, 50, ['#6b5866', '#5f4d5a', '#766270'][(r * 3 + c) % 3], 6)).join('')).join('') + C(60, 170, 90, '#ffb84d', .25) + C(60, 170, 50, '#ffd23f', .35) + `<path d="M60 90V140" ${k}/><path d="M36 184L44 140H76L84 184Z" fill="#ffd23f" ${k}/>` + R(160, 150, 200, 230, '#8d98ad', 16, k) + R(180, 170, 160, 190, '#aab5c9', 10, k) + `<circle cx="260" cy="262" r="46" fill="#dfe6f2" ${k}/><circle cx="260" cy="262" r="16" fill="#ffd23f" ${k}/><path d="M260 216V246M260 278V308M214 262H244M276 262H306" ${k}/>` + R(-100, 470, 600, 190, '#3b2f3a'),
+    office: () => sky('#cfe3ea', '#f4efe0') + R(40, 70, 130, 150, '#8fd3f7', 4, k) + `<path d="M105 70V220M40 145H170" ${k}/>` + R(210, 60, 160, 120, '#fff', 6, k) + range(4).map(i => R(228, 82 + i * 22, i === 3 ? 60 : 124, 8, '#a9b4c8', 4)).join('') + `<g transform="rotate(-14 320 160)"><rect x="276" y="138" width="92" height="42" rx="6" fill="none" stroke="#e0262b" stroke-width="6"/><text x="322" y="169" text-anchor="middle" font-size="28" font-weight="900" fill="#e0262b">駁回</text></g>` + range(4).map(i => R(-70 + i * 150, 250, 90, 110, '#4d7f73', 16, k)).join('') + R(-100, 360, 600, 60, '#c98f52', 0, k) + R(-100, 420, 600, 240, '#a8713c') + R(60, 338, 90, 26, '#fff', 3, k) + R(250, 334, 70, 30, '#fff', 3, k),
+    night: () => sky('#101c4a', '#4a5fa8') + stars(46, 300) + C(300, 130, 58, '#fff2c0') + C(282, 118, 10, '#ecd99a') + C(318, 146, 14, '#ecd99a') + range(8).map(i => R(-90 + i * 76, 300 - (i * 53) % 90, 66, 260, '#1b2a5e') + range(6).map(q => R(-78 + i * 76 + (q % 2) * 26, 322 - (i * 53) % 90 + (q >> 1) * 34, 14, 18, (i + q) % 3 ? '#ffd978' : '#2c3d78', 2)).join('')).join('') + `<path d="M-60 210Q80 290 210 214T470 220" stroke="#fff" stroke-width="3" fill="none"/>` + range(9).map(i => C(-40 + i * 56, 232 + (i % 2 ? 20 : 4), 9, ['#ffd23f', '#ff8597', '#8fd3f7'][i % 3])).join('') + R(-100, 430, 600, 230, '#59658f') + R(-100, 414, 600, 22, '#8693bd', 0, k) + R(150, 470, 100, 40, '#3a3f55', 8, k) + P('M168 470Q176 434 190 452Q198 416 212 450Q226 436 232 470Z', '#ff8a3d') + P('M184 470Q192 448 200 460Q210 444 216 470Z', '#ffd23f'),
+    retro: () => sky('#f5a25d', '#ffe3ac') + R(-100, 60, 600, 400, '#c98a5a') + range(3).map(r => R(-60, 130 + r * 86, 250, 12, '#7c4a2a', 0, k) + range(6).map(c => R(-52 + c * 40, 92 + r * 86, 28, 38, ['#ff5a4e', '#ffd23f', '#2f7df0', '#16b39c', '#fff', '#ff86c3'][(r + c * 2) % 6], 6, k)).join('')).join('') + R(220, 210, 160, 130, '#7c4a2a', 14, k) + R(236, 226, 104, 92, '#8fd3f7', 22, k) + C(360, 246, 8, '#ffd23f') + C(360, 274, 8, '#ffd23f') + `<path d="M270 210L236 150M300 210L340 146" ${k}/>` + R(216, 76, 132, 60, '#fff', 4, k) + `<text x="282" y="120" text-anchor="middle" font-size="40" font-weight="900" fill="#e0262b">1996</text>` + R(-100, 390, 600, 70, '#a8683d', 0, k) + R(-100, 460, 600, 200, '#8a5230'),
+    class: () => sky('#ffe9b8', '#fff6dc') + R(20, 80, 360, 200, '#2f6b57', 6, `stroke="#b0763f" stroke-width="12"`) + `<text x="200" y="166" text-anchor="middle" font-size="44" font-weight="900" fill="#fff" opacity=".9">我的未來</text><path d="M90 200H310M120 226H280" stroke="#fff" stroke-width="5" opacity=".6"/>` + R(-60, 90, 56, 170, '#8fd3f7', 4, k) + R(404, 90, 56, 170, '#8fd3f7', 4, k) + R(-100, 390, 600, 270, '#d9a566') + range(3).map(i => R(-30 + i * 160, 380, 120, 20, '#b0763f', 4, k) + R(-14 + i * 160, 400, 12, 70, '#8a5a2c') + R(60 + i * 160, 400, 12, 70, '#8a5a2c')).join('') + R(60, 366, 44, 14, '#ff5a4e', 2, k) + R(232, 362, 40, 18, '#2f7df0', 2, k),
+    market: () => sky('#2a1f5c', '#c2506e') + stars(16, 120) + `<path d="M-60 96Q80 170 200 104T460 110" stroke="#fff" stroke-width="3" fill="none"/>` + range(6).map(i => lantern(-20 + i * 84, 150 + (i % 2) * 18, i % 2 ? '#ffd23f' : '#ff5a4e')).join('') + [['#16b39c', -70], ['#ff8a3d', 90], ['#2f7df0', 250]].map(([c, x]) => R(x, 290, 146, 130, '#ffe7c0', 6, k) + `<path d="M${x - 12} 290L${x + 8} 240H${x + 138}L${x + 158} 290Z" fill="${c}" ${k}/>` + R(x + 20, 318, 106, 44, '#fff', 6, k) + C(x + 46, 340, 12, '#ff5a4e') + C(x + 74, 340, 12, '#ffd23f') + C(x + 102, 340, 12, '#ff5a4e')).join('') + R(-100, 420, 600, 240, '#4b3560') + `<ellipse cx="200" cy="470" rx="240" ry="26" fill="#ffd978" opacity=".25"/>`,
+    living: () => sky('#ffe3bf', '#ffd2b8') + R(60, 70, 180, 160, '#5b8fe0', 8, k) + stars(8, 180) + `<ellipse cx="150" cy="150" rx="52" ry="26" fill="#e9eef7" ${k}/><path d="M118 134Q150 92 182 134Z" fill="#8ff0dc" ${k}/>` + R(290, 90, 84, 104, '#fff', 4, k) + P('M300 184L326 140L344 164L354 150L366 184Z', '#16b39c') + `<path d="M20 330Q20 270 70 270H330Q380 270 380 330V430H20Z" fill="#ff8a6b" ${k}/>` + R(44, 340, 312, 70, '#ffab91', 18, k) + `<path d="M200 344V408" ${k}/>` + R(-100, 430, 600, 230, '#c98f5e') + `<ellipse cx="200" cy="500" rx="220" ry="50" fill="#7fc4d8" ${k}/>`,
+    court: () => sky('#1a1147', '#6b3fa8') + stars(50, 380) + range(4).map(i => R(-40 + i * 142, 180, 40, 280, '#b9a5ea', 6, k) + R(-52 + i * 142, 164, 64, 20, '#e2d6ff', 4, k)).join('') + `<path d="M-60 164L200 40L460 164Z" fill="#8f74d1" ${k}/>` + range(12).map(i => { const x = 60 + (i % 6) * 56, y = 230 + (i / 6 | 0) * 58; return `<ellipse cx="${x}" cy="${y}" rx="22" ry="16" fill="#fff" ${k}/>` + C(x + 3, y, 8, ['#ff5a4e', '#16b39c', '#2f7df0'][i % 3]); }).join('') + R(110, 380, 180, 90, '#8a5230', 8, k) + R(150, 350, 60, 26, '#c98f52', 8, k) + R(206, 358, 60, 10, '#c98f52', 4, k) + R(-100, 470, 600, 190, '#3a2470'),
+    ship: () => sky('#263238', '#4d6470') + `<path d="M-20 80H420V280Q200 340 -20 280Z" fill="#101c4a" ${k}/>` + stars(26, 260) + C(300, 170, 54, '#3fa4ec') + P('M262 150Q290 130 316 148Q300 176 270 172ZM310 190Q336 180 346 196Q330 214 312 206Z', '#4fbf7a') + range(3).map(r => range(8).map(c => R(20 + c * 46, 340 + r * 34, 34, 22, ['#ff5a4e', '#ffd23f', '#16b39c', '#8fd3f7'][(r + c) % 4], 6, k)).join('')).join('') + `<rect x="150" y="450" width="100" height="44" rx="12" fill="#fff" ${k}/><text x="200" y="482" text-anchor="middle" font-size="28" font-weight="900" fill="#e0262b">煮飯</text>` + R(-100, 510, 600, 150, '#2f3e46'),
+    space: () => sky('#0c0f33', '#4a2a78') + stars(70, 600) + `<ellipse cx="80" cy="150" rx="86" ry="18" fill="none" stroke="#ffd978" stroke-width="9" transform="rotate(-18 80 150)"/>` + C(80, 150, 46, '#ff9f6b') + C(330, 90, 22, '#c9b8ff') + `<circle cx="200" cy="760" r="330" fill="#3fa4ec" ${k}/>` + P('M20 520Q90 470 170 500Q190 560 110 590Q30 590 20 520ZM250 480Q330 470 380 540Q330 590 270 560Z', '#5fc98a') + P('M330 250L250 330L340 276Z', '#fff', .8),
+  };
+  return `<svg class="bgv" viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(out[id] || out.street)()}</svg>`;
+}
+/* 首頁的寬版海報 */
+const POSTER = {};
+POSTER.dr = () => `<svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#c2255c"/><g fill="#e64980">${range(14).map(i => `<path d="M286 70L${286 + 400 * Math.cos(i * .449)} ${70 + 400 * Math.sin(i * .449)}L${286 + 400 * Math.cos(i * .449 + .2)} ${70 + 400 * Math.sin(i * .449 + .2)}Z"/>`).join('')}</g><use href="#np0" x="296" y="22" width="112" height="112"/><use href="#av6h" x="164" y="26" width="108" height="108"/><use href="#av1" x="232" y="14" width="122" height="122"/></svg>`;
+</script>
+<script>
 /* ===== 連線設定 =====
    放在自己的網址時，靠公用 MQTT 中繼站傳訊息。內容先用「家庭密碼＋房號」加密，中繼站看不到。
    家庭密碼由玩家自己設定，只存在各自的手機和邀請連結裡，不會寫在這個檔案，所以 repo 公開也沒關係。
@@ -744,11 +949,11 @@ const Snd = {
     return new Promise(done => { let t = this.ctx.currentTime + .02, n; bufs.forEach(b => { n = this.ctx.createBufferSource(); n.buffer = b; n.connect(this.ctx.destination); n.start(t); t += b.duration + .02; }); n.onended = done; setTimeout(done, (t - this.ctx.currentTime) * 1000 + 250); });
   },
   TONE: [[1.35, 1.1], [1.05, 1.15], [1.6, 1.1], [1.1, 1], [.7, 1], [.55, .85], [.9, .85], [1.2, 1.15]],
-  tts(txt, a) {
+  tts(txt, a, max = 4500, quick = 0) {
     const y = window.speechSynthesis; if (!y || !window.SpeechSynthesisUtterance) return Promise.resolve();
     return new Promise(done => {
       const u = new SpeechSynthesisUtterance(txt), vs = y.getVoices(), v = vs.find(v => /zh[-_]TW/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang));
-      u.lang = 'zh-TW'; if (v) u.voice = v;[u.pitch, u.rate] = this.TONE[a] || [1, 1]; u.onend = u.onerror = done; setTimeout(done, 4500); try { y.speak(u); } catch { done(); }
+      u.lang = 'zh-TW'; if (v) u.voice = v;[u.pitch, u.rate] = this.TONE[a] || [1, 1]; u.onend = u.onerror = done; setTimeout(done, max); let on = 0; u.onstart = () => on = 1; if (quick) setTimeout(() => on || done(), 1200); try { y.speak(u); } catch { done(); }
     });
   },
   say(seat, keys) {
@@ -785,7 +990,7 @@ const Snd = {
 </script>
 <script>
 /* ===== 連線：同一套介面，兩種做法 =====
-   put(kind, id, obj)：kind 是 s(牌局) / p(玩家) / v(語音和照片) / r(戰績)；對方收到時呼叫 on(kind, id, obj) */
+   put(kind, id, obj)：kind 是 s(牌局) / p(玩家) / v(語音和照片) / r(戰績) / a(小關卡結果)；對方收到時呼叫 on(kind, id, obj) */
 const inClaude = !!window.claude?.use;
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('載入失敗')); document.head.append(s); });
 const hexOf = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -837,7 +1042,7 @@ async function dbNet(code, me, on, onLink) {
   const room = db.doc('rooms/' + code), last = {}, q = {}; const subs = [];
   const first = await room.get(); if (first.exists) on('s', '0', first.data());
   subs.push(room.onSnapshot(d => d.exists && on('s', '0', d.data()), () => onLink(false)));
-  for (const k of ['p', 'v', 'r']) subs.push(room.collection(k).onSnapshot(s => s.docChanges().forEach(c => c.type !== 'removed' && on(k, c.doc.id, c.doc.data())), () => { }));
+  for (const k of ['p', 'v', 'r', 'a']) subs.push(room.collection(k).onSnapshot(s => s.docChanges().forEach(c => c.type !== 'removed' && on(k, c.doc.id, c.doc.data())), () => { }));
   const bye = () => put('p', me.id, { ...me, off: document.hidden ? 1 : 0 });
   function put(kind, id, o) { const ref = kind === 's' ? room : room.collection(kind).doc(id), k = kind + id; last[k] = o; return q[k] = (q[k] || Promise.resolve()).then(async () => { if (last[k] !== o) return; await ref.set(o); }).catch(e => { if (kind === 's') toast(e.code === 'invalid_argument' ? '你目前只能看，請房主把你設成可以編輯' : '沒送出去，請再試一次'); }); }
   document.addEventListener('visibilitychange', bye);
@@ -846,20 +1051,223 @@ async function dbNet(code, me, on, onLink) {
 async function sweepRooms() {   // 清掉三天前的舊房間
   const db = await claude.use('db'); if (!db) return;
   const old = await db.collection('rooms').where('at', '<', Date.now() - 2592e5).limit(10).get();
-  for (const d of old.docs) { const r = db.doc('rooms/' + d.id); for (const k of ['p', 'v', 'r']) for (const x of (await r.collection(k).get()).docs) await r.collection(k).doc(x.id).delete(); await r.delete(); }
+  for (const d of old.docs) { const r = db.doc('rooms/' + d.id); for (const k of ['p', 'v', 'r', 'a']) for (const x of (await r.collection(k).get()).docs) await r.collection(k).doc(x.id).delete(); await r.delete(); }
 }
 const openNet = (...a) => inClaude ? dbNet(...a) : mqttNet(...a);
+</script>
+<script>
+/* ===== 狗血劇場：演出、小關卡、連線流程 =====
+   每支手機各自看戲、各自玩小關卡，只把結果交出去（kind 'a'）；房主收齊後算下一步，再把新狀態傳給大家 */
+const D = { id: 0, key: '', mode: '' };
+const DRLIM = { cast: 80e3, ep: 130e3, vote: 75e3, show: 45e3, accuse: 110e3 };
+const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
+Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15]);   // 8 旁白，9～12 反派
+
+/* ---- 流程：交卷、收卷 ---- */
+function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !S.P[s.id]?.left && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
+function drCommit(g) { const N = { ...clone(S.R), g }; if (g.over) N.seats.forEach((s, i) => N.sc[s.id] = (N.sc[s.id] || 0) + g.pts[i]); commit(N); }
+function drTick() {
+  clearTimeout(S.drT); const R = S.R, g = R?.g; if (g?.t !== 'dr' || g.over || R.status !== 'play' || !drBoss()) return;
+  const k = drKey(), el = Date.now() - g.at, late = !S.net.local && (el > DRLIM[g.ph] || Object.values(S.A).some(a => a.k === k && a.skip));
+  const sub = g.sub.map((x, i) => { if (x || isBot(R.seats[i])) return x; const a = S.A[R.seats[i].id]; return a?.k === k ? { s: a.s ?? null, k: !!a.u, x: a.x ?? null, v: a.v ?? null, ok: 1 } : late ? DR.auto(g, i, R.opt.lv, true) : null; });
+  if (R.seats.every((s, i) => isBot(s) || sub[i]) || el > 2500) R.seats.forEach((s, i) => { if (isBot(s) && !sub[i]) sub[i] = DR.auto(g, i, R.opt.lv); });
+  if (sub.every(Boolean)) return drCommit(DR.step({ ...clone(g), sub }, R.seats, R.opt.lv));
+  if (sub.some((x, i) => x && !g.sub[i])) return drCommit({ ...clone(g), sub, n: g.n + 1 });
+  S.drT = setTimeout(drTick, el < 2600 ? 2600 - el : 2000);
+}
+function drSend(i, v) { const s = S.R.seats[i], o = { k: drKey(), ...v }; S.A[s.id] = o; if (!S.net.local) S.net.put('a', s.id, o); drTick(); if (D.mode !== 'wait' && S.R.g && !S.R.g.over && drKey() === o.k) drTurns(); }
+function drStop() { D.id++; D.mode = ''; D.key = ''; clearTimeout(D.t); clearInterval(D.iv); D.tap = null; try { speechSynthesis.cancel(); } catch { } }
+
+/* ---- 演出 ---- */
+const drN = i => esc(S.R.seats[i]?.name || ''), drA = () => S.R.g.lead[S.R.g.ep % S.R.seats.length], drB = () => S.R.g.lead[(S.R.g.ep + 1) % S.R.seats.length];
+const fillT = (t, x = {}) => t.replace(/\{(\w+)\}/g, (_, k) => ({ A: drN(drA()), B: drN(drB()), Aj: PERSONA[S.R.seats[drA()].av].job, M: drN(S.R.g.mole), ...x })[k] ?? '');
+function actor(w, mood) {
+  if (w === 'V') return `<svg viewBox="0 0 120 120"><use href="#np${SCRIPTS[S.R.g.sc].foe}${mood === 's' ? 's' : ''}"/></svg>`;
+  const s = S.R.seats[w], f = s.ai ? '' : photo(s, mood ? 'x' : 'f'), c = CAST[s.av]; if (!f) return `<svg viewBox="0 0 120 120"><use href="#av${s.av}${mood}"/></svg>`;
+  return `<svg viewBox="0 0 120 120"><path d="M12 124C13 104 38 96 60 96C82 96 107 104 108 124Z" fill="${c.cloth}" stroke="${LINE}" stroke-width="2.600"/><path d="M44 97L60 116L76 97Z" fill="${c.trim}" stroke="${LINE}" stroke-width="2.200"/><ellipse cx="60" cy="54" rx="43" ry="51" fill="#fff" stroke="${LINE}" stroke-width="2.800"/><clipPath id="oc${w}"><ellipse cx="60" cy="54" rx="39" ry="47"/></clipPath><image href="data:image/jpeg;base64,${f}" x="13" y="7" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc${w})"/></svg>`;
+}
+function drSay(t, a) { if (!Snd.voxOn) return Promise.resolve(); try { speechSynthesis.cancel(); } catch { } return Snd.tts(t.replace(/[「」『』]/g, ''), a, 900 + t.length * 230, 1); }
+function dmk() {
+  const box = $('#dmk'); if (!box || Math.random() < .25 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const e = document.createElement('span'); e.innerHTML = fillT(DMK[Math.random() * DMK.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
+}
+async function drLine(w, raw, mood = '') {
+  const id = D.id, t = fillT(raw), who = w === 'A' ? drA() : w === 'B' ? drB() : w, box = $('#act'), sub = $('#sub'); if (!box) return;
+  if (who !== 'n') { if (who === 'V') D.R = 'V'; else if (D.R != null && D.R !== 'V' && D.L !== who) D.R = who; else if (D.L == null || D.R === 'V' || D.L === who) D.L = who; else D.R = who; }
+  box.innerHTML = [['l', D.L], ['r', D.R]].map(([c, x]) => x == null ? '' : `<div class="actor ${c} ${x === who ? 'on' : ''}">${actor(x, x === who ? mood : '')}</div>`).join('');
+  sub.className = 'sub' + (who === 'n' ? ' nar' : who === 'V' ? ' foe' : ''); sub.innerHTML = (who === 'n' ? '' : `<b>${who === 'V' ? FOES[SCRIPTS[S.R.g.sc].foe].name : drN(who)}</b>`) + `<p>${t}</p>`; dmk();
+  const plain = sub.querySelector('p').textContent, talk = drSay(plain, who === 'n' ? 8 : who === 'V' ? 9 + SCRIPTS[S.R.g.sc].foe : S.R.seats[who].av);
+  await Promise.race([Promise.all([sleep(900 + plain.length * 95), talk]), new Promise(r => D.tap = r)]); D.tap = null; if (D.id === id) await sleep(60);
+}
+async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of lines) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
+function drSet(bg) { D.L = D.R = null; $('#bg').innerHTML = scene(bg); $('#act').innerHTML = ''; $('#sub').className = 'sub'; $('#sub').innerHTML = ''; $('#skip').hidden = true; }
+const ov = (h, c = '') => { const o = $('#ov'); if (o) { o.className = 'ov ' + c; o.innerHTML = h; $('#stg').classList.toggle('cov', !!h); $('#stg').classList.toggle('min', h.includes('class="mg"')); } };
+
+/* ---- 主畫面 ---- */
+function vDrama(fresh) {
+  const R = S.R, g = R.g, key = R.code + '|' + R.round + '|dr', sc = SCRIPTS[g.sc];
+  if (fresh || S.skel !== key || !$('#stg')) {
+    S.skel = key; drStop(); app.innerHTML = `<main class="play dram"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${sc.title}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div>
+    <div class="stg" id="stg"><div id="bg"></div><div id="act"></div><div id="dmk" aria-hidden="true"></div><div class="ept" id="ept"></div><button class="skip" id="skip" data-a="drskip" hidden>跳過劇情</button><div class="sub" id="sub"></div><div class="ov" id="ov"></div></div></main>`;
+    $('#stg').onclick = e => { if (!e.target.closest('button,input,#ov > *')) D.tap?.(); };
+  }
+  strip(); const k = drKey(); if (D.key !== k) { drStop(); D.key = k; drEnter(); } else if (D.mode === 'wait') drTurns();
+}
+async function drEnter() {
+  const R = S.R, g = R.g, sc = SCRIPTS[g.sc], ep = sc.eps[g.ep], id = D.id, old = !S.net.local && Date.now() - g.at > 3e4, say = (h) => D.id === id && h();
+  $('#ept').innerHTML = g.ph === 'cast' ? '' : g.ph === 'accuse' || g.ph === 'end' ? `大結局<b>${g.ph === 'end' ? '真相大白' : '誰是內鬼？'}</b>` : `第 ${g.ep + 1} 集<b>${ep.t}</b>`;
+  if (g.ph === 'cast') {
+    drSet(sc.eps[0].bg); D.mode = 'story'; ov(`<div class="poster"><small>${sc.tag}</small><h1>${sc.title}</h1><p>${sc.log}</p><div class="who">${R.seats.map(s => pav(s)).join('')}</div><span>領銜主演　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
+    await Promise.race([Promise.all([sleep(3600), drSay(sc.title + '。' + sc.log, 8)]), new Promise(r => D.tap = r)]); return say(drTurns);
+  }
+  if (g.ph === 'ep') { drSet(ep.bg); if (!old && !await drStory(ep.a)) return; return say(drTurns); }
+  if (g.ph === 'vote') { if (!$('#bg').innerHTML) drSet(ep.bg); return drTurns(); }
+  if (g.ph === 'show') {
+    const r = g.res[g.ep], w = r.win, s = R.seats[w], P = PERSONA[s.av]; if (!$('#bg').innerHTML) drSet(ep.bg); D.L = D.R = null;
+    if (!old) {
+      if (ep.g === 'line') { const top = g.votes.indexOf(Math.max(...g.votes)); if (!await drStory([['n', '全場最高票的神台詞是……'], [top, g.txt[top].replace(/[<>&]/g, '')]], 'h')) return; }
+      if (!await drStory(r.ok ? ep.w : ep.l, r.ok ? 'h' : 's')) return; const first = g.shown[w] <= 1;
+      if (!await drStory([['n', (first ? P.rv : AGAIN[g.ep % AGAIN.length]).replaceAll('{N}', drN(w))]])) return;
+      cutin(s, first ? P.real + '！' : '又是我！', 'h'); if (quip(s.id, 'cx')) Snd.say(s, ['cx']); else drSay(first ? P.real : '又是我', s.av); await sleep(photo(s, 'x') && !s.ai ? 2000 : 1600);
+    }
+    return say(drTurns);
+  }
+  if (g.ph === 'accuse') { drSet('night'); if (!old && !await drStory(sc.acc)) return; return say(drTurns); }
+  if (g.ph === 'end') {
+    drSet(sc.eps[4].bg); const t = g.votes.indexOf(Math.max(...g.votes));
+    if (!await drStory([['n', `投票結果，最多人懷疑的是……${drN(t)}！`], ['n', g.caught ? '這一次，大家沒有看錯。' : '可惜，大家都被騙了。真正的內鬼是……']])) return;
+    cutin(R.seats[g.mole], '內鬼是我！', g.caught ? 's' : 'h'); drSay('內鬼是我', R.seats[g.mole].av); await sleep(1900); if (D.id !== id) return;
+    if (!await drStory(sc.end[g.end], g.end === 'bad' ? 's' : 'h')) return; D.mode = 'fin'; const n = g.res.filter(r => r.ok).length; Snd.fx('win');
+    ov(`<div class="dc"><small>全劇終</small><h2>${{ best: '爽文大結局', mid: '意猶未盡的結局', bad: '虐心結局，等續集' }[g.end]}</h2><p>五集裡全家過了 ${n} 集，內鬼${g.caught ? '被抓到了' : '成功逃走'}。</p><div class="mole">${pav(R.seats[g.mole], g.caught ? 's' : 'h')}<b>內鬼：${drN(g.mole)}</b></div><button class="btn p" data-a="end">看誰是本季戲精</button></div>`);
+  }
+}
+/* ---- 輪到誰操作 ---- */
+function drTurns() {
+  const R = S.R, g = R.g, loc = S.net.local, id = D.id; if (g.t !== 'dr' || g.over) return; const hs = range(R.seats.length).filter(i => !R.seats[i].ai);
+  if (loc && g.ph === 'show') return drResult(hs, true);
+  const todo = i => i >= 0 && !g.sub[i] && S.A[R.seats[i].id]?.k !== drKey(), i = loc ? hs.find(todo) ?? -1 : mySeat(); if (!todo(i)) return drWait();
+  if (loc && hs.length > 1) { D.mode = 'pass'; const s = R.seats[i]; return ov(`<div class="dc"><div class="big">${pav(s, 'h')}</div><h2>換 ${esc(s.name)}</h2><p>把手機交給 ${esc(s.name)}，其他人先別偷看</p><button class="btn p" data-a="drgo" data-v="${i}">我是 ${esc(s.name)}</button></div>`); }
+  drAct(i);
+}
+function drWait() {
+  const R = S.R, g = R.g, left = R.seats.filter((s, i) => !g.sub[i] && !isBot(s) && S.A[s.id]?.k !== drKey()); D.mode = 'wait'; clearInterval(D.iv);
+  ov(`<div class="dc"><h2>${mySeat() < 0 ? '觀戰中' : '交出去了！'}</h2><p>${left.length ? '等 ' + left.map(s => esc(s.name)).join('、') + (g.ph === 'ep' ? ' 拍完這一場' : ' 決定') : '馬上揭曉…'}</p><div class="who">${R.seats.map((s, i) => `<span class="${g.sub[i] ? 'ok' : ''}">${pav(s)}</span>`).join('')}</div><button class="btn s" id="drno" data-a="drnowait" hidden>不等了，直接繼續</button></div>`);
+  const t0 = Date.now(); D.iv = setInterval(() => { const a = S.A[me().id]; if (!S.net || S.net.local || D.mode !== 'wait') return; if (Date.now() - t0 > 25e3 && $('#drno') && left.length && mySeat() >= 0) $('#drno').hidden = false; const i = mySeat(); if (i >= 0 && a?.k === drKey() && !S.R.g.sub[i]) S.net.put('a', me().id, a); }, 5000);
+}
+const secret = i => S.R.g.mole === i ? '你是<b>內鬼</b>：全家失敗你就多拿 45 個讚，別被發現！' : '你是<b>自己人</b>：一起過關，順便找出內鬼。';
+function drAct(i) {
+  const R = S.R, g = R.g, s = R.seats[i], P = PERSONA[s.av], ep = DR.epOf(g), id = D.id; D.mode = 'act'; const done = v => D.id === id && drSend(i, v);
+  if (g.ph === 'cast') { ov(`<div class="dc role ${g.mole === i ? 'bad' : ''}"><small>${esc(s.name)} 的角色</small><div class="big">${pav(s)}</div><h2>表面上是${P.job}</h2><p class="hid">其實是<b>${P.real}</b></p><p>絕招「${P.sk}」<br>${P.sd}，整部戲只能用一次。</p><p class="sec">${secret(i)}</p><button class="btn p" id="dok">記住了，開拍！</button></div>`); return $('#dok').onclick = () => done({ ok: 1 }); }
+  if (g.ph === 'ep') {
+    const can = g.used[i] < 0; let use = false;
+    ov(`<div class="dc"><small>全家任務</small><h2>${ep.m}</h2><p>${ep.good ? `左右拖曳去接「${ep.good}」，閃開「${ep.bad}」。` : HOW[ep.g]}</p>${can ? `<button class="skl" id="dsk" aria-pressed="false"><b>發動絕招：${P.sk}</b><span>${P.sd}</span></button>` : '<p class="mut">絕招已經用掉了</p>'}<p class="sec">${secret(i)}</p><button class="btn p" id="dok">${ep.g === 'line' ? '寫台詞' : '開拍！'}</button></div>`);
+    if (can) $('#dsk').onclick = e => { use = !use; e.currentTarget.setAttribute('aria-pressed', use); Snd.fx(use ? 'cut' : 'tap'); };
+    return $('#dok').onclick = async () => {
+      if (ep.g === 'line') return drWrite(i, use, done); D.mode = 'mini'; ov('<div class="mg"><div class="tb"><i></i></div><div class="hud"></div><div class="mf"></div></div>', 'full'); const mf = $('.mf');
+      for (const n of [3, 2, 1]) { mf.innerHTML = `<b class="cd">${n}</b>`; Snd.fx('tap'); await sleep(620); if (D.id !== id) return; } mf.innerHTML = '';
+      const sco = lim100(await MG[ep.g](mf, { ep, i, big: S.big, id, foe: SCRIPTS[g.sc].foe })); if (D.id !== id) return; Snd.fx(sco >= 60 ? 'win' : 'place');
+      ov(`<div class="dc"><small>這一場</small><div class="sco">${sco}</div><p>${sco >= 85 ? '影帝影后等級！' : sco >= 60 ? '導演說：很好，再來一條！' : sco >= 35 ? '觀眾：有誠意。' : '導演默默轉過頭……'}</p></div>`); await sleep(1300); done({ s: sco, u: use });
+    };
+  }
+  if (g.ph === 'vote') { ov(`<div class="dc"><small>${esc(ep.q)}</small><h2>哪一句最狗血？</h2><div class="ln">${shuffle(range(R.seats.length).filter(k => k !== i)).map(k => `<button data-v="${k}">「${esc(g.txt[k])}」</button>`).join('')}</div><p class="mut">不能投自己，也看不到是誰寫的。</p></div>`); return $('.ln').onclick = e => { const b = e.target.closest('[data-v]'); if (b) done({ v: +b.dataset.v }); }; }
+  if (g.ph === 'show') return drResult([i]);
+  if (g.ph === 'accuse') { ov(`<div class="dc"><h2>指出內鬼！</h2><p>五集裡，誰最可疑？猜對多 40 個讚。</p><div class="sus">${range(R.seats.length).filter(k => k !== i).map(k => `<button data-v="${k}">${pav(R.seats[k])}<b>${drN(k)}</b><span class="brs" role="img" aria-label="五集分數 ${g.res.map(r => r.s[k]).join('、')}">${g.res.map(r => `<i${r.s[k] < 40 ? ' class="lo"' : ''} style="height:${Math.max(8, r.s[k])}%"></i>`).join('')}</span></button>`).join('')}</div><p class="mut">長條是五集的關卡分數，越矮越可疑。</p></div>`); $('.sus').onclick = e => { const b = e.target.closest('[data-v]'); if (b) done({ v: +b.dataset.v }); }; }
+}
+function drWrite(i, use, done) {
+  const ep = DR.epOf(S.R.g); D.mode = 'mini'; ov(`<div class="dc"><small>${esc(S.R.seats[i].name)} 的神台詞</small><h2>「${ep.q}」</h2><input class="field" id="dtx" maxlength="24" placeholder="自己寫，或點下面的" autocomplete="off"><div class="ln sug">${shuffle([...ep.sug]).slice(0, 3).map(x => `<button>${x}</button>`).join('')}</div><button class="btn p" id="dok">就這句！</button></div>`);
+  $('.sug').onclick = e => { const b = e.target.closest('button'); if (b) $('#dtx').value = b.textContent; }; const go = () => { const x = clean($('#dtx').value.trim()).slice(0, 24); if (!x) return toast('先寫一句，或點一句現成的'); done({ x, u: use }); };
+  $('#dok').onclick = go; $('#dtx').onkeydown = e => e.key === 'Enter' && !e.isComposing && go();
+}
+function drResult(ids) {
+  const R = S.R, g = R.g, r = g.res[g.ep], i = ids[0], pk = ids.length === 1 || !S.net.local ? g.peek[i] : null; D.mode = 'act';
+  ov(`<div class="dc rs"><h2 class="${r.ok ? 'gd' : 'bd2'}">${r.ok ? '全家反擊成功！' : '反派得逞了…'}</h2><div class="fam"><i style="width:${r.avg}%"></i><u style="left:${r.goal}%"></u></div><p class="mut">全家平均 ${r.avg} 分，過關標準 ${r.goal} 分</p><div class="rl">${range(R.seats.length).sort((a, b) => g.pt[b] - g.pt[a]).map(k => `<div class="${k === r.win ? 'top' : ''}">${pav(R.seats[k], k === r.win ? 'h' : '')}<span><b class="nm">${drN(k)}</b>${r.sk.includes(k) ? `<small>${PERSONA[R.seats[k].av].sk}</small>` : k === r.win ? '<small>本集 MVP</small>' : ''}</span><em>+${r.add[k]}<small>${g.pt[k]} 萬讚</small></em></div>`).join('')}</div>${pk ? `<p class="sec">貓眼看穿：${drN(pk.who)} ${pk.bad ? '是<b>內鬼</b>！' : '是自己人。'}（只有你看得到）</p>` : ''}<button class="btn p" id="dok">${g.ep < 4 ? '看下一集' : '揪出內鬼'}</button></div>`);
+  const id = D.id; $('#dok').onclick = () => { if (D.id !== id) return; if (S.net.local) { ids.forEach(k => S.A[R.seats[k].id] = { k: drKey(), ok: 1 }); drTick(); } else drSend(i, { ok: 1 }); };
+}
+const lim100 = x => Math.max(0, Math.min(100, Math.round(x || 0)));
+
+/* ---- 小關卡：每個都回傳 0～100 分 ---- */
+const MG = {
+  run(sec, o, tick) { return new Promise(ok => { const t0 = performance.now(), bar = $('.tb i'); let last = t0; const f = t => { if (D.id !== o.id) return; const p = (t - t0) / 1000; if (bar) bar.style.width = Math.max(0, 100 - p / sec * 100) + '%'; if (tick?.(p, Math.min(.05, (t - last) / 1000)) === false || p >= sec) return ok(p); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); }); },
+  hud(t) { const h = $('.hud'); if (h) h.textContent = t; },
+  pop(el, t, c = '') { const b = document.createElement('b'); b.className = 'pw ' + c; b.textContent = t; el.append(b); setTimeout(() => b.remove(), 600); },
+  // 打臉：3×3 冒出壞人
+  async slap(f, o) {
+    f.innerHTML = `<div class="holes">${range(9).map(() => '<button><span></span></button>').join('')}</div>`; const B = [...f.querySelectorAll('button')], up = Array(9).fill(null), life = o.big ? 1.45 : .92, gap = o.big ? .85 : .52; let next = .1, all = 0, hit = 0, bad = 0;
+    const pals = shuffle(range(8)), down = k => { up[k] = null; B[k].className = ''; };
+    B.forEach((b, k) => b.onpointerdown = e => { e.preventDefault(); const u = up[k]; if (!u || u.d) return; u.d = 1; u.t += .28; if (u.foe) { hit++; b.classList.add('hit'); b.firstChild.innerHTML = nav(4, 's'); MG.pop(b, '啪！'); Snd.tone(180, 0, .12, 'square', .1); } else { bad++; MG.pop(b, '誤傷！', 'x'); Snd.fx('bad'); } MG.hud(`打中 ${hit}`); });
+    await MG.run(14, o, p => { up.forEach((u, k) => { if (u && p > u.t) down(k); }); if (p > next && p < 13.2) { next = p + gap * (.8 + Math.random() * .4); const k = shuffle(range(9).filter(x => !up[x]))[0]; if (k != null) { const foe = Math.random() < .76; if (foe) all++; up[k] = { foe, t: p + life }; B[k].firstChild.innerHTML = foe ? nav(4) : av(pals[k % 8]); B[k].className = 'up' + (foe ? '' : ' pal'); } } });
+    return (hit - bad * 2) / Math.max(1, all * (o.big ? .88 : .96)) * 100;
+  },
+  // 接東西
+  async cash(f, o) {
+    f.innerHTML = `<div class="fld"><div class="bsk">${pav(S.R.seats[o.i], 'h')}</div></div>`; const F = f.firstChild, K = F.firstChild; let x = .5, next = .2, good = 0, got = 0, bad = 0; const it = [], mv = e => { const r = F.getBoundingClientRect(); x = Math.max(.08, Math.min(.92, (e.clientX - r.left) / r.width)); }; F.onpointerdown = F.onpointermove = mv;
+    await MG.run(15, o, (p, dt) => {
+      const W = F.clientWidth, H = F.clientHeight; K.style.transform = `translate(${x * W - K.offsetWidth / 2}px,0)`;
+      if (p > next && p < 13) { next = p + (o.big ? .62 : .42) * (.7 + Math.random() * .6); const g = Math.random() < .7, e = document.createElement('i'); e.className = 'it ' + (g ? 'g' : 'b'); e.textContent = g ? o.ep.good : o.ep.bad; F.append(e); if (g) good++; it.push({ e, g, x: .1 + Math.random() * .8, y: -.08, v: (o.big ? .34 : .46) + Math.random() * .2, s: Math.random() * 6 }); }
+      for (let k = it.length - 1; k >= 0; k--) { const q = it[k]; q.y += q.v * dt; const X = q.x + Math.sin(p * 2 + q.s) * .04; q.e.style.transform = `translate(${X * W - q.e.offsetWidth / 2}px,${q.y * H}px) rotate(${Math.sin(p * 3 + q.s) * 12}deg)`; if (q.y > .76 && q.y < .92 && Math.abs(X - x) * W < K.offsetWidth * .62) { if (q.g) { got++; Snd.tone(900, 0, .07); } else { bad++; Snd.fx('bad'); K.classList.add('ow'); setTimeout(() => K.classList.remove('ow'), 300); } q.e.remove(); it.splice(k, 1); MG.hud(`接到 ${got}`); } else if (q.y > 1.05) { q.e.remove(); it.splice(k, 1); } }
+    });
+    return (got - bad * 1.2) / Math.max(1, good * (o.big ? .85 : .95)) * 100;
+  },
+  // 找出表情不同的
+  async find(f, o) {
+    let n = 0, lock = 0; const goal = o.big ? 6 : 11, P = [['', 'h'], ['h', 's'], ['', 's']];
+    const make = () => { const c = o.big ? 3 : n < 2 ? 3 : n < 6 ? 4 : 5, q = P[Math.random() * 3 | 0], a = (Math.random() * 8 | 0), who = a === 5 && q[0] === '' && q[1] === 'h' ? 2 : a, odd = Math.random() * c * c | 0; f.innerHTML = `<div class="fg" style="--c:${c}">${range(c * c).map(k => `<button data-k="${k === odd ? 1 : 0}">${av(who, k === odd ? q[1] : q[0])}</button>`).join('')}</div>`; };
+    f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || performance.now() < lock) return; if (b.dataset.k === '1') { n++; Snd.tone(880 + n * 40, 0, .1); MG.hud(`找到 ${n}`); make(); } else { lock = performance.now() + 700; b.classList.add('no'); Snd.fx('bad'); } };
+    make(); await MG.run(18, o); return n / goal * 100;
+  },
+  // 停在目標數字
+  async sign(f, o) {
+    let tot = 0; for (let r = 0; r < 3; r++) {
+      const goal = o.ep.goal[r], max = Math.round(goal * 1.7), spd = (o.big ? .42 : .62) + r * .12; let v = 0, stop = false, dir = 1;
+      f.innerHTML = `<div class="sg"><p>第 ${r + 1} 次，目標</p><b class="tg">${goal}${o.ep.u}</b><div class="rail"><u style="left:${goal / max * 100}%"></u><i></i></div><b class="nu">0</b><button class="btn p big">${o.ep.btn}</button></div>`; const nu = f.querySelector('.nu'), dot = f.querySelector('.rail i'); f.querySelector('button').onpointerdown = e => { e.preventDefault(); stop = true; };
+      await MG.run(9, o, (p, dt) => { v += dir * spd * dt; if (v > 1) { v = 1; dir = -1; } if (v < 0) { v = 0; dir = 1; } dot.style.left = v * 100 + '%'; nu.textContent = Math.round(v * max) + o.ep.u; return !stop; }); if (D.id !== o.id) return 0;
+      const off = Math.abs(v * max - goal) / goal, s = stop ? Math.max(0, 1 - off / (o.big ? .42 : .3)) : 0; tot += s; MG.hud(off < .02 ? '分毫不差！' : off < .1 ? '很接近！' : '差一點…'); Snd.fx(s > .7 ? 'turn' : 'bad'); nu.classList.add(s > .7 ? 'ok' : 'no'); await sleep(900); if (D.id !== o.id) return 0;
+    } return tot / 3 * 100;
+  },
+  // 看到「反轉！」才拍
+  async flip(f, o) {
+    const W = ['反省！', '反正！', '反胃！', '反而！', '反彈！', '反應！', '回轉！', '反對！'], N = 5, ok = o.big ? 2.4 : 1.5; let tot = 0; f.innerHTML = '<button class="desk"><b></b><span>拍桌</span></button>'; const b = f.querySelector('button'), w = f.querySelector('b'); let hit = 0; b.onpointerdown = e => { e.preventDefault(); hit = performance.now(); b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 120); };
+    for (let r = 0; r < N; r++) {
+      hit = 0; let early = false; const seq = shuffle([...W]).slice(0, 1 + (Math.random() * 3 | 0)); w.className = ''; w.textContent = '……'; await sleep(500 + Math.random() * 500);
+      for (const x of seq) { if (D.id !== o.id) return 0; w.textContent = x; Snd.tone(330, 0, .05); await sleep((o.big ? 950 : 640) + Math.random() * 250); if (hit) { early = true; break; } }
+      if (D.id !== o.id) return 0; if (early) { w.className = 'no'; w.textContent = '太早了！'; Snd.fx('bad'); MG.hud(`${r + 1}／${N}`); await sleep(800); continue; }
+      hit = 0; w.className = 'go'; w.textContent = '反轉！'; const t0 = performance.now(); Snd.tone(990, 0, .1); await MG.run(ok, o, () => !hit); if (D.id !== o.id) return 0; const d = (hit - t0) / 1000; if (hit) { const s = Math.max(.15, Math.min(1, 1 - (d - (o.big ? .7 : .38)) / (ok - .3))); tot += s; w.textContent = s > .75 ? '漂亮！' : '拍到了'; Snd.fx('cut'); } else { w.className = 'no'; w.textContent = '太慢了…'; } MG.hud(`${r + 1}／${N}`); await sleep(700);
+    } return tot / N * 104;
+  },
+  // 照順序點數字
+  async safe(f, o) {
+    const n = o.big ? 9 : 12, lo = o.big ? 11 : 8, hi = o.big ? 34 : 25; let k = 1, pen = 0; f.innerHTML = `<div class="nums" style="--c:3">${shuffle(range(n)).map(x => `<button data-n="${x + 1}">${x + 1}</button>`).join('')}</div>`; MG.hud('從 1 開始');
+    f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || b.classList.contains('ok')) return; if (+b.dataset.n === k) { b.classList.add('ok'); k++; Snd.tone(400 + k * 45, 0, .08); MG.hud(k > n ? '開了！' : `下一個 ${k}`); } else { pen++; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 250); Snd.fx('bad'); } };
+    const t = await MG.run(hi, o, () => k <= n) + pen; return k <= n ? (k - 1) / n * 35 : 100 - Math.max(0, t - lo) / (hi - lo) * 65;
+  },
+  // 狂點集氣
+  async rage(f, o) {
+    const goal = o.big ? 34 : 60; let n = 0; f.innerHTML = `<button class="rg"><span>${actor(o.i, 'h')}</span><b>狂點！</b></button><div class="pw2"><i></i></div>`; const b = f.querySelector('button'), i = f.querySelector('.pw2 i'); b.onpointerdown = e => { e.preventDefault(); n++; i.style.width = Math.min(100, n / goal * 100) + '%'; b.style.setProperty('--z', 1 + Math.min(.35, n / goal * .35)); MG.hud(`${n} 下`); if (n % 4 === 0) Snd.tone(200 + n * 12, 0, .06, 'sawtooth', .05); };
+    await MG.run(8, o); return n / goal * 100;
+  },
+  // 記順序
+  async echo(f, o) {
+    f.innerHTML = `<div class="ec">${range(4).map(k => `<button style="--k:${['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c'][k]}" data-n="${k}">${av([0, 1, 3, 7][k])}</button>`).join('')}</div>`; const B = [...f.querySelectorAll('button')], N = [523, 659, 784, 988], seq = []; let best = 0; const lit = async (k, ms) => { B[k].classList.add('lit'); Snd.tone(N[k], 0, .22); await sleep(ms); B[k].classList.remove('lit'); }, from = o.big ? 2 : 3, to = o.big ? 5 : 7;
+    while (seq.length < from - 1) seq.push(Math.random() * 4 | 0);
+    for (let len = from; len <= to; len++) {
+      seq.push(Math.random() * 4 | 0); MG.hud('看好順序'); await sleep(600); for (const k of seq) { if (D.id !== o.id) return 0; await lit(k, o.big ? 620 : 430); await sleep(130); }
+      MG.hud(`換你，共 ${len} 個`); let p = 0, bad = false; f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || bad || p >= len) return; const k = +b.dataset.n; lit(k, 160); if (k === seq[p]) p++; else bad = true; }; await MG.run(4 + len * (o.big ? 2 : 1.3), o, () => !bad && p < len); f.onpointerdown = null; if (D.id !== o.id) return 0;
+      if (p < len) { MG.hud('記錯了！'); Snd.fx('bad'); await sleep(700); break; } best = len; Snd.fx('turn'); await sleep(450);
+    } return best ? 40 + (best - from) / (to - from) * 60 : 15;
+  },
+};
+const DA = { drskip() { D.skip = true; D.tap?.(); }, drgo: v => drAct(+v), drnowait() { const a = S.A[me().id]; if (a) { a.skip = 1; S.net.put('a', me().id, a); drTick(); } }, drs: v => lob(R => R.opt.dr = +v) };
 </script>
 <script>
 /* ===== 畫面 ===== */
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const SUIT = ['M12 3a4.6 4.600 0 0 0-3.900 7A4.700 4.700 0 1 0 11 17.500L10 21.500h4l-1-4A4.700 4.700 0 1 0 15.900 10 4.600 4.600 0 0 0 12 3Z', 'M12 2 20 12 12 22 4 12Z', 'M12 21C4 15 2 11.500 2 8a5 5 0 0 1 10-1.800A5 5 0 0 1 22 8c0 3.500-2 7-10 13Z', 'M12 2C5 8 2.500 11 2.500 14.200A4.300 4.300 0 0 0 10.900 17L10 21.500h4L13.100 17a4.300 4.300 0 0 0 8.400-2.800C21.500 11 19 8 12 2Z'];
-$('#defs').innerHTML = SPRITE + SUIT.map((d, i) => `<symbol id="su${i}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')
+$('#defs').innerHTML = SPRITE + NSPRITE + SUIT.map((d, i) => `<symbol id="su${i}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')
   + ['<circle cx="6" cy="6" r="5"/>', '<path d="M6 1 11.500 11H.5Z"/>', '<rect x="1.500" y="1.500" width="9" height="9"/>', '<path d="m6 .5 1.700 3.600 3.900.5-2.900 2.700.8 3.900L6 9.300l-3.500 1.900.8-3.900L.4 4.600l3.900-.5Z"/>'].map((d, i) => `<symbol id="mk${i}" viewBox="0 0 12 12">${d}</symbol>`).join('');
 const ICON = { back: 'M15 5l-7 7 7 7', on: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11', off: 'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5', help: 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.1', chat: 'M4 5h16v11h-9l-5 4v-4H4z', x: 'M5 5l14 14M19 5L5 19', plus: 'M12 5v14M5 12h14', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M6 11a6 6 0 0 0 12 0M12 17v4', send: 'M4 12l16-7-6 16-3-7z', bulb: 'M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2H9c0-.5-.2-1.200-1-2', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9', set: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5', phone: 'M7 3h10v18H7zM11 18h2', cam: 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7', cup: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v4M8 20h8' };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const GINFO = { cc: { c: 'var(--yel)', t: 'var(--ink)', sub: '2～6 人' }, rk: { c: 'var(--red)', t: '#fff', sub: '2～4 人' }, b2: { c: 'var(--blu)', t: '#fff', sub: '4 人' } };
+const GINFO = { cc: { c: 'var(--yel)', t: 'var(--ink)', sub: '2～6 人' }, rk: { c: 'var(--red)', t: '#fff', sub: '2～4 人' }, b2: { c: 'var(--blu)', t: '#fff', sub: '4 人' }, dr: { c: '#c2255c', t: '#fff', sub: '3～6 人，全家一起演短劇' } };
 const PC = ['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c', '#a35bf0', '#ff86c3'];
 
 /* ---- 存檔 ---- */
@@ -887,11 +1295,11 @@ const cloud = (x, y, s, o = 1) => { const c = [[0, 0, 60], [58, -34, 74], [138, 
 const marble = (x, y, r, c) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}" stroke="${LINE}" stroke-width="${r * .16}"/><path d="M${-r * .72} ${r * .3}A${r * .8} ${r * .8} 0 0 0 ${r * .74} ${r * .2}A${r * .9} ${r * .9} 0 0 1 ${-r * .72} ${r * .3}" fill="${LINE}" opacity=".28"/><ellipse cx="${-r * .3}" cy="${-r * .38}" rx="${r * .32}" ry="${r * .2}" fill="#fff" transform="rotate(-28 ${-r * .3} ${-r * .38})"/></g>`;
 const tileArt = (x, y, w, n, col, rz = 0) => `<g transform="translate(${x} ${y}) rotate(${rz})"><rect x="${-w / 2}" y="${-w * .67 + w * .1}" width="${w}" height="${w * 1.34}" rx="${w * .16}" fill="${LINE}"/><rect x="${-w / 2}" y="${-w * .67}" width="${w}" height="${w * 1.34}" rx="${w * .16}" fill="#fffaf0" stroke="${LINE}" stroke-width="${w * .07}"/><text y="${w * .2}" text-anchor="middle" font-size="${w * .66}" font-weight="900" fill="${col}">${n}</text></g>`;
 const cardArt = (x, y, w, t, su, rz) => `<g transform="translate(${x} ${y}) rotate(${rz})"><rect x="${-w / 2}" y="${-w * .7}" width="${w}" height="${w * 1.4}" rx="${w * .13}" fill="#fff" stroke="${LINE}" stroke-width="${w * .06}"/><text x="${-w * .28}" y="${-w * .3}" text-anchor="middle" font-size="${w * .38}" font-weight="900" fill="${su % 3 ? '#e0262b' : '#23283c'}">${t}</text><use href="#su${su}" x="${-w * .3}" y="${-w * .22}" width="${w * .68}" height="${w * .68}" fill="${su % 3 ? '#e0262b' : '#23283c'}"/></g>`;
-const POSTER = {
+Object.assign(POSTER, {
   cc: () => `<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><path d="M-20 100L60 -10L140 100Z" fill="#ffe27a"/>${[[60, 20, 0], [48, 39, 1], [72, 39, 0], [36, 58, 3], [60, 58, 0], [84, 58, 1], [24, 77, 1], [48, 77, 3], [72, 77, 4], [96, 77, 0]].map(([x, y, c]) => marble(x, y, 10.5, PC[c])).join('')}</svg>`,
   rk: () => `<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><circle cx="60" cy="52" r="62" fill="#ff8175"/>${tileArt(30, 57, 34, 7, '#e0262b', -14)}${tileArt(90, 57, 34, 9, '#23283c', 14)}${tileArt(60, 50, 38, 8, '#1766d8', 0)}</svg>`,
   b2: () => `<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><path d="M0 100L30 0H56L40 100ZM70 100L82 0H108L120 100Z" fill="#5a6ee6"/>${cardArt(34, 58, 38, 'A', 2, -17)}${cardArt(86, 58, 38, 'K', 1, 17)}${cardArt(60, 50, 42, '2', 3, 0)}</svg>`,
-};
+});
 function heroSVG() {
   const who = [[3, -330, 'h', 0], [4, -205, '', -8], [0, -76, 'h', 6], [2, 62, '', 4], [5, 190, '', -6], [6, 318, '', 0]];
   return `<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#1f7fdc"/><stop offset=".62" stop-color="#86d0f8"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient></defs><rect width="1200" height="520" fill="url(#sk)"/>
@@ -909,7 +1317,7 @@ const pav = (p, m = '', cls = '') => { const f = p.ai ? '' : photo(p); return f 
 function vHome() {
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
   app.innerHTML = `<header class="hero">${heroSVG()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo">阿米<span>桌遊</span>社</h1></header>
-  <main class="home"><div class="games">${Object.keys(GAMES).map(g => `<button class="game g-${g}" style="--c:${GINFO[g].c}" data-a="pick" data-v="${g}" aria-pressed="${S.game === g}">${POSTER[g]()}${GAMES[g].name}<small>${GINFO[g].sub}</small></button>`).join('')}</div>
+  <main class="home"><div class="games">${Object.keys(GAMES).map(g => `<button class="game g-${g}" style="--c:${GINFO[g].c}" data-a="pick" data-v="${g}" aria-pressed="${S.game === g}">${POSTER[g]()}<span>${GAMES[g].name}<small>${GINFO[g].sub}</small></span></button>`).join('')}</div>
   <div class="modes">${can ? `<button class="btn y wide" data-a="resume">回到剛剛的${GAMES[last.game]?.name || '牌局'}${last.code ? '（房號 ' + esc(last.code) + '）' : ''}</button>` : ''}
   <button class="btn p wide" data-a="host">開房，跟家人連線玩</button><button class="btn wide" data-a="join">輸入房號加入</button><button class="btn" data-a="hot">同一台輪流玩</button><button class="btn" data-a="solo">跟電腦練習</button></div>
   <button class="panel lad" data-a="rank" data-v="all"><span class="pic">${ic('cup')}</span><span class="grow"><b>天梯排行</b><span class="mut">${(r => r ? `你目前第 ${r.no} 名・${Lad.TIER[Lad.tier(r.pt)][0]} ${r.pt} 分` : S.rec.length ? `${Lad.sName(Lad.season(Date.now()))}季進行中` : '跟家人打一局就會上榜')(rankOf(p))}</span></span><span class="fc">${Lad.board(S.rec, 'all', Lad.season(Date.now())).slice(0, 3).map(e => pav(e)).join('')}</span></button>
@@ -950,6 +1358,7 @@ function joinDlg(code = '') {
   $('#jok').onclick = go; $('#dlg').onkeydown = e => e.key === 'Enter' && e.target.matches('.field') && $('#jok') && !$('#jok').disabled && go(); if (!code) $('#jcode').focus(); else $('#jfam')?.focus();
 }
 const RULES = {
+  dr: ['全家一起演一部五集短劇，每集演到最緊張的時候，就停下來玩一個小關卡。', '大家同時玩，全家平均分數過標準，劇情就往爽的方向走；沒過，反派就得逞。', '每個角色都有表面身分和隱藏身分。每集拿最多讚的人，身分會當場被揭穿。', '每個角色有一個絕招，整部戲只能用一次，在小關卡開始前發動。', '有一個人是內鬼，會偷偷希望大家失敗。看完五集一起投票抓出來。', '最後讚最多的人，就是本季戲精。', '有真人照片和口頭禪的人，會用自己的臉和聲音演出。'],
   cc: ['把自己的 10 顆棋子全部搬到正對面的角落，最先完成的人贏。', '一次走一顆：可以走到旁邊的空格，也可以跳過緊鄰的一顆棋子（自己或別人的都行）。', '跳完還能繼續跳，就可以一路連跳。', '不能停在別人的角落，但可以跳過去。', '開啟「超級跳」後，中間隔一樣多的空格也能跳。'],
   rk: ['每人 14 張牌，最先把手牌出完的人贏。', '同數字不同顏色 3～4 張，或同顏色連號 3 張以上，就是一組。', '第一次出牌要只用手牌湊滿 30 分（破冰），之後就能拆桌上的牌重新組合。', '每回合最後，桌上每一組都要成立。沒牌可出就抽一張，換下一位。', '鬼牌可以當任何一張；留在手上算 30 分。', '操作：點牌選起來，再點「＋」放過去，也可以直接拖。'],
   b2: ['點數大小：2 最大，接著 A、K、Q…到 3 最小。花色：黑桃 > 紅心 > 方塊 > 梅花。', '拿到梅花 3 的人先出，第一手要包含梅花 3。', '牌型：單張、對子、順子、葫蘆、鐵支、同花順。要跟桌上同牌型，而且更大。', '鐵支和同花順可以壓任何牌型；同花順大過鐵支。', '順子最大是 2-3-4-5-6，再來是 10-J-Q-K-A，最小是 A-2-3-4-5。', 'PASS 之後，輪回來還是可以出。連續三家 PASS，最後出牌的人重新出。', '計分：剩幾張扣幾分，10 張以上兩倍，一張都沒出三倍，全部給贏家。'],
@@ -1105,10 +1514,10 @@ const rankOf = p => { const b = Lad.board(S.rec, 'all', Lad.season(Date.now())),
 const badge = pt => { const t = Lad.tier(pt); return `<span class="bd t${t}">${Lad.TIER[t][0]}</span>`; };
 function vRank(g = S.rankG || 'all') {
   S.view = 'rank'; S.rankG = g; const now = Lad.season(Date.now()), b = Lad.board(S.rec, g, now), d = new Date(), left = new Date(d.getFullYear(), d.getMonth() + 1, 1) - d, days = Math.ceil(left / 864e5), mine = me();
-  const past = [...new Set(S.rec.map(r => Lad.season(r.t)))].filter(s => s < now).sort((a, b) => b - a).slice(0, 12), col = { all: '#fff', cc: 'var(--yel)', rk: 'var(--red)', b2: 'var(--blu)' }, tx = { all: 'var(--ink)', cc: 'var(--ink)', rk: '#fff', b2: '#fff' };
+  const past = [...new Set(S.rec.map(r => Lad.season(r.t)))].filter(s => s < now).sort((a, b) => b - a).slice(0, 12), col = { all: '#fff', cc: 'var(--yel)', rk: 'var(--red)', b2: 'var(--blu)', dr: '#c2255c' }, tx = { all: 'var(--ink)', cc: 'var(--ink)', rk: '#fff', b2: '#fff', dr: '#fff' };
   const pod = [b[1], b[0], b[2]].map((e, i) => { const n = [2, 1, 3][i]; return e ? `<div class="pd p${n}">${n === 1 ? `<span class="kg">${Lad.KING[g]}</span>` : ''}${pav(e, n === 1 ? 'h' : '')}<b class="nm">${esc(e.name)}</b><span class="pt">${e.pt}</span><div class="bx">${n}</div></div>` : `<div class="pd p${n} no"><div class="bx">${n}</div></div>`; }).join('');
   app.innerHTML = `<main class="lobby rank"><div class="bar"><button class="ib" data-a="home" aria-label="回首頁">${ic('back')}</button><h2>天梯排行</h2><button class="ib" data-a="rankhelp" aria-label="天梯說明">${ic('help')}</button></div>
-  <div class="tabs four">${[['all', '總榜'], ...Object.keys(GAMES).map(k => [k, GAMES[k].name])].map(([k, t]) => `<button data-a="rank" data-v="${k}" style="--c:${k === 'all' ? 'var(--teal)' : col[k]};--t:${k === 'all' ? '#fff' : tx[k]}" aria-pressed="${k === g}">${t}</button>`).join('')}</div>
+  <div class="tabs four">${[['all', '總榜'], ...Object.keys(GAMES).map(k => [k, k === 'dr' ? '劇場' : GAMES[k].name])].map(([k, t]) => `<button data-a="rank" data-v="${k}" style="--c:${k === 'all' ? 'var(--teal)' : col[k]};--t:${k === 'all' ? '#fff' : tx[k]}" aria-pressed="${k === g}">${t}</button>`).join('')}</div>
   <p class="say" style="color:var(--ink)">${Lad.sName(now)}季・還有 ${days} 天</p>
   ${b.length ? `<div class="pod">${pod}</div><section class="panel ls">${b.map((e, i) => `<div class="${e.id === mine.id || (mine.name && e.name === mine.name) ? 'mine' : ''}"><i>${i + 1}</i>${pav(e)}<div class="grow"><b class="nm">${esc(e.name)}${e.st >= 2 ? `<small>${e.st} 連勝</small>` : ''}</b><span class="mut">${e.n} 戰 ${e.w} 勝</span></div>${badge(e.pt)}<em>${e.pt}</em></div>`).join('')}</section>`
     : `<section class="panel mic"><div style="width:120px">${av(1, '')}</div><h2>這一季還沒有戰績</h2><p class="mut">兩位以上的真人一起打完一局，就會出現在這裡。</p><button class="btn p" data-a="home">去開一局</button></section>`}
@@ -1120,8 +1529,8 @@ const isHost = () => !!S.net?.local || S.R?.host === me().id || (S.P[S.R?.host]?
 const mySeat = () => S.net?.local ? (S.vs >= 0 ? S.vs : S.R.seats.findIndex(s => !s.ai)) : S.R.seats.findIndex(s => s.id === me().id);
 const isBot = s => !!(s.ai || S.P[s.id]?.left);
 const humans = () => S.R.seats.filter(s => !s.ai).length;
-const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.over || R.status !== 'play') return false; return g.turn === mySeat() && !isBot(R.seats[g.turn]); };
-const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
+const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.t === 'dr' || g.over || R.status !== 'play') return false; return g.turn === mySeat() && !isBot(R.seats[g.turn]); };
+const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && g.t !== 'dr' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
 const pl = () => ({ id: me().id, name: me().name, av: me().av, off: 0, left: 0, e: S.e || null });
 function commit(R) { R = clone(R); R.seq++; R.by = me().id; R.at = Date.now(); S.net.put('s', '0', R); applyR(R); }
 // 長輩模式：輪到你時跳大字提醒，25 秒沒動作再提醒一次
@@ -1135,14 +1544,14 @@ const tips = () => { const g = S.R.g, s = mySeat(); if (!S.big || !myTurn() || c
 function applyR(R) {
   const old = S.R; if (old && (R.seq < old.seq || (R.seq === old.seq && R.by === old.by && old.code === R.code))) return;
   S.R = R; disk.set('last', { t: Date.now(), game: R.game, code: S.net.local ? null : R.code, R });
-  if (R.status === 'lobby') { if (old?.status === 'play') closeDlg(); S.view = 'lobby'; S.vs = -1; vLobby(); hostSync(); }
+  if (R.status === 'lobby') { drStop(); if (old?.status === 'play') closeDlg(); S.view = 'lobby'; S.vs = -1; vLobby(); hostSync(); }
   else {
     const isNew = !old || old.round !== R.round || old.status !== 'play';
     if (isNew) { S.sel.clear(); S.d = null; S.skel = ''; S.pile = []; closeDlg(); S.vs = -1; S.shownEnd = 0; }
     if (S.net.local && R.g.t === 'cc' && !R.seats[R.g.turn].ai) S.vs = R.g.turn;
-    if (S.net.local && humans() === 1) S.vs = R.seats.findIndex(s => !s.ai);
+    if (isNew) S.A = {}; if (S.net.local && humans() === 1) S.vs = R.seats.findIndex(s => !s.ai);
     S.view = 'game'; S.d = null; if (!myTurn() || R.g.t !== 'b2') S.sel.clear();
-    vGame(isNew); if (!isNew && old.g.n !== R.g.n) effects(old.g, R.g); schedule(); nag(isNew);
+    if (R.g.t === 'dr') { vDrama(isNew); drTick(); } else { vGame(isNew); if (!isNew && old.g.n !== R.g.n) effects(old.g, R.g); schedule(); nag(isNew); }
   }
   shareVoice(); shareRec(600); noteGame(R);
 }
@@ -1164,14 +1573,14 @@ function mergeSeats(N) {   // 把新加入的人排進座位，沒位子就換�
   return ch;
 }
 function hostSync() { const R = S.R; if (!R || S.net.local || R.status !== 'lobby' || !isHost()) return; const N = clone(R); if (mergeSeats(N)) commit(N); }
-const freshR = (code, seats) => ({ code, game: S.game, opt: { lv: 1, far: false }, status: 'lobby', host: me().id, seats, g: null, seq: 1, by: '', at: Date.now(), round: 0, sc: {} });
+const freshR = (code, seats) => ({ code, game: S.game, opt: { lv: 1, far: false, dr: -1 }, status: 'lobby', host: me().id, seats, g: null, seq: 1, by: '', at: Date.now(), round: 0, sc: {} });
 const seatOf = p => ({ id: p.id, name: p.name || CAST[p.av].name, av: p.av });
 function local(kind) {
   leaveQuiet(); S.net = { local: true, put() { }, close() { }, ok: () => true }; S.P = {}; S.code = null;
-  const R = freshR('', [seatOf(me())]); if (kind === 'solo') while (R.seats.length < (S.game === 'b2' ? 4 : 3)) R.seats.push(bot(R)); else { const q = S.profs[1]; R.seats.push(q ? seatOf(q) : { id: 'loc' + rid(), name: CAST[NEXTAV(R)].name, av: NEXTAV(R) }); }
+  const R = freshR('', [seatOf(me())]); if (kind === 'solo') while (R.seats.length < (S.game === 'b2' || S.game === 'dr' ? 4 : 3)) R.seats.push(bot(R)); else { const q = S.profs[1]; R.seats.push(q ? seatOf(q) : { id: 'loc' + rid(), name: CAST[NEXTAV(R)].name, av: NEXTAV(R) }); }
   applyR(R);
 }
-const onNet = (kind, id, o) => { try { if (kind === 's') { const R = clean(o); if (!R?.seats || !GAMES[R.game]) return; R.seats = R.seats.map(okSeat); S.net ? applyR(R) : S.first = R; } else if (kind === 'p') gotP(id, o); else if (kind === 'v') gotVoice(id, o); else if (kind === 'r' && Array.isArray(o?.m)) { if (addRecs(o.m)) { if (S.R && S.view === 'lobby') vLobby(); shareRec(2500); } } } catch (e) { console.warn(e); } };
+const onNet = (kind, id, o) => { try { if (kind === 's') { const R = clean(o); if (!R?.seats || !GAMES[R.game]) return; R.seats = R.seats.map(okSeat); S.net ? applyR(R) : S.first = R; } else if (kind === 'p') gotP(id, o); else if (kind === 'a') { if (S.A) { S.A[id] = clean(o); if (S.R?.g?.t === 'dr') drTick(); } } else if (kind === 'v') gotVoice(id, o); else if (kind === 'r' && Array.isArray(o?.m)) { if (addRecs(o.m)) { if (S.R && S.view === 'lobby') vLobby(); shareRec(2500); } } } catch (e) { console.warn(e); } };
 const onLink = up => { S.link = up; if (up && S.net) S.net.put('p', me().id, pl()); if (!up) toast('連線中斷，正在重新連線…'); };
 async function host() {
   leaveQuiet(); toast('正在開房…', 9000); let net, code, err; S.P = {}; S.first = null; const seg = inClaude ? [Math.random() * 8 | 0] : [Math.random() * 4 | 0, 4 + (Math.random() * 4 | 0)];
@@ -1186,11 +1595,11 @@ async function enter(code, saved) {
   if (!S.first) { net.close(); throw new Oops(inClaude ? '找不到這個房間，請確認房號' : '找不到這個房間，請確認房號和家庭密碼'); }
   S.net = net; S.code = code; S.link = true; net.put('p', me().id, pl()); applyR(S.first);
 }
-function leaveQuiet() { clearTimeout(S.aiT); clearTimeout(S.nagT); if (S.net && !S.net.local) S.net.put('p', me().id, { ...pl(), left: 1 }); S.net?.close(); S.net = null; S.R = null; S.e = null; $('#bub').innerHTML = $('#cut').innerHTML = ''; document.querySelectorAll('.petal').forEach(x => x.remove()); }
+function leaveQuiet() { drStop(); S.A = {}; clearTimeout(S.drT); clearTimeout(S.aiT); clearTimeout(S.nagT); if (S.net && !S.net.local) S.net.put('p', me().id, { ...pl(), left: 1 }); S.net?.close(); S.net = null; S.R = null; S.e = null; $('#bub').innerHTML = $('#cut').innerHTML = ''; document.querySelectorAll('.petal').forEach(x => x.remove()); }
 const leave = () => { leaveQuiet(); disk.set('last', null); S.view = 'home'; history.replaceState?.(null, '', '#'); vHome(); };
 function startGame() {
   const R = clone(S.R), G = GAMES[R.game]; if (!S.net.local) mergeSeats(R); while (R.seats.length < G.min) R.seats.push(bot(R)); R.seats = R.seats.slice(0, G.max);
-  R.g = G.init(R.seats.length, R.opt); R.status = 'play'; R.round++; R.t0 = Date.now(); Snd.fx('place'); commit(R);
+  R.g = G.init(R.seats.length, R.opt); if (R.game === 'dr') R.opt.prev = R.g.sc; R.status = 'play'; R.round++; R.t0 = Date.now(); Snd.fx('place'); commit(R);
 }
 function play(a) {
   const R = S.R; if (!S.net.ok()) { toast('連線中斷，正在重新連線…'); return false; }
@@ -1198,6 +1607,7 @@ function play(a) {
   catch (e) { if (!(e instanceof Oops)) throw e; Snd.fx('bad'); toast(e.message); return false; }
 }
 function schedule() {   // 電腦（或離線代打）出手
+  if (S.R?.g?.t === 'dr') return drTick();
   clearTimeout(S.aiT); const R = S.R, g = R?.g; if (!g || g.over || R.status !== 'play') return; const seat = R.seats[g.turn], seq = R.seq;
   if (!isBot(seat)) { if (!S.net.local && g.turn !== mySeat()) S.aiT = setTimeout(acts, Math.max(500, 41e3 - (Date.now() - R.at))); return; }
   const wait = (isHost() ? 0 : 5000 + mySeat() * 2500) + 850 + (g.fx ? 1900 : 0) + (g.t === 'cc' && g.last ? g.last.path.length * 190 : 0), t0 = Date.now();
@@ -1211,11 +1621,12 @@ function vLobby() {
   const txt = `來玩${G.name}！房號 ${R.code}` + (link ? '\n' + link : '，打開「阿米桌遊社」輸入房號就能加入');
   app.innerHTML = `<main class="lobby"><div class="bar"><button class="ib" data-a="leave" aria-label="離開">${ic('back')}</button><h2>${loc ? '準備開始' : '等家人加入'}</h2><button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div>
   ${loc ? '' : `<section class="panel" style="text-align:center;display:grid;gap:10px;justify-items:center"><p class="mut">房號</p><div class="code">${esc(R.code)}</div><div class="row" style="justify-content:center"><button class="btn s" data-a="copy" data-v="${esc(txt)}">${ic('copy')}${link ? '複製連結' : '複製房號'}</button><a class="btn s" style="background:#4cd964" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(txt)}">${ic('send')}用 LINE 傳</a></div>${inClaude ? '' : `<p class="mut">家庭密碼：<b style="color:var(--ink);font-size:17px">${esc(disk.get('fam', ''))}</b><br>點連結進來的人不用輸入。連結含密碼，只傳給家人就好。</p>`}</section>`}
-  <div class="tabs">${Object.keys(GAMES).map(k => `<button data-a="game" data-v="${k}" style="--c:${GINFO[k].c};--t:${GINFO[k].t}" aria-pressed="${k === R.game}" ${h ? '' : 'disabled'}>${GAMES[k].name}</button>`).join('')}</div>
+  <div class="tabs four">${Object.keys(GAMES).map(k => `<button data-a="game" data-v="${k}" style="--c:${GINFO[k].c};--t:${GINFO[k].t}" aria-pressed="${k === R.game}" ${h ? '' : 'disabled'}>${GAMES[k].name}</button>`).join('')}</div>
   <section class="panel" style="display:grid;gap:14px"><div class="row"><h3 class="grow">座位 ${R.seats.length}／${G.max}</h3>${R.game === 'b2' && R.seats.length < 4 ? '<span class="mut">空位開始時由電腦補上</span>' : ''}</div><div class="seats">
   ${R.seats.map((s, i) => { const rk = real(s) ? rankOf(s) : null; return `<div class="st"><button class="st" ${loc && !s.ai ? `data-a="seatname" data-v="${i}"` : 'disabled style="color:inherit"'}>${pav(s)}<b>${esc(s.name)}</b><small>${s.ai ? '電腦' : s.id === R.host && !loc ? '房主' + (rk ? '・' + rk.pt : '') : loc ? '點我改名' : rk ? `${Lad.TIER[Lad.tier(rk.pt)][0]} ${rk.pt}` : voiceCount(s.id) ? '有本人語音' : '已加入'}</small></button>${h && s.id !== me().id ? `<button class="x" data-a="kick" data-v="${i}" aria-label="移除 ${esc(s.name)}">${ic('x')}</button>` : ''}</div>`; }).join('')}
   ${h && R.seats.length < G.max ? `${loc ? `<button class="st" data-a="addp"><span class="add">${ic('plus')}</span><b>加一位家人</b><small>同一台玩</small></button>` : ''}<button class="st" data-a="addbot"><span class="add">${ic('plus')}</span><b>加電腦</b><small>補位</small></button>` : ''}</div></section>
-  ${h ? `<section class="panel" style="padding-block:8px">${sw('lv', R.opt.lv, '電腦認真打', '關掉會放水，適合小朋友和長輩')}${R.game === 'cc' ? sw('far', R.opt.far, '超級跳', '中間隔一樣多的空格也能跳') : ''}</section><button class="btn p" style="min-height:62px;font-size:21px" data-a="start">開始${G.name}</button>` : '<p class="say">等房主按開始…</p>'}</main>`;
+  ${R.game === 'dr' ? `<section class="panel"><h3>選一部短劇</h3><div class="scs">${[-1, ...range(SCRIPTS.length)].map(i => { const x = SCRIPTS[i], on = (R.opt.dr ?? -1) === i; return `<button data-a="drs" data-v="${i}" aria-pressed="${on}" ${h ? '' : 'disabled'}>${x ? scene(x.eps[0].bg) + `<svg class="fo" viewBox="0 0 120 120"><use href="#np${x.foe}"/></svg>` : '<b class="qq">？</b>'}<span><b>${x ? x.title : '隨機'}</b><small>${x ? x.tag : '讓命運決定'}</small></span></button>`; }).join('')}</div></section>` : ''}
+  ${h ? `<section class="panel" style="padding-block:8px">${sw('lv', R.opt.lv, '電腦認真打', R.game === 'dr' ? '關掉後電腦放水，過關標準也變低' : '關掉會放水，適合小朋友和長輩')}${R.game === 'cc' ? sw('far', R.opt.far, '超級跳', '中間隔一樣多的空格也能跳') : ''}</section><button class="btn p" style="min-height:62px;font-size:21px" data-a="start">開始${G.name}</button>` : '<p class="say">等房主按開始…</p>'}</main>`;
 }
 
 /* ---- 牌桌 ---- */
@@ -1231,11 +1642,12 @@ function vGame(fresh) {
 }
 function strip() {
   const el = $('#strip'), R = S.R, g = R?.g; if (!el || !g) return; const m = mySeat();
-  el.innerHTML = R.seats.map((s, i) => { const n = g.t === 'cc' ? CC.inGoal(g, i) + '／10' : g.hands[i].length + ' 張', hot = g.t === 'b2' && g.hands[i].length <= 2; const p = S.P[s.id], rank = g.rank?.indexOf(i) ?? -1;
-    return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : p?.left ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
+  el.innerHTML = R.seats.map((s, i) => { const n = g.t === 'dr' ? g.pt[i] + ' 萬' : g.t === 'cc' ? CC.inGoal(g, i) + '／10' : g.hands[i].length + ' 張', hot = g.t === 'b2' && g.hands[i].length <= 2; const p = S.P[s.id], rank = g.rank?.indexOf(i) ?? -1;
+    return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : p?.left ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
 }
 const board = () => ({ cc: bCC, rk: bRK, b2: bB2 })[S.R.g.t]();
 function acts() {
+  if (S.R?.g?.t === 'dr') return;
   const el = $('#acts'), R = S.R, g = R?.g; if (!el || !g) return; const s = R.seats[g.turn], mine = myTurn();
   if (g.over) return void (el.innerHTML = `<div class="row"><button class="btn y" data-a="end">看結果</button></div>`);
   const stuck = !mine && !S.net.local && !isBot(s) && (S.P[s.id]?.off || Date.now() - R.at > 40e3) && mySeat() >= 0 ? `<button class="btn s" data-a="sub">請電腦幫 ${esc(s.name)} 出這一手</button>` : '';
@@ -1331,7 +1743,7 @@ function aB2(mine, who, stuck) {
 /* ---- 演出 ---- */
 function bubble(i, t) { const el = $(`.seat[data-s="${i}"]`); if (!el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bb'; b.textContent = t; b.style.top = r.bottom + 6 + 'px'; $('#bub').append(b); const w = b.offsetWidth / 2 + 6; b.style.left = Math.max(w, Math.min(innerWidth - w, r.left + r.width / 2)) + 'px'; setTimeout(() => b.remove(), 1900); }
 const CUTC = ['#ff9db0', '#6f93f5', '#ffc04d', '#f0a066', '#62c4e0', '#8fa0ee', '#c9a6e8', '#5fd3cb'];
-function cutin(seat, t, mood) { const x = seat.ai ? '' : photo(seat, 'x'), el = document.createElement('div'); el.className = 'cutin' + (x ? ' real' : ''); el.style.setProperty('--cb', CUTC[seat.av]);
+function cutin(seat, t, mood) { const x = seat.ai ? '' : photo(seat, 'x'), el = document.createElement('div'); el.className = 'cutin' + (x ? ' real' : '') + (t.length > 6 ? ' long' : ''); el.style.setProperty('--cb', CUTC[seat.av]);
   el.innerHTML = (x ? `<div class="shot"><img alt="" src="data:image/jpeg;base64,${x}"></div>` : av(seat.av, mood)) + `<b>${esc(t)}</b>`; $('#cut').replaceChildren(el); Snd.fx('cut'); setTimeout(() => el.remove(), x ? 1950 : 1500); }
 function voiceOf(g) {
   const l = g.last, big = g.over && g.rank[0] === l.s; if (g.t === 'cc') return g.rank.includes(l.s) && g.fx?.big ? [['home'], g.rank[0] === l.s ? ['win'] : []] : l.path.length > 3 ? [['jump'], l.path.length > 4 ? ['cx'] : []] : [];
@@ -1349,7 +1761,7 @@ function effects(old, g) {
 function emote(id, i) { const k = S.R?.seats.findIndex(s => s.id === id), c = /^c[123]$/.test(i), t = c ? quip(id, i) : EMO[i | 0] ? EMO[i | 0] + '！' : ''; if (k >= 0 && t) { if (S.view === 'game') bubble(k, t); else toast(S.R.seats[k].name + '：' + t); Snd.say(S.R.seats[k], [c ? i : 'e' + (i | 0)]); } }
 function vEnd() {
   const R = S.R, g = R.g, h = isHost(), many = R.round > 1; noteGame(R); const lad = S.noted?.id === R.t0 ? S.noted.d : null; Snd.fx('win');
-  dlg(`<h2 style="text-align:center">${esc(R.seats[g.rank[0]].name)} 獲勝！</h2><div class="res">${g.rank.map((i, n) => `<div>${pav(R.seats[i], n === 0 ? 'h' : n === g.rank.length - 1 ? 's' : '')}<span class="nm">${esc(R.seats[i].name)}</span><em>${g.pts[i] > 0 ? '+' : ''}${+g.pts[i]}${many ? `<small>累計 ${+R.sc[R.seats[i].id] || 0}</small>` : ''}${lad?.[R.seats[i].id] ? `<small class="${lad[R.seats[i].id].d < 0 ? 'dn' : 'up'}">天梯 ${lad[R.seats[i].id].d > 0 ? '+' : ''}${lad[R.seats[i].id].d}${lad[R.seats[i].id].up ? '，升上' + lad[R.seats[i].id].up : ''}</small>` : ''}</em></div>`).join('')}</div>${h ? `<button class="btn p" data-a="again">再來一局</button><div class="row" style="justify-content:center"><button class="btn s" data-a="tolobby">換遊戲或換人</button><button class="btn s" data-a="close">看牌桌</button></div>` : `<p class="say">等房主開下一局…</p><button class="btn s" data-a="close">看牌桌</button>`}`);
+  dlg(`<h2 style="text-align:center">${g.t === 'dr' ? '本季戲精：' + esc(R.seats[g.rank[0]].name) : esc(R.seats[g.rank[0]].name) + ' 獲勝！'}</h2><div class="res">${g.rank.map((i, n) => `<div>${pav(R.seats[i], n === 0 ? 'h' : n === g.rank.length - 1 ? 's' : '')}<span class="nm">${esc(R.seats[i].name)}</span><em>${g.pts[i] > 0 ? '+' : ''}${+g.pts[i]}${many ? `<small>累計 ${+R.sc[R.seats[i].id] || 0}</small>` : ''}${lad?.[R.seats[i].id] ? `<small class="${lad[R.seats[i].id].d < 0 ? 'dn' : 'up'}">天梯 ${lad[R.seats[i].id].d > 0 ? '+' : ''}${lad[R.seats[i].id].d}${lad[R.seats[i].id].up ? '，升上' + lad[R.seats[i].id].up : ''}</small>` : ''}</em></div>`).join('')}</div>${h ? `<button class="btn p" data-a="again">再來一局</button><div class="row" style="justify-content:center"><button class="btn s" data-a="tolobby">換遊戲或換人</button><button class="btn s" data-a="close">${g.t === 'dr' ? '關閉' : '看牌桌'}</button></div>` : `<p class="say">等房主開下一局…</p><button class="btn s" data-a="close">看牌桌</button>`}`);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let i = 0; i < 26; i++) { const p = document.createElement('i'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}vw;--x:${Math.random() * 160 - 80}px;animation-duration:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 1.6}s`; document.body.append(p); setTimeout(() => p.remove(), 8000); }
 }
 
@@ -1359,7 +1771,7 @@ const A = {
   pick(v) { S.game = v; disk.set('game', v); vHome(); }, host: () => named(() => famReady(host)), fam: () => famDlg(), join: () => named(() => joinDlg()), hot: () => named(() => local('hot')), solo: () => named(() => local('solo')),
   prof: () => profDlg(me(), '你的角色', vHome), voices: voicesDlg, rules: () => rulesDlg(S.R?.game || S.game), sound: soundDlg, close: closeDlg,
   rank: vRank, home() { S.view = 'home'; vHome(); scrollTo(0, 0); }, rankhelp: () => dlg(`${head('天梯怎麼算')}<ol class="rules"><li>每個月一季，月初大家都從 1000 分重新開始。</li><li>兩位以上的真人一起打完才算，連線或同一台輪流玩都可以。</li><li>只跟真人比名次，電腦不算。贏分數比你高的人，加得比較多。</li><li>中途離開讓電腦代打，還是會算進自己的成績。</li><li>段位：${Lad.TIER.map((t, i) => i ? `${t[0]} ${t[1]}` : t[0]).join('、')}。</li></ol><p class="mut">每支手機各存一份戰績，進同一個房間時會自動互相補齊。同一個人請固定用同一個名字。</p>`),
-  install: installDlg, big() { S.big = !S.big; S.tip = null; disk.set('big', S.big); document.body.classList.toggle('big', S.big); soundDlg(); if (S.view === 'game') { vGame(); if (S.R.g.t === 'cc') dots(); } },
+  install: installDlg, big() { S.big = !S.big; S.tip = null; disk.set('big', S.big); document.body.classList.toggle('big', S.big); soundDlg(); if (S.view === 'game' && S.R.g.t !== 'dr') { vGame(); if (S.R.g.t === 'cc') dots(); } },
   sfx() { Snd.sfxOn = !Snd.sfxOn; disk.set('sfx', Snd.sfxOn); soundDlg(); }, vox() { Snd.voxOn = !Snd.voxOn; disk.set('vox', Snd.voxOn); if (!Snd.voxOn) window.speechSynthesis?.cancel(); soundDlg(); },
   async resume() { const l = disk.get('last'); if (!l.code) { S.net = { local: true, put() { }, close() { }, ok: () => true }; S.P = {}; S.R = null; applyR(l.R); } else { toast('正在回到房間…', 8000); try { await enter(l.code, l.R); $('#toast').hidden = true; } catch (e) { toast(e instanceof Oops ? e.message : '連線失敗，請再試一次'); disk.set('last', null); vHome(); } } },
   leave, askleave: () => dlg(`<h2>要離開這局嗎？</h2><p>${S.net.local ? '這局會結束。' : '電腦會先幫你代打，你可以再用房號回來。'}</p><div class="row"><button class="btn p" data-a="leave">離開</button><button class="btn" data-a="close">繼續玩</button></div>`),
@@ -1380,6 +1792,7 @@ const A = {
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
+Object.assign(A, DA);
 let drag = null, dragged = false;
 document.addEventListener('click', e => {
   if (dragged) { dragged = false; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
