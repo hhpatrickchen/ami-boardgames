@@ -18,6 +18,7 @@
 | `src/drama.js` | 狗血劇場的劇本、角色和規則 |
 | `src/dramaui.js` | 演出畫面、收卷流程（兩個劇場共用）和十八種小關卡 |
 | `src/arcade.js` | 捲軸關卡（跑酷、飛行）和 3D 關卡（衝刺、丟雪球） |
+| `src/minis2.js` | 修仙和末日的八種關卡（斬擊、挑水、法陣、拆招、摸黑、躲探照燈、收納、接電路） |
 | `src/aidrama.js`、`src/aiui.js` | AI短劇的劇本、規則和畫面；劇情是寫好的分支，不會呼叫 AI |
 | `src/ladder.js` | 天梯計分 |
 | `src/art.js`、`src/scenes.js` | 角色和場景圖 |

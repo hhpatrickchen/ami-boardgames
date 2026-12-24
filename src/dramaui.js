@@ -9,6 +9,7 @@ const STG = g => g?.t === 'dr' || g?.t === 'ai', EN = () => GAMES[S.R.g.t], SC =
 const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
 Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15], [.7, 1], [.78, 1.02]);   // 8 旁白，9～14 反派
 Snd.TONE.push([.7, 1.02], [1.34, 1.1], [1.02, .95], [.88, 1.14], [1.6, 1.2]);   // 15～19 AI短劇
+Snd.TONE.push([.84, .96], [1.08, .98]);   // 20、21 修仙和末日的反派
 
 /* ---- 流程：交卷、收卷 ---- */
 function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !away(s.id) && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
