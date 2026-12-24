@@ -828,7 +828,8 @@ GAMES.mj = MJ;
 </script>
 <script>
 /* ===== 狗血劇場：劇本、角色身分、計分規則（純資料與邏輯，不碰畫面） =====
-   台詞格式 [誰, 台詞]：n 旁白、V 反派、A 本集主角、B 本集搭檔。{A}{B} 換成名字，{Aj} 是 A 的表面職業 */
+   台詞格式 [誰, 台詞]：n 旁白、V 反派、A 本集主角、B 本集搭檔。{A}{B} 換成名字，{Aj} 是 A 的表面職業
+   第三格是條件，前面的結果會影響後面的劇情：w1 第一集過關才說、l1 第一集沒過才說、c 抓到內鬼、f 沒抓到 */
 const PERSONA = [
   { job: '實習生', real: '失散多年的集團繼承人', sk: '繼承人光環', sd: '這一集自己的讚加倍', rv: '{N}慢慢摘下實習證，露出一塊祖傳玉佩。{N}竟然是失散多年的集團繼承人！' },
   { job: '外送員', real: '退隱三年的戰神', sk: '戰神護體', sd: '這一集全家的過關標準降低', rv: '{N}放下外送箱，輕輕轉了轉手腕。退隱三年的戰神，回來了！' },
@@ -841,7 +842,7 @@ const PERSONA = [
 ];
 const AGAIN = ['{N}什麼都沒說，全場已經自動讓出一條路。', '記者的閃光燈全部轉向{N}。', '{N}轉身離開，背後剛好爆炸。', '{N}推了推不存在的墨鏡：「基本操作。」'];
 const DMK = ['前方高能！', '這反轉我給滿分', '笑死，我家也這樣', '演技爆棚', '快給我下一集', '爽！', '心疼{A}三秒', '反派快點下線', '我就知道！', '這誰頂得住', '編劇出來領獎', '等等，我鍋子還在火上', '{B}是不是知道什麼', '內鬼先不要笑', '全家都是戲精', '一口氣看到第五集', '{A}殺瘋了', '這集要重播十次'];
-const FOES = [{ name: '金霸天', av: 0 }, { name: '王主委', av: 1 }, { name: '冷如霜', av: 2 }, { name: '咕嚕嚕大王', av: 3 }];
+const FOES = [{ name: '金霸天', av: 0 }, { name: '王主委', av: 1 }, { name: '冷如霜', av: 2 }, { name: '咕嚕嚕大王', av: 3 }, { name: '保鑣', av: 4 }, { name: '莫總', av: 5 }];
 const HOW = {
   slap: '點跳出來的壞人，別打到自己家人！', cash: '左右拖曳去接，閃開不該接的。', find: '找出表情不一樣的那一個，找越多越好。', sign: '數字轉到目標時按下去，越準越好，共三次。',
   flip: '看到「反轉！」才拍，其他的字都是陷阱！', safe: '從 1 開始，照順序點數字，越快越好。', rage: '用力狂點，把能量集滿！', echo: '記住亮起來的順序，照樣點一遍，會越來越長。', line: '寫一句神台詞，等一下全家投票。',
@@ -902,11 +903,31 @@ const SCRIPTS = [
       w: [['n', '一掌拍出，整個銀河系安靜了零點五秒。'], ['V', '師父！徒兒找您三萬年了！']], l: [['n', '拍錯了，打到路過的衛星，全城沒有網路。'], ['V', '這下全地球都恨你們了。']] }],
     acc: [['n', '飛船的通訊紀錄裡，有人每天跟大王互傳貼圖。'], ['n', '內鬼，正在跟大家一起演戲。']],
     end: { best: [['n', '{M}解釋：「我只是想學怎麼養外星寵物。」'], ['V', '師父，我可以留下來掃地嗎？'], ['n', '從此家裡的地板，亮到看得見銀河。']], mid: [['n', '大王回家了，臨走前順手帶走了電鍋。'], ['n', '{M}的手機，又收到一張貼圖。']], bad: [['n', '地球沒有被拆，只是變成銀河系最大的停車場。'], ['n', '停一小時，三十元。']] } },
+
+  // 線索：大門從裡面開、門框刻痕「小物，七歲」、每年都來的地址 → 不拆禮物的反派、老照片 → 舊禮物和信 → 莫禮物就是小物，三十年前住在這裡
+  { title: '聖誕禮物失蹤案', tag: '聖誕・懸疑・溫馨', log: '聖誕老公公掉在我們家陽台，全城的禮物，卻在我們家不見了！', foe: 5, mon: 11,
+    dmk: ['聖誕快樂！', '襪子先掛好', '麋鹿加油！', '那個鬍子一看就是假的', '小物到底是誰', '門是誰開的？！', '我聞到內鬼的味道', '{A}先別拆禮物', '線索都在畫面上了', '我要哭了啦'], eps: [
+    { t: '陽台上的雪橇', bg: 'xhome', g: 'find', m: '抓出假精靈', a: [['n', '平安夜十點，一架雪橇掉在我們家陽台。聖誕老公公扭到了腰。'], ['n', '他說：「這個地址，我每年都來。」可是我們家，從來沒見過他。'], ['B', '貼布貼好了……咦？禮物袋怎麼變成一袋折價券？！'], ['n', '大門沒有壞，是從裡面打開的。門框上有一道舊刻痕：小物，七歲。'], ['V', '喂？今年沒有免費的禮物。想要，就來莫氏百貨買！'], ['A', '我只是個{Aj}，但我會數數。小精靈明明八個，怎麼變成九個？']],
+      w: [['n', '鬍子一扯就掉。假精靈招了：「禮物在莫氏百貨，地下倉庫。」'], ['V', '沒用的東西！……算了，那道鎖，你們打不開。']], l: [['n', '假精靈跳窗跑了，口袋掉出一張收據：莫氏百貨，地下倉庫。'], ['V', '追得到再說吧。那道鎖，你們打不開。']] },
+    { t: '地下倉庫', bg: 'xstore', g: 'safe', m: '解開倉庫大鎖', a: [['n', '半夜十二點，假精靈在前面帶路，全家一個警衛都沒遇到。', 'w1'], ['n', '半夜十二點，全家照著收據找來，被警衛追了三層樓。', 'l1'], ['B', '全城的禮物都在這裡！標籤都還在，一份都沒拆。'], ['A', '奇怪，他如果想賣錢，為什麼不拆開來賣？'], ['V', '我不缺錢。我只是要讓大家知道，等不到禮物，是什麼感覺。'], ['n', '鐵門開始往下關。密碼鎖，要照順序按！']],
+      w: [['n', '鎖開了，全家扛起禮物就跑。牆上有張老照片：一個小男孩，站在我們家門口。'], ['V', '不准看那張照片！']], l: [['n', '門只開了一條縫，禮物一份一份推出來。飄下一張老照片，背景是我們家門口。'], ['V', '把照片還給我！']] },
+    { t: '收起來的襪子', bg: 'studio', g: 'line', m: '神台詞', q: '對全城的小朋友說一句話，讓大家把襪子掛回去。', sug: ['他只是扭到腰，不是不來。', '襪子掛好，破洞記得先補。', '禮物在路上了，只是塞車。', '睡著的人，才收得到喔。', '麋鹿已經在暖身了。', '再等一下，我們一家一家送。', '襪子掛大一點，今年禮物多。', '有人在等，就一定有人會來。'],
+      a: [['n', '禮物搶回來了，時間還很夠。偏偏雪橇，一動也不動。', 'w2'], ['n', '禮物搶回來了，卻多花了一個小時。偏偏雪橇，一動也不動。', 'l2'], ['n', '聖誕老公公說：「雪橇燒的不是油，是小朋友的期待。」'], ['V', '各位小朋友，聖誕老公公今年不來了。襪子收一收，睡覺！'], ['B', '難怪飛不起來！全城的襪子，都被收起來了！'], ['n', '{A}衝進電視台搶下麥克風，只有一句話的時間。']],
+      w: [['n', '一扇窗亮了，又一扇。襪子全部掛了回去，雪橇亮得像一顆星星。'], ['V', '為什麼……他們還願意等？']], l: [['n', '只有三扇窗，把襪子掛了回去。不過有三雙，雪橇就肯動了。'], ['V', '三雙襪子，我看你們能飛多高。']] },
+    { t: '天上掉禮物', bg: 'xsky', g: 'cash', m: '接住禮物', good: '禮物', bad: '帳單', a: [['n', '雪橇載滿全城的期待，一飛沖天，一條街三分鐘就送完。', 'w3'], ['n', '雪橇只靠三雙襪子，飛得比公車還低，還得停紅燈。', 'l3'], ['V', '無人機，出動！打破他們的袋子，順便幫我發帳單！'], ['B', '袋子破了！禮物全部掉下去了！'], ['A', '帳單不要接，只接禮物！一份都不能少！']],
+      w: [['n', '一份都沒落地，家家戶戶都送到了。袋子最底下，還剩一份很舊的禮物。'], ['A', '標籤寫著「給小物」……地址，是我們家？！']], l: [['n', '禮物掉進雪堆，全家挖到手指發紅才送完。最後，挖出一份很舊的禮物。'], ['A', '標籤寫著「給小物」……地址，是我們家？！']] },
+    { t: '遲到三十年', bg: 'xroof', g: 'rage', m: '幫麋鹿加油', a: [['n', '禮物上別著一封信：「我們要搬家了，新家在……」後面的字，被眼淚暈開了。'], ['n', '聖誕老公公不知道新家在哪，只好每年帶著它回舊地址找人。一找，三十年。'], ['B', '刻痕、老照片、小物……莫總的全名，不就是莫禮物？！'], ['A', '他搶走的那袋禮物裡，就有他自己等了三十年的那一份！'], ['n', '天快亮了。莫氏大樓在城市另一頭，麋鹿卻已經跑不動了！']],
+      w: [['n', '第一道陽光照下來以前，雪橇停在頂樓。{A}把禮物放進莫總手裡。'], ['V', '「給小物」……這個名字，三十年沒有人叫過了。']], l: [['n', '雪橇到的時候，太陽已經出來了。{A}還是把禮物放進莫總手裡。'], ['V', '遲到了。……不過都等了三十年，也不差這幾分鐘。']] }],
+    acc: [['n', '禮物送完了，還有一件事沒解開。那天晚上，大門是從裡面打開的。'], ['n', '放假精靈進來的，是我們自己人。']],
+    end: { best: [['n', '{M}低下頭：「他說，只是想回老家看一眼那道刻痕，我才開了門。」'], ['V', '……那道刻痕，還在嗎？'], ['n', '莫總拆開禮物，是一雙七歲小孩的手套。他戴不下，卻笑得像七歲。'], ['n', '那天早上，門框多了一道新的刻痕，高了一大截：小物，三十七歲。']],
+      mid: [['n', '莫總拆開禮物，是一雙七歲小孩的手套。隔天，莫氏百貨的櫥窗掛滿了襪子。'], ['n', '{M}承認門是自己開的，被罰洗碗一個月。洗到第三天，莫總也來幫忙。', 'c'], ['n', '至於門是誰開的，大家都猜錯了。{M}沒說話，只是多打了一把鑰匙，寄到莫氏百貨。', 'f']],
+      bad: [['n', '莫總沒有拆那份禮物。他把它放進保險箱，上了三道鎖。'], ['n', '隔年十二月，{M}的手機響了：「今年，也幫我留個門。」續集，敬請期待。']] } },
 ];
 
 /* 每個階段等大家都交出結果（sub），再由房主算下一步：
    cast 看身分 → [ ep 演戲＋小關卡 → (vote 投票) → show 揭曉 ] ×5 → accuse 抓內鬼 → 結束 */
 const DR = (() => {
+  const pick = (g, L) => L.filter(([, , c]) => !c || (c === 'c' ? g.caught : c === 'f' ? !g.caught : !!g.res[c[1] - 1]?.ok === (c[0] === 'w')));
   const lim = x => Math.max(0, Math.min(100, Math.round(+x || 0))), EPS = 5;
   function init(n, opt = {}) {
     const all = range(SCRIPTS.length), sc = opt.dr >= 0 && SCRIPTS[opt.dr] ? opt.dr : shuffle(all.filter(i => i !== opt.prev))[0], z = v => Array(n).fill(v);
@@ -950,7 +971,7 @@ const DR = (() => {
     if (g.ph === 'ep') { const k = !lazy && g.used[i] < 0 && (Math.random() < .18 || g.ep === EPS - 1); return ep.g === 'line' ? { x: lazy ? '（緊張到忘詞）' : shuffle(ep.sug)[0], k } : { s: lazy ? 30 : lim((lv ? 42 : 25) + Math.random() * 48 - (i === g.mole ? 18 : 0)), k }; }
     if (g.ph === 'vote') return { v: other() }; if (g.ph === 'accuse') return { v: i !== g.mole && Math.random() < .42 ? g.mole : other() }; return { ok: 1 };
   }
-  return { name: '狗血劇場', min: 3, max: 6, EPS, init, step, auto, epOf, act() { throw new Oops('這個遊戲不用輪流'); }, ai() { return {}; } };
+  return { name: '狗血劇場', min: 3, max: 6, EPS, init, step, auto, epOf, pick, act() { throw new Oops('這個遊戲不用輪流'); }, ai() { return {}; } };
 })();
 GAMES.dr = DR;
 </script>
@@ -1072,12 +1093,14 @@ function npc(i, sad) {
     + P('M22 56C18 26 38 12 60 12C84 12 102 26 98 56C95 48 92 42 88 38L40 34C32 38 25 46 22 56Z', '#51483f') + L('M40 34C44 26 52 20 60 18', 2.4, '#8a7c6c') + `<g transform="rotate(12 98 108)"><rect x="86" y="98" width="26" height="18" rx="3" fill="#e0262b" ${S}/><path d="M94 98V86H104V98Z" fill="#c98f52" ${S}/></g>` + drop;
   if (i === 2) return P('M18 44C6 74 10 112 20 120H100C110 112 114 74 102 44Z', '#1f3a5f') + P('M14 124C16 106 40 100 60 100C80 100 104 106 106 124Z', '#e9eef7') + P('M44 101L60 118L76 101L70 97H50Z', '#1f3a5f') + head('#ffe6d6') + (sad ? eyes('#1f3a5f') : P('M27 58H93L89 74Q78 82 66 74L62 66H58L54 74Q42 82 31 74Z', '#1b2238') + L('M35 64L46 74M72 64L83 74', 2.6, '#5f7bb0')) + (sad ? mouth : P('M50 90Q60 86 70 90Q60 98 50 90Z', '#c62839'))
     + P('M20 62C16 24 40 8 60 8C80 8 104 24 100 62C97 54 95 50 92 48H28C25 50 23 54 20 62Z', '#2b4f80') + L('M34 30C44 20 56 18 68 20', 4, '#7fa3d6') + mir(`<circle cx="21" cy="86" r="4" fill="#ffd23f" ${S}/>`) + drop;
+  if (i === 5) return P('M12 124C13 104 38 99 60 99C82 99 107 104 108 124Z', '#3d4468') + P('M40 98L60 124L80 98L72 95H48Z', '#fff') + P('M34 97Q60 116 86 97L90 107Q60 126 30 107Z', '#8c2f4b') + P('M70 108L84 104L88 124H74Z', '#8c2f4b') + L('M77 112L79 122M82 110L85 120', 1.8, '#c96a86') + head('#f4d3b4') + eyes('#3d4468') + (sad ? mouth : L('M49 91Q60 86 71 91', 3.4))
+    + P('M22 58C15 30 34 9 62 9C90 9 104 28 97 58C95 48 92 42 87 37C76 40 58 37 50 30C44 38 32 42 27 44C24 48 23 52 22 58Z', '#2b2f45') + P('M50 30C52 20 60 13 70 11C66 19 66 28 72 37C62 37 55 34 50 30Z', '#dfe4f0') + `<g transform="rotate(14 27 104)"><path d="M27 92V98" stroke="${LINE}" stroke-width="2"/><path d="M19 102L27 97L35 102V118H19Z" fill="#ffd23f" ${S}/><circle cx="27" cy="102" r="1.800" fill="${LINE}"/><path d="M23 108H31M23 113H29" stroke="${LINE}" stroke-width="2" stroke-linecap="round"/></g>` + drop;
   if (i === 3) { const e = (x, y, r) => sad ? L(`M${x - r * .7} ${y - r * .5}L${x + r * .5} ${y}L${x - r * .7} ${y + r * .5}`, 3) : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/><circle cx="${x + 1.5}" cy="${y + 1.5}" r="${r * .5}" fill="${LINE}"/>`;
     return P('M8 124C10 100 34 94 60 94C86 94 110 100 112 124Z', '#7a3fc4') + P('M30 98Q60 116 90 98L84 92H36Z', '#ffd23f') + L('M40 26C36 12 28 8 22 8M80 26C84 12 92 8 98 8', 4) + `<circle cx="21" cy="8" r="6" fill="#ff86c3" ${S}/><circle cx="99" cy="8" r="6" fill="#ff86c3" ${S}/>` + P('M16 66C14 36 34 22 60 22C86 22 106 36 104 66C102 92 84 106 60 106C36 106 18 92 16 66Z', '#5fd0b8') + `<path d="M24 56C28 38 42 30 56 29" stroke="#c9fff2" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#36a68f"><circle cx="26" cy="80" r="4"/><circle cx="94" cy="78" r="5"/><circle cx="86" cy="90" r="3"/></g>`
       + e(38, 60, 11) + e(60, 48, 13) + e(82, 60, 11) + (sad ? P('M44 86Q60 74 76 86Q70 94 60 94Q50 94 44 86Z', '#7a1f33') : P('M38 78Q60 90 82 78Q78 98 60 98Q42 98 38 78Z', '#7a1f33') + P('M48 82L53 90L58 84ZM64 84L69 90L74 82Z', '#fff')) + P('M42 22L46 6L54 15L60 2L66 15L74 6L78 22Z', '#ffd23f') + drop; }
   return P('M10 124C12 104 38 98 60 98C82 98 108 104 110 124Z', '#22283a') + P('M48 98L60 116L72 98Z', '#fff') + P('M57 102H63L65 118H55Z', '#22283a') + head('#f3cba8') + (sad ? eyes('#222') : P('M28 58H92L88 73Q76 80 66 72L62 65H58L54 72Q44 80 32 73Z', '#111')) + (sad ? mouth : L('M50 91Q60 87 70 91', 3.2)) + P('M24 52C24 28 42 16 60 16C78 16 96 28 96 52C88 40 76 36 60 36C44 36 32 40 24 52Z', '#2c2f3a') + (sad ? `<g fill="#ffd23f" ${S}><path d="m18 20 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/></g>` : '');
 }
-const NSPRITE = range(5).map(i => ['', 's'].map(m => `<symbol id="np${i}${m}" viewBox="0 0 120 120" overflow="hidden">${npc(i, m)}</symbol>`).join('')).join('');
+const NSPRITE = range(6).map(i => ['', 's'].map(m => `<symbol id="np${i}${m}" viewBox="0 0 120 120" overflow="hidden">${npc(i, m)}</symbol>`).join('')).join('');
 const nav = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:#ffe1e1" viewBox="0 0 120 120" aria-hidden="true"><use href="#np${i}${m === 'h' ? '' : m}"/></svg>`;
 
 function scene(id) {
@@ -1085,7 +1108,16 @@ function scene(id) {
   const sky = (a, b) => `<defs><linearGradient id="g_${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${R(-100, 0, 600, 640, `url(#g_${id})`)}`, stars = (n, y) => range(n).map(i => C(-90 + (i * 137) % 580, (i * 71) % y, i % 4 ? 1.8 : 3.2, '#fff', .9)).join('');
   const lantern = (x, y, c = '#ff5a4e') => `<path d="M${x} ${y - 34}V${y - 16}" ${k}/><ellipse cx="${x}" cy="${y}" rx="19" ry="17" fill="${c}" ${k}/>${R(x - 9, y - 21, 18, 6, '#ffd23f')}${R(x - 9, y + 14, 18, 6, '#ffd23f')}`;
   const house = (x, w, h, c, sign) => R(x, 400 - h, w, h, c, 0, k) + range(Math.floor(h / 80)).map(j => range(2).map(q => R(x + 16 + q * (w / 2 - 4), 418 - h + j * 74, w / 2 - 28, 40, '#fff3cf', 4, k)).join('')).join('') + R(x + w - 12, 430 - h, 26, 92, sign, 6, k);
+  const snow = (n, y) => range(n).map(i => C(-90 + (i * 173) % 580, (i * 97) % y, 2 + i % 3 * 1.4, '#fff', .85)).join('');
+  const gift = (x, y, w, h, c, b) => R(x, y, w, h, c, 4, k) + R(x + w / 2 - 5, y, 10, h, b) + R(x, y + h * .36, w, 9, b) + `<path d="M${x + w / 2} ${y}q-20 -20 -22 -4t22 4q20 -20 22 -4t-22 4Z" fill="${b}" ${k}/>` + R(x, y, w, h, 'none', 4, k);
+  const sleigh = (x, y, s = 1, n = 2) => `<g transform="translate(${x} ${y}) scale(${s})">${n > 1 ? `<ellipse cx="66" cy="-8" rx="46" ry="38" fill="#a9683a" ${k}/>${gift(20, -40, 30, 28, '#2f7df0', '#fff')}${gift(76, -46, 34, 30, '#16b39c', '#ffd23f')}` : n ? gift(54, -42, 34, 32, '#d9a566', '#8c2f4b') : `<ellipse cx="66" cy="6" rx="40" ry="24" fill="#a9683a" ${k}/>`}<path d="M0 0Q-14 -34 12 -36Q22 -14 40 -12H112Q134 -14 130 -46Q146 -44 144 -18Q142 28 108 30H30Q4 30 0 0Z" fill="#e0262b" ${k}/><path d="M6 6Q40 12 138 -4" stroke="#ffd23f" stroke-width="6" fill="none"/><path d="M-14 50H128Q152 50 154 32M34 30V50M106 30V50" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/></g>`;
+  const deer = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M8 34L2 58M22 36L22 60M50 36L56 58M62 32L70 52" stroke="#8a5230" stroke-width="7" stroke-linecap="round"/><ellipse cx="36" cy="26" rx="34" ry="17" fill="#b0763f" ${k}/><path d="M60 20Q66 0 80 -10L92 4Q80 14 74 30Z" fill="#b0763f" ${k}/><ellipse cx="90" cy="-8" rx="17" ry="13" fill="#c98f52" ${k}/><circle cx="106" cy="-6" r="6" fill="#ff5a4e" ${k}/><circle cx="92" cy="-12" r="2.600" fill="${LINE}"/><path d="M82 -20L76 -40M79 -31L68 -36M90 -21L94 -40M92 -31L103 -36" stroke="#7c4a2a" stroke-width="5" stroke-linecap="round"/></g>`;
   const out = {
+    xhome: () => sky('#6b2f45', '#a8515c') + range(9).map(i => R(-90 + i * 66, 0, 5, 440, '#fff', 0, 'opacity=".07"')).join('') + R(20, 66, 214, 300, '#14234f', 8, k) + `<svg x="20" y="66" width="214" height="300" viewBox="0 0 214 300">${stars(12, 120)}${C(166, 52, 24, '#fff2c0')}${snow(22, 240)}<path d="M0 262Q100 236 214 258V300H0Z" fill="#eef6ff"/>${sleigh(30, 214, .98, 0)}</svg>` + `<path d="M127 66V366M20 66H234V366H20Z" fill="none" ${k}/>` + `<path d="M-60 40Q70 84 200 44T460 52" stroke="#1f8a57" stroke-width="13" fill="none" stroke-linecap="round"/>` + range(11).map(i => C(-44 + i * 46, 52 + (i % 2 ? 12 : 2), 8, ['#ffd23f', '#ff5a4e', '#8fd3f7', '#fff'][i % 4])).join('')
+      + R(300, 330, 26, 60, '#7c4a2a', 0, k) + [[232, 172, 164], [246, 122, 136], [262, 78, 104]].map(([x, y, w]) => `<path d="M${x} ${y + 170}L${x + w / 2} ${y + 40}L${x + w} ${y + 170}Q${x + w / 2} ${y + 190} ${x} ${y + 170}Z" fill="#1f8a57" ${k}/>`).join('') + range(9).map(i => C(268 + (i * 37) % 92, 200 + i * 15, 8, ['#ffd23f', '#ff5a4e', '#8fd3f7'][i % 3])).join('') + `<path d="m314 84 8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2Z" fill="#ffd23f" ${k}/>` + R(-100, 390, 600, 270, '#8a5230') + `<ellipse cx="200" cy="470" rx="230" ry="46" fill="#c9463f" ${k}/>` + gift(330, 372, 56, 46, '#2f7df0', '#ffd23f') + gift(264, 384, 46, 36, '#ff86c3', '#fff'),
+    xstore: () => sky('#1d2747', '#43578c') + R(-100, 0, 600, 460, '#2c3a66') + range(3).map(r => R(-60, 252 + r * 88, 520, 12, '#8d98ad', 0, k) + range(8).map(c => { const h = 34 + (r * 5 + c * 7) % 26, w = 38 + (c * 5 + r) % 12; return gift(-46 + c * 62, 252 + r * 88 - h, w, h, ['#ff5a4e', '#2f7df0', '#ffd23f', '#16b39c', '#a35bf0', '#ff86c3'][(r * 2 + c) % 6], ['#fff', '#ffd23f', '#e0262b'][(r + c) % 3]); }).join('')).join('') + R(60, 124, 280, 50, '#ffd23f', 8, k) + `<path d="M100 124V0M300 124V0" ${k}/><text x="200" y="160" text-anchor="middle" font-size="30" font-weight="900" fill="${LINE}">莫氏百貨 倉庫</text>` + P('M120 174L30 456H210Z', '#fff', .08) + P('M280 174L190 456H370Z', '#fff', .08) + R(-100, 456, 600, 236, '#1b2442') + range(9).map(i => P(`M${-100 + i * 70} 456h34l-24 24h-34Z`, '#ffd23f', .9)).join(''),
+    xsky: () => sky('#0f1b4d', '#5167b5') + stars(40, 320) + C(92, 118, 46, '#fff2c0') + C(78, 108, 8, '#ecd99a') + snow(46, 520) + `<path d="M-60 330Q60 250 170 212" stroke="#ffe98a" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 22"/>` + deer(268, 122, .8) + `<path d="M214 172Q250 158 274 144" stroke="#ffd23f" stroke-width="4" fill="none"/>` + sleigh(86, 188, .92) + [[60, 300, '#ff5a4e'], [170, 330, '#ffd23f'], [306, 290, '#16b39c']].map(([x, y, c], i) => `<g transform="rotate(${[-16, 12, 22][i]} ${x + 20} ${y + 18})">${gift(x, y, 42, 36, c, '#fff')}</g>`).join('') + range(8).map(i => { const h = 120 + (i * 47) % 80; return R(-90 + i * 74, 560 - h, 66, 260, '#1b2a5e', 0, k) + P(`M${-94 + i * 74} ${562 - h}q36 -22 74 0v10h-74Z`, '#eef6ff') + range(4).map(q => R(-78 + i * 74 + (q % 2) * 26, 586 - h + (q >> 1) * 32, 16, 18, (i + q) % 3 ? '#ffd978' : '#2c3d78', 2)).join(''); }).join(''),
+    xroof: () => sky('#ff9d6b', '#ffe9b8') + C(200, 330, 96, '#fff6c9', .5) + C(200, 330, 62, '#ffd23f') + range(8).map(i => { const h = 80 + (i * 61) % 110; return R(-90 + i * 74, 420 - h, 64, 260, '#a8617a') + P(`M${-90 + i * 74} ${420 - h}h64v9h-64Z`, '#fff', .8); }).join('') + R(50, 138, 300, 66, '#8c2f4b', 10, k) + `<text x="200" y="187" text-anchor="middle" font-size="44" font-weight="900" fill="#ffd23f">莫氏百貨</text>` + R(86, 204, 12, 216, '#5d3a4a') + R(302, 204, 12, 216, '#5d3a4a') + `<path d="M46 140Q48 126 74 128Q104 116 138 127Q180 118 214 127Q256 117 290 128Q330 120 350 128Q360 132 354 142Q340 152 326 142Q300 156 276 143Q250 152 222 143Q186 154 160 143Q128 155 104 143Q74 154 46 140Z" fill="#fff" ${k}/>` + snow(26, 380) + sleigh(210, 372, .8, 1) + deer(84, 370, .72) + R(-100, 414, 600, 246, '#dfeaf7') + P('M-100 420Q60 396 200 416T500 412V440H-100Z', '#fff') + `<path d="M-60 520Q120 470 330 430M-60 540Q130 490 350 434" stroke="#b9cce6" stroke-width="5" fill="none"/>`,
     street: () => sky('#6cc3f2', '#fdeec4') + cloud(40, 110, .5) + cloud(290, 70, .4) + house(-60, 130, 250, '#e9a98a', '#ff5a4e') + house(76, 120, 310, '#f3d08d', '#2f7df0') + house(204, 126, 230, '#9ccfc0', '#ffd23f') + house(338, 130, 290, '#e8b7c0', '#16b39c') + R(-100, 400, 600, 260, '#cdb7a2') + P('M-100 400H500V424H-100Z', '#a99280') + R(-20, 330, 250, 100, '#d98a4b', 8, k) + `<path d="M-34 330L-10 276H220L244 330Z" fill="#fff" ${k}/>` + range(4).map(i => P(`M${-10 + i * 58} 276h29l6 54h-34Z`, '#ff5a4e')).join('') + `<ellipse cx="60" cy="334" rx="44" ry="14" fill="#5b3421" ${k}/>` + range(3).map(i => `<path d="M${40 + i * 20} 316q-9 -14 0 -26t0 -26" stroke="#fff" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/>`).join('') + lantern(258, 300) + lantern(-40, 300),
     hall: () => sky('#7a2440', '#c9566a') + range(4).map(i => R(-70 + i * 148, 60, 44, 400, '#f7e6c4', 4, k) + R(-80 + i * 148, 44, 64, 24, '#ffd23f', 4, k) + R(-80 + i * 148, 440, 64, 26, '#ffd23f', 4, k)).join('') + R(124, 130, 152, 220, '#26407a', 76, k) + C(222, 190, 22, '#ffe9a8') + stars(10, 160) + `<path d="M200 0V40M130 74Q200 120 270 74M150 60Q200 20 250 60" stroke="#ffd23f" stroke-width="7" fill="none"/>` + range(7).map(i => C(130 + i * 23, 80 + Math.sin(i / 6 * 3.14) * 22, 9, '#fff6c9')).join('') + R(-100, 460, 600, 200, '#5b1a30') + P('M130 460H270L380 640H20Z', '#e03a4e') + P('M130 460H142L48 640H20ZM258 460H270L380 640H352Z', '#ffd23f'),
     studio: () => sky('#142a5e', '#3f6fd1') + P('M30 0L-60 420H120Z', '#fff', .16) + P('M200 0L110 420H290Z', '#fff', .2) + P('M370 0L280 420H460Z', '#fff', .16) + range(3).map(i => R(6 + i * 170, 0, 50, 30, '#22283a', 6, k) + C(31 + i * 170, 34, 14, '#fff6c9')).join('') + R(50, 120, 300, 180, '#0f7285', 14, k) + range(5).map(i => R(74 + i * 52, 250 - i % 3 * 34, 30, 40 + i % 3 * 34, ['#ffd23f', '#ff5a4e', '#fff'][i % 3], 4)).join('') + R(290, 134, 44, 24, '#ff5a4e', 6) + R(-100, 420, 600, 240, '#22387a') + `<ellipse cx="200" cy="450" rx="210" ry="40" fill="#5a83e6" ${k}/>` + range(9).map(i => C(-20 + i * 56, 640, 34, '#0f1c45')).join(''),
@@ -1307,7 +1339,7 @@ const DRLIM = { cast: 80e3, ep: 130e3, vote: 75e3, show: 45e3, accuse: 110e3 };
 // 一半以上的人都好了，就開始倒數，時間到幫還沒好的人交卷，不讓全家乾等
 const DRWAIT = { cast: 30e3, ep: 60e3, line: 75e3, vote: 30e3, show: 20e3, accuse: 40e3 };
 const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
-Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15]);   // 8 旁白，9～12 反派
+Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15], [.7, 1], [.78, 1.02]);   // 8 旁白，9～14 反派
 
 /* ---- 流程：交卷、收卷 ---- */
 function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !away(s.id) && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
@@ -1343,7 +1375,7 @@ function actor(w, mood) {
 function drSay(t, a) { if (!Snd.voxOn) return Promise.resolve(); try { speechSynthesis.cancel(); } catch { } return Snd.tts(t.replace(/[「」『』]/g, ''), a, 900 + t.length * 230, 1); }
 function dmk() {
   const box = $('#dmk'); if (!box || Math.random() < .25 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const e = document.createElement('span'); e.innerHTML = fillT(DMK[Math.random() * DMK.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
+  const e = document.createElement('span'); const own = SCRIPTS[S.R.g.sc].dmk, L0 = own && Math.random() < .5 ? own : DMK; e.innerHTML = fillT(L0[Math.random() * L0.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
 }
 async function drLine(w, raw, mood = '') {
   const id = D.id, t = fillT(raw), who = w === 'A' ? drA() : w === 'B' ? drB() : w, box = $('#act'), sub = $('#sub'); if (!box) return;
@@ -1353,7 +1385,7 @@ async function drLine(w, raw, mood = '') {
   const plain = sub.querySelector('p').textContent, talk = drSay(plain, who === 'n' ? 8 : who === 'V' ? 9 + SCRIPTS[S.R.g.sc].foe : S.R.seats[who].av);
   await Promise.race([Promise.all([sleep(900 + plain.length * 95), talk]), new Promise(r => D.tap = r)]); D.tap = null; if (D.id === id) await sleep(60);
 }
-async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of lines) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
+async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of DR.pick(S.R.g, lines)) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
 function drSet(bg) { D.L = D.R = null; $('#bg').innerHTML = scene(bg); $('#act').innerHTML = ''; $('#sub').className = 'sub'; $('#sub').innerHTML = ''; $('#skip').hidden = true; }
 const ov = (h, c = '') => { const o = $('#ov'); if (o) { o.className = 'ov ' + c; o.innerHTML = h; $('#stg').classList.toggle('cov', !!h); $('#stg').classList.toggle('min', h.includes('class="mg"')); } };
 
@@ -1993,7 +2025,7 @@ function vLobby() {
   <section class="panel" style="display:grid;gap:14px"><div class="row"><h3 class="grow">座位 ${R.seats.length}／${G.max}</h3>${G.min === 4 && R.seats.length < 4 ? '<span class="mut">空位開始時由電腦補上</span>' : ''}</div><div class="seats">
   ${R.seats.map((s, i) => { const rk = real(s) ? rankOf(s) : null; return `<div class="st"><button class="st" ${loc && !s.ai ? `data-a="seatname" data-v="${i}"` : 'disabled style="color:inherit"'}>${pav(s)}<b>${esc(s.name)}</b><small>${s.ai ? '電腦' : s.id === R.host && !loc ? '房主' + (rk ? '・' + rk.pt : '') : loc ? '點我改名' : rk ? `${Lad.TIER[Lad.tier(rk.pt)][0]} ${rk.pt}` : voiceCount(s.id) ? '有本人語音' : '已加入'}</small></button>${h && s.id !== me().id ? `<button class="x" data-a="kick" data-v="${i}" aria-label="移除 ${esc(s.name)}">${ic('x')}</button>` : ''}</div>`; }).join('')}
   ${h && R.seats.length < G.max ? `${loc ? `<button class="st" data-a="addp"><span class="add">${ic('plus')}</span><b>加一位家人</b><small>同一台玩</small></button>` : ''}<button class="st" data-a="addbot"><span class="add">${ic('plus')}</span><b>加電腦</b><small>補位</small></button>` : ''}</div></section>
-  ${R.game === 'dr' ? `<section class="panel"><h3>選一部短劇</h3><div class="scs">${[-1, ...range(SCRIPTS.length)].map(i => { const x = SCRIPTS[i], on = (R.opt.dr ?? -1) === i; return `<button data-a="drs" data-v="${i}" aria-pressed="${on}" ${h ? '' : 'disabled'}>${x ? scene(x.eps[0].bg) + `<svg class="fo" viewBox="0 0 120 120"><use href="#np${x.foe}"/></svg>` : '<b class="qq">？</b>'}<span><b>${x ? x.title : '隨機'}</b><small>${x ? x.tag : '讓命運決定'}</small></span></button>`; }).join('')}</div></section>` : ''}
+  ${R.game === 'dr' ? `<section class="panel"><h3>選一部短劇</h3><div class="scs">${[-1, ...range(SCRIPTS.length).sort((a, b) => (SCRIPTS[b].mon === new Date().getMonth()) - (SCRIPTS[a].mon === new Date().getMonth()))].map(i => { const x = SCRIPTS[i], on = (R.opt.dr ?? -1) === i; return `<button data-a="drs" data-v="${i}" aria-pressed="${on}" ${h ? '' : 'disabled'}>${x ? scene(x.eps[0].bg) + `<svg class="fo" viewBox="0 0 120 120"><use href="#np${x.foe}"/></svg>` : '<b class="qq">？</b>'}<span><b>${x ? x.title : '隨機'}</b><small>${x ? x.tag : '讓命運決定'}</small></span></button>`; }).join('')}</div></section>` : ''}
   ${h ? `<section class="panel" style="padding-block:8px">${sw('lv', R.opt.lv, '電腦認真打', R.game === 'dr' ? '關掉後電腦放水，過關標準也變低' : '關掉會放水，適合小朋友和長輩')}${R.game === 'cc' ? sw('far', R.opt.far, '超級跳', '中間隔一樣多的空格也能跳') : ''}${R.game === 'mj' ? sw('len', R.opt.len !== false, '打一圈', '四個人都當過莊才結束；關掉就是一局定勝負') : ''}</section><button class="btn p" style="min-height:62px;font-size:21px" data-a="start">開始${G.name}</button>` : '<p class="say">等房主按開始…</p>'}</main>`;
 }
 

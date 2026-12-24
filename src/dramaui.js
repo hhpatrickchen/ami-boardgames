@@ -5,7 +5,7 @@ const DRLIM = { cast: 80e3, ep: 130e3, vote: 75e3, show: 45e3, accuse: 110e3 };
 // 一半以上的人都好了，就開始倒數，時間到幫還沒好的人交卷，不讓全家乾等
 const DRWAIT = { cast: 30e3, ep: 60e3, line: 75e3, vote: 30e3, show: 20e3, accuse: 40e3 };
 const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
-Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15]);   // 8 旁白，9～12 反派
+Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15], [.7, 1], [.78, 1.02]);   // 8 旁白，9～14 反派
 
 /* ---- 流程：交卷、收卷 ---- */
 function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !away(s.id) && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
@@ -41,7 +41,7 @@ function actor(w, mood) {
 function drSay(t, a) { if (!Snd.voxOn) return Promise.resolve(); try { speechSynthesis.cancel(); } catch { } return Snd.tts(t.replace(/[「」『』]/g, ''), a, 900 + t.length * 230, 1); }
 function dmk() {
   const box = $('#dmk'); if (!box || Math.random() < .25 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const e = document.createElement('span'); e.innerHTML = fillT(DMK[Math.random() * DMK.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
+  const e = document.createElement('span'); const own = SCRIPTS[S.R.g.sc].dmk, L0 = own && Math.random() < .5 ? own : DMK; e.innerHTML = fillT(L0[Math.random() * L0.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
 }
 async function drLine(w, raw, mood = '') {
   const id = D.id, t = fillT(raw), who = w === 'A' ? drA() : w === 'B' ? drB() : w, box = $('#act'), sub = $('#sub'); if (!box) return;
@@ -51,7 +51,7 @@ async function drLine(w, raw, mood = '') {
   const plain = sub.querySelector('p').textContent, talk = drSay(plain, who === 'n' ? 8 : who === 'V' ? 9 + SCRIPTS[S.R.g.sc].foe : S.R.seats[who].av);
   await Promise.race([Promise.all([sleep(900 + plain.length * 95), talk]), new Promise(r => D.tap = r)]); D.tap = null; if (D.id === id) await sleep(60);
 }
-async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of lines) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
+async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of DR.pick(S.R.g, lines)) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
 function drSet(bg) { D.L = D.R = null; $('#bg').innerHTML = scene(bg); $('#act').innerHTML = ''; $('#sub').className = 'sub'; $('#sub').innerHTML = ''; $('#skip').hidden = true; }
 const ov = (h, c = '') => { const o = $('#ov'); if (o) { o.className = 'ov ' + c; o.innerHTML = h; $('#stg').classList.toggle('cov', !!h); $('#stg').classList.toggle('min', h.includes('class="mg"')); } };
 

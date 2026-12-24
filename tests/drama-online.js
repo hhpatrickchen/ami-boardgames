@@ -5,7 +5,7 @@ const h=await mk('爸爸',4),j=await mk('奶奶',6),k=await mk('小寶',1);await
 await h.waitForTimeout(500);await h.click('[data-a=game][data-v=dr]');await h.click('[data-a=addbot]');for(const p of [h,j,k])await auto(p);
 const st=p=>p.evaluate(()=>JSON.stringify([S.R.g.sc,S.R.g.ep,S.R.g.ph,S.R.g.pt,S.R.g.res.map(r=>r.ok),S.R.g.caught,S.R.g.end]));
 const until=async(p,f,ms=90000)=>p.waitForFunction(f,null,{timeout:ms,polling:100});
-for(let i=0;i<4;i++){await h.click(`[data-a=drs][data-v="${i}"]`);const t=Date.now();await h.click('[data-a=start]');if(i===1){await until(j,()=>S.R.g?.ph==='vote');await j.waitForTimeout(60)}
+for(let i=0;i<5;i++){await h.click(`[data-a=drs][data-v="${i}"]`);const t=Date.now();await h.click('[data-a=start]');if(i===1){await until(j,()=>S.R.g?.ph==='vote');await j.waitForTimeout(60)}
  await until(h,()=>S.R.g?.over);await j.waitForTimeout(600);const a=await st(h),x=await st(j),y=await st(k);console.log('第',i+1,'部 同步',a===x&&x===y,((Date.now()-t)/1000).toFixed(0)+'s',a);await h.waitForSelector('[data-a=end]',{timeout:20000});if(i===0)await j.screenshot({path:'f1.png'});await h.click('[data-a=end]');await h.waitForTimeout(400);if(i===0)await h.screenshot({path:'f2.png'});await h.click('[data-a=tolobby]');await h.waitForTimeout(400)}
 console.log('天梯記錄',await j.evaluate(()=>S.rec.filter(r=>r.g==='dr').length),'戲精王',await j.evaluate(()=>Lad.board(S.rec,'dr',Lad.season(Date.now())).map(e=>e.name+e.pt).join()));
 // 房主中途離開 → 別人接手
