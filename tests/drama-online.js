@@ -1,0 +1,22 @@
+const L=require('./lib');(async()=>{const s=await L.serve(),B=await L.broker(),b=await L.browser();
+const mk=async(n,a)=>{const p=await L.page(b);await p.goto('http://localhost:8099/');await p.evaluate(([n,a])=>{S.profs[0].name=n;S.profs[0].av=a;saveProfs();disk.set('fam',TESTFAM);Snd.voxOn=Snd.sfxOn=false;vHome();for(const k of ['slap','cash','find','sign','flip','safe','rage','echo'])MG[k]=async()=>{await sleep(200+Math.random()*500);return 40+Math.random()*60}},[n,a]);return p};
+const auto=p=>p.evaluate(()=>{window.LOGX=[];window.AU=setInterval(()=>{if(window.PAUSE)return;if(D.mode==='story'){D.skip=true;D.tap?.()}const q=document.querySelector('#ov');if(!q)return;const sk=q.querySelector('#dsk[aria-pressed=false]');if(sk&&Math.random()<.02)sk.click();const go=q.querySelector('[data-a=drgo]');if(go)return go.click();const s=q.querySelector('.sug button');if(s&&!q.querySelector('#dtx').value)s.click();const v=q.querySelector('.ln:not(.sug) button,.sus button');if(v)return v.click();const k=q.querySelector('#dok');if(k)k.click()},120)});
+const h=await mk('爸爸',4),j=await mk('奶奶',6),k=await mk('小寶',1);await h.click('[data-a=host]');await h.waitForSelector('.code');const code=await h.textContent('.code');for(const p of [j,k]){await p.click('[data-a=join]');await p.fill('#jcode',code);await p.click('#jok');await p.waitForFunction(()=>S.R)}
+await h.waitForTimeout(500);await h.click('[data-a=game][data-v=dr]');await h.click('[data-a=addbot]');for(const p of [h,j,k])await auto(p);
+const st=p=>p.evaluate(()=>JSON.stringify([S.R.g.sc,S.R.g.ep,S.R.g.ph,S.R.g.pt,S.R.g.res.map(r=>r.ok),S.R.g.caught,S.R.g.end]));
+const until=async(p,f,ms=90000)=>p.waitForFunction(f,null,{timeout:ms,polling:100});
+for(let i=0;i<4;i++){await h.click(`[data-a=drs][data-v="${i}"]`);const t=Date.now();await h.click('[data-a=start]');if(i===1){await until(j,()=>S.R.g?.ph==='vote');await j.waitForTimeout(60)}
+ await until(h,()=>S.R.g?.over);await j.waitForTimeout(600);const a=await st(h),x=await st(j),y=await st(k);console.log('第',i+1,'部 同步',a===x&&x===y,((Date.now()-t)/1000).toFixed(0)+'s',a);await h.waitForSelector('[data-a=end]',{timeout:20000});if(i===0)await j.screenshot({path:'f1.png'});await h.click('[data-a=end]');await h.waitForTimeout(400);if(i===0)await h.screenshot({path:'f2.png'});await h.click('[data-a=tolobby]');await h.waitForTimeout(400)}
+console.log('天梯記錄',await j.evaluate(()=>S.rec.filter(r=>r.g==='dr').length),'戲精王',await j.evaluate(()=>Lad.board(S.rec,'dr',Lad.season(Date.now())).map(e=>e.name+e.pt).join()));
+// 房主中途離開 → 別人接手
+await h.click('[data-a=start]');await until(j,()=>S.R.g?.ph==='ep'&&S.R.g.ep===1);await h.evaluate(()=>{clearInterval(AU);leave()});await until(j,()=>S.R.g?.ep>=3,60000);console.log('房主離開後繼續演到第',await j.evaluate(()=>S.R.g.ep+1),'集，同步',await st(j)===await st(k)||'(進行中)');
+// 房主回來
+await h.click('[data-a=join]');await h.fill('#jcode',code);await h.click('#jok');await h.waitForFunction(()=>S.R);await auto(h);await until(j,()=>S.R.g?.over);await j.waitForTimeout(500);console.log('房主回來後結束，同步',await st(h)===await st(j));
+await j.waitForTimeout(3500);await h.waitForSelector('[data-a=end]',{timeout:20000});await h.click('[data-a=end]');await h.waitForTimeout(300);await h.click('[data-a=tolobby]');await h.waitForTimeout(500);
+// 有人發呆 → 逾時
+for(const p of [h,j,k])await p.evaluate(()=>{DRLIM.ep=6000;DRLIM.cast=5000});await k.evaluate(()=>{window.PAUSE=1});await h.click('[data-a=start]');await until(j,()=>S.R.g?.ep>=1,60000);console.log('有人發呆仍前進：第',await j.evaluate(()=>S.R.g.ep+1),'集，發呆者分數',await j.evaluate(()=>S.R.g.res[0].s[S.R.seats.findIndex(s=>s.name==='小寶')]));await k.evaluate(()=>{window.PAUSE=0});
+// 牌局中第四人觀戰
+const w=await mk('阿姨',3);await w.click('[data-a=join]');await w.fill('#jcode',code);await w.click('#jok');await w.waitForFunction(()=>S.R);await w.waitForTimeout(600);await w.evaluate(()=>{D.skip=true;D.tap?.()});await w.waitForTimeout(500);await w.screenshot({path:'f3.png'});
+// 同一台輪流
+const l=await mk('媽媽',3);await l.evaluate(()=>{S.profs.push({id:'kid1',name:'妹妹',av:0});S.game='dr';local('hot')});await l.click('[data-a=drs][data-v="3"]');await l.click('[data-a=start]');await l.evaluate(()=>{});await until(l,()=>!!document.querySelector('[data-a=drgo]'),15000);await l.screenshot({path:'f4.png'});await auto(l);await until(l,()=>S.R.g.over);console.log('同機輪流 完成',await l.evaluate(()=>S.R.seats.map((s,i)=>s.name+S.R.g.pt[i]).join()));
+console.log('errs',[h,j,k,w,l].flatMap(x=>x.errs));await b.close();process.exit()})().catch(e=>{console.log(e);process.exit(1)})

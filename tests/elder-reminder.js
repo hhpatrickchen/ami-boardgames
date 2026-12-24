@@ -1,0 +1,11 @@
+const L=require('./lib');(async()=>{const s=await L.serve(),b=await L.browser();const p=await L.page(b);await p.goto('http://localhost:8099/');
+await p.evaluate(()=>{S.profs[0].name='奶奶';S.profs[0].av=6;Snd.voxOn=false;A.big();closeDlg()});
+const run=async(g,f)=>{await p.evaluate(([g,f])=>{if(S.net)leave();S.game=g;local('solo');startGame();const R=clone(S.R);R.g=(0,eval)('('+f+')')();commit(R);window.LOG=[];new MutationObserver(()=>{if($('#cut .yt'))LOG.push(performance.now()|0)}).observe($('#cut'),{childList:true});window.T0=performance.now()|0},[g,f.toString()])};
+await run('rk',()=>{let g=RK.init(3);while(!(g.turn===0&&g.open[0])&&!g.over)g=RK.act(g,g.turn,RK.ai(g,g.turn,1));g.fx=null;return g});await p.waitForTimeout(950);await p.screenshot({path:'c1.png'});console.log('提醒出現(ms)',await p.evaluate(()=>LOG[0]-T0));
+await p.waitForTimeout(27000);console.log('25秒後再提醒',await p.evaluate(()=>LOG.map(x=>x-T0).join()));
+await run('cc',()=>{let g=CC.init(3,{});while(g.n<24||g.turn!==0)g=CC.act(g,g.turn,CC.ai(g,g.turn,1));g.fx=null;return g});await p.waitForTimeout(3000);await p.screenshot({path:'c2.png'});
+console.log('發亮棋子正確',await p.evaluate(()=>{const g=S.R.g,t=[...tips()];return t.length>0&&t.every(c=>g.p[0].includes(c)&&CC.moves(g,0,c).size)}));
+await run('b2',()=>{let g;do{g=B2.init();for(let i=0;i<9&&!g.over;i++)g=B2.act(g,g.turn,B2.ai(g,g.turn,1))}while(g.turn!==0||!g.top||B2.plays(g.hands[0]).some(c=>B2.legal(g,0,c)));g.fx=null;return g});await p.waitForTimeout(3000);console.log('壓不過時',await p.textContent('.say'));
+const q=await L.page(b,{viewport:{width:360,height:640}});await q.goto('http://localhost:8099/');await q.evaluate(()=>{S.profs[0].name='a';Snd.voxOn=false;A.big();closeDlg();S.game='b2';local('solo');startGame();let g;do{g=B2.init();for(let i=0;i<3;i++)g=B2.act(g,g.turn,B2.ai(g,g.turn,1))}while(g.turn!==0||g.hands[0].length<13||!g.top);const R=clone(S.R);R.g=g;commit(R)});await q.waitForTimeout(3200);await q.screenshot({path:'c3.png'});
+await q.evaluate(()=>{leave()});await q.click('[data-a=sound]');await q.screenshot({path:'c4.png'});await q.click('[data-a=close]');await q.click('[data-a=install]');await q.screenshot({path:'c5.png'});
+console.log('errs',[...p.errs,...q.errs]);await b.close();process.exit()})().catch(e=>{console.log(e);process.exit(1)})

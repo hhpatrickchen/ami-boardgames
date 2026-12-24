@@ -1,0 +1,51 @@
+# 阿米桌遊社
+
+跟家人一起玩的網頁桌遊：跳棋、拉密、大老二，還有全家一起演短劇的「狗血劇場」。
+
+**開始玩：https://hhpatrickchen.github.io/ami-boardgames/**
+
+一個人開房，把邀請連結傳給家人，點進來就能玩。也可以同一台手機輪流玩，或跟電腦練習。
+
+## 檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `index.html` | 上線的網頁，由 `build.js` 產生，**不要直接改** |
+| `src/head.html` | 樣式和頁首 |
+| `src/engine.js` | 跳棋、拉密、大老二的規則和電腦對手 |
+| `src/drama.js` | 狗血劇場的劇本、角色和規則 |
+| `src/dramaui.js` | 狗血劇場的演出畫面和八種小關卡 |
+| `src/ladder.js` | 天梯計分 |
+| `src/art.js`、`src/scenes.js` | 角色和場景圖 |
+| `src/voice.js` | 家人語音、口頭禪、照片；中繼站網址也在這裡 |
+| `src/net.js` | 連線和加密 |
+| `src/app.js` | 主畫面、房間和牌桌 |
+| `tests/` | 自動測試 |
+
+## 修改和上線
+
+需要 Node.js。改完 `src/` 後執行：
+
+```
+node build.js
+```
+
+把變更（包含 `index.html`）推到 `main`，GitHub Pages 會自動更新。
+
+## 測試
+
+```
+npm install
+npx playwright install chromium
+npm test                       # 建置後跑全部，約 25 分鐘
+node tests/run.js drama        # 只跑檔名有 drama 的
+```
+
+- 已經有 Chrome 的話，可以設定環境變數 `CHROME` 指向它，不用另外下載 Chromium。
+- `six-phones` 模擬六支手機在不同網路下連線，需要先安裝 [mosquitto](https://mosquitto.org/)。
+- 測試用的照片和錄音都是程式產生的，不是真人。
+
+## 連線和隱私
+
+- 沒有自己的伺服器。訊息經過公開的 MQTT 中繼站（EMQX、HiveMQ），送出前先用「家庭密碼＋房號」加密。
+- 家庭密碼、錄音和照片只存在玩家的裝置裡，並加密傳給同房的人，不在這個 repo 裡。

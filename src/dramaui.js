@@ -1,0 +1,201 @@
+/* ===== 狗血劇場：演出、小關卡、連線流程 =====
+   每支手機各自看戲、各自玩小關卡，只把結果交出去（kind 'a'）；房主收齊後算下一步，再把新狀態傳給大家 */
+const D = { id: 0, key: '', mode: '' };
+const DRLIM = { cast: 80e3, ep: 130e3, vote: 75e3, show: 45e3, accuse: 110e3 };
+const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
+Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15]);   // 8 旁白，9～12 反派
+
+/* ---- 流程：交卷、收卷 ---- */
+function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !S.P[s.id]?.left && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
+function drCommit(g) { const N = { ...clone(S.R), g }; if (g.over) N.seats.forEach((s, i) => N.sc[s.id] = (N.sc[s.id] || 0) + g.pts[i]); commit(N); }
+function drTick() {
+  clearTimeout(S.drT); const R = S.R, g = R?.g; if (g?.t !== 'dr' || g.over || R.status !== 'play' || !drBoss()) return;
+  const k = drKey(), el = Date.now() - g.at, late = !S.net.local && (el > DRLIM[g.ph] || Object.values(S.A).some(a => a.k === k && a.skip));
+  const sub = g.sub.map((x, i) => { if (x || isBot(R.seats[i])) return x; const a = S.A[R.seats[i].id]; return a?.k === k ? { s: a.s ?? null, k: !!a.u, x: a.x ?? null, v: a.v ?? null, ok: 1 } : late ? DR.auto(g, i, R.opt.lv, true) : null; });
+  if (R.seats.every((s, i) => isBot(s) || sub[i]) || el > 2500) R.seats.forEach((s, i) => { if (isBot(s) && !sub[i]) sub[i] = DR.auto(g, i, R.opt.lv); });
+  if (sub.every(Boolean)) return drCommit(DR.step({ ...clone(g), sub }, R.seats, R.opt.lv));
+  if (sub.some((x, i) => x && !g.sub[i])) return drCommit({ ...clone(g), sub, n: g.n + 1 });
+  S.drT = setTimeout(drTick, el < 2600 ? 2600 - el : 2000);
+}
+function drSend(i, v) { const s = S.R.seats[i], o = { k: drKey(), ...v }; S.A[s.id] = o; if (!S.net.local) S.net.put('a', s.id, o); drTick(); if (D.mode !== 'wait' && S.R.g && !S.R.g.over && drKey() === o.k) drTurns(); }
+function drStop() { D.id++; D.mode = ''; D.key = ''; clearTimeout(D.t); clearInterval(D.iv); D.tap = null; try { speechSynthesis.cancel(); } catch { } }
+
+/* ---- 演出 ---- */
+const drN = i => esc(S.R.seats[i]?.name || ''), drA = () => S.R.g.lead[S.R.g.ep % S.R.seats.length], drB = () => S.R.g.lead[(S.R.g.ep + 1) % S.R.seats.length];
+const fillT = (t, x = {}) => t.replace(/\{(\w+)\}/g, (_, k) => ({ A: drN(drA()), B: drN(drB()), Aj: PERSONA[S.R.seats[drA()].av].job, M: drN(S.R.g.mole), ...x })[k] ?? '');
+function actor(w, mood) {
+  if (w === 'V') return `<svg viewBox="0 0 120 120"><use href="#np${SCRIPTS[S.R.g.sc].foe}${mood === 's' ? 's' : ''}"/></svg>`;
+  const s = S.R.seats[w], f = s.ai ? '' : photo(s, mood ? 'x' : 'f'), c = CAST[s.av]; if (!f) return `<svg viewBox="0 0 120 120"><use href="#av${s.av}${mood}"/></svg>`;
+  return `<svg viewBox="0 0 120 120"><path d="M12 124C13 104 38 96 60 96C82 96 107 104 108 124Z" fill="${c.cloth}" stroke="${LINE}" stroke-width="2.600"/><path d="M44 97L60 116L76 97Z" fill="${c.trim}" stroke="${LINE}" stroke-width="2.200"/><ellipse cx="60" cy="54" rx="43" ry="51" fill="#fff" stroke="${LINE}" stroke-width="2.800"/><clipPath id="oc${w}"><ellipse cx="60" cy="54" rx="39" ry="47"/></clipPath><image href="data:image/jpeg;base64,${f}" x="13" y="7" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc${w})"/></svg>`;
+}
+function drSay(t, a) { if (!Snd.voxOn) return Promise.resolve(); try { speechSynthesis.cancel(); } catch { } return Snd.tts(t.replace(/[「」『』]/g, ''), a, 900 + t.length * 230, 1); }
+function dmk() {
+  const box = $('#dmk'); if (!box || Math.random() < .25 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const e = document.createElement('span'); e.innerHTML = fillT(DMK[Math.random() * DMK.length | 0]); const now = Date.now(), L = D.lane ??= [0, 0, 0, 0, 0], free = shuffle(range(5).filter(i => now - L[i] > 4200)); if (!free.length) return; L[free[0]] = now; e.style.top = 4 + free[0] * 19 + '%'; e.style.animationDuration = '6.500s'; box.append(e); setTimeout(() => e.remove(), 8200);
+}
+async function drLine(w, raw, mood = '') {
+  const id = D.id, t = fillT(raw), who = w === 'A' ? drA() : w === 'B' ? drB() : w, box = $('#act'), sub = $('#sub'); if (!box) return;
+  if (who !== 'n') { if (who === 'V') D.R = 'V'; else if (D.R != null && D.R !== 'V' && D.L !== who) D.R = who; else if (D.L == null || D.R === 'V' || D.L === who) D.L = who; else D.R = who; }
+  box.innerHTML = [['l', D.L], ['r', D.R]].map(([c, x]) => x == null ? '' : `<div class="actor ${c} ${x === who ? 'on' : ''}">${actor(x, x === who ? mood : '')}</div>`).join('');
+  sub.className = 'sub' + (who === 'n' ? ' nar' : who === 'V' ? ' foe' : ''); sub.innerHTML = (who === 'n' ? '' : `<b>${who === 'V' ? FOES[SCRIPTS[S.R.g.sc].foe].name : drN(who)}</b>`) + `<p>${t}</p>`; dmk();
+  const plain = sub.querySelector('p').textContent, talk = drSay(plain, who === 'n' ? 8 : who === 'V' ? 9 + SCRIPTS[S.R.g.sc].foe : S.R.seats[who].av);
+  await Promise.race([Promise.all([sleep(900 + plain.length * 95), talk]), new Promise(r => D.tap = r)]); D.tap = null; if (D.id === id) await sleep(60);
+}
+async function drStory(lines, mood) { const id = D.id; D.mode = 'story'; D.skip = false; ov(''); $('#skip').hidden = false; for (const [w, t] of lines) { if (D.id !== id) return false; if (D.skip) break; await drLine(w, t, w === 'V' ? mood === 'h' ? 's' : '' : mood || ''); } if (D.id !== id) return false; $('#skip').hidden = true; return true; }
+function drSet(bg) { D.L = D.R = null; $('#bg').innerHTML = scene(bg); $('#act').innerHTML = ''; $('#sub').className = 'sub'; $('#sub').innerHTML = ''; $('#skip').hidden = true; }
+const ov = (h, c = '') => { const o = $('#ov'); if (o) { o.className = 'ov ' + c; o.innerHTML = h; $('#stg').classList.toggle('cov', !!h); $('#stg').classList.toggle('min', h.includes('class="mg"')); } };
+
+/* ---- 主畫面 ---- */
+function vDrama(fresh) {
+  const R = S.R, g = R.g, key = R.code + '|' + R.round + '|dr', sc = SCRIPTS[g.sc];
+  if (fresh || S.skel !== key || !$('#stg')) {
+    S.skel = key; drStop(); app.innerHTML = `<main class="play dram"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${sc.title}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div>
+    <div class="stg" id="stg"><div id="bg"></div><div id="act"></div><div id="dmk" aria-hidden="true"></div><div class="ept" id="ept"></div><button class="skip" id="skip" data-a="drskip" hidden>跳過劇情</button><div class="sub" id="sub"></div><div class="ov" id="ov"></div></div></main>`;
+    $('#stg').onclick = e => { if (!e.target.closest('button,input,#ov > *')) D.tap?.(); };
+  }
+  strip(); const k = drKey(); if (D.key !== k) { drStop(); D.key = k; drEnter(); } else if (D.mode === 'wait') drTurns();
+}
+async function drEnter() {
+  const R = S.R, g = R.g, sc = SCRIPTS[g.sc], ep = sc.eps[g.ep], id = D.id, old = !S.net.local && Date.now() - g.at > 3e4, say = (h) => D.id === id && h();
+  $('#ept').innerHTML = g.ph === 'cast' ? '' : g.ph === 'accuse' || g.ph === 'end' ? `大結局<b>${g.ph === 'end' ? '真相大白' : '誰是內鬼？'}</b>` : `第 ${g.ep + 1} 集<b>${ep.t}</b>`;
+  if (g.ph === 'cast') {
+    drSet(sc.eps[0].bg); D.mode = 'story'; ov(`<div class="poster"><small>${sc.tag}</small><h1>${sc.title}</h1><p>${sc.log}</p><div class="who">${R.seats.map(s => pav(s)).join('')}</div><span>領銜主演　${R.seats.map(s => esc(s.name)).join('、')}</span></div>`, 'full'); Snd.fx('cut');
+    await Promise.race([Promise.all([sleep(3600), drSay(sc.title + '。' + sc.log, 8)]), new Promise(r => D.tap = r)]); return say(drTurns);
+  }
+  if (g.ph === 'ep') { drSet(ep.bg); if (!old && !await drStory(ep.a)) return; return say(drTurns); }
+  if (g.ph === 'vote') { if (!$('#bg').innerHTML) drSet(ep.bg); return drTurns(); }
+  if (g.ph === 'show') {
+    const r = g.res[g.ep], w = r.win, s = R.seats[w], P = PERSONA[s.av]; if (!$('#bg').innerHTML) drSet(ep.bg); D.L = D.R = null;
+    if (!old) {
+      if (ep.g === 'line') { const top = g.votes.indexOf(Math.max(...g.votes)); if (!await drStory([['n', '全場最高票的神台詞是……'], [top, g.txt[top].replace(/[<>&]/g, '')]], 'h')) return; }
+      if (!await drStory(r.ok ? ep.w : ep.l, r.ok ? 'h' : 's')) return; const first = g.shown[w] <= 1;
+      if (!await drStory([['n', (first ? P.rv : AGAIN[g.ep % AGAIN.length]).replaceAll('{N}', drN(w))]])) return;
+      cutin(s, first ? P.real + '！' : '又是我！', 'h'); if (quip(s.id, 'cx')) Snd.say(s, ['cx']); else drSay(first ? P.real : '又是我', s.av); await sleep(photo(s, 'x') && !s.ai ? 2000 : 1600);
+    }
+    return say(drTurns);
+  }
+  if (g.ph === 'accuse') { drSet('night'); if (!old && !await drStory(sc.acc)) return; return say(drTurns); }
+  if (g.ph === 'end') {
+    drSet(sc.eps[4].bg); const t = g.votes.indexOf(Math.max(...g.votes));
+    if (!await drStory([['n', `投票結果，最多人懷疑的是……${drN(t)}！`], ['n', g.caught ? '這一次，大家沒有看錯。' : '可惜，大家都被騙了。真正的內鬼是……']])) return;
+    cutin(R.seats[g.mole], '內鬼是我！', g.caught ? 's' : 'h'); drSay('內鬼是我', R.seats[g.mole].av); await sleep(1900); if (D.id !== id) return;
+    if (!await drStory(sc.end[g.end], g.end === 'bad' ? 's' : 'h')) return; D.mode = 'fin'; const n = g.res.filter(r => r.ok).length; Snd.fx('win');
+    ov(`<div class="dc"><small>全劇終</small><h2>${{ best: '爽文大結局', mid: '意猶未盡的結局', bad: '虐心結局，等續集' }[g.end]}</h2><p>五集裡全家過了 ${n} 集，內鬼${g.caught ? '被抓到了' : '成功逃走'}。</p><div class="mole">${pav(R.seats[g.mole], g.caught ? 's' : 'h')}<b>內鬼：${drN(g.mole)}</b></div><button class="btn p" data-a="end">看誰是本季戲精</button></div>`);
+  }
+}
+/* ---- 輪到誰操作 ---- */
+function drTurns() {
+  const R = S.R, g = R.g, loc = S.net.local, id = D.id; if (g.t !== 'dr' || g.over) return; const hs = range(R.seats.length).filter(i => !R.seats[i].ai);
+  if (loc && g.ph === 'show') return drResult(hs, true);
+  const todo = i => i >= 0 && !g.sub[i] && S.A[R.seats[i].id]?.k !== drKey(), i = loc ? hs.find(todo) ?? -1 : mySeat(); if (!todo(i)) return drWait();
+  if (loc && hs.length > 1) { D.mode = 'pass'; const s = R.seats[i]; return ov(`<div class="dc"><div class="big">${pav(s, 'h')}</div><h2>換 ${esc(s.name)}</h2><p>把手機交給 ${esc(s.name)}，其他人先別偷看</p><button class="btn p" data-a="drgo" data-v="${i}">我是 ${esc(s.name)}</button></div>`); }
+  drAct(i);
+}
+function drWait() {
+  const R = S.R, g = R.g, left = R.seats.filter((s, i) => !g.sub[i] && !isBot(s) && S.A[s.id]?.k !== drKey()); D.mode = 'wait'; clearInterval(D.iv);
+  ov(`<div class="dc"><h2>${mySeat() < 0 ? '觀戰中' : '交出去了！'}</h2><p>${left.length ? '等 ' + left.map(s => esc(s.name)).join('、') + (g.ph === 'ep' ? ' 拍完這一場' : ' 決定') : '馬上揭曉…'}</p><div class="who">${R.seats.map((s, i) => `<span class="${g.sub[i] ? 'ok' : ''}">${pav(s)}</span>`).join('')}</div><button class="btn s" id="drno" data-a="drnowait" hidden>不等了，直接繼續</button></div>`);
+  const t0 = Date.now(); D.iv = setInterval(() => { const a = S.A[me().id]; if (!S.net || S.net.local || D.mode !== 'wait') return; if (Date.now() - t0 > 25e3 && $('#drno') && left.length && mySeat() >= 0) $('#drno').hidden = false; const i = mySeat(); if (i >= 0 && a?.k === drKey() && !S.R.g.sub[i]) S.net.put('a', me().id, a); }, 5000);
+}
+const secret = i => S.R.g.mole === i ? '你是<b>內鬼</b>：全家失敗你就多拿 45 個讚，別被發現！' : '你是<b>自己人</b>：一起過關，順便找出內鬼。';
+function drAct(i) {
+  const R = S.R, g = R.g, s = R.seats[i], P = PERSONA[s.av], ep = DR.epOf(g), id = D.id; D.mode = 'act'; const done = v => D.id === id && drSend(i, v);
+  if (g.ph === 'cast') { ov(`<div class="dc role ${g.mole === i ? 'bad' : ''}"><small>${esc(s.name)} 的角色</small><div class="big">${pav(s)}</div><h2>表面上是${P.job}</h2><p class="hid">其實是<b>${P.real}</b></p><p>絕招「${P.sk}」<br>${P.sd}，整部戲只能用一次。</p><p class="sec">${secret(i)}</p><button class="btn p" id="dok">記住了，開拍！</button></div>`); return $('#dok').onclick = () => done({ ok: 1 }); }
+  if (g.ph === 'ep') {
+    const can = g.used[i] < 0; let use = false;
+    ov(`<div class="dc"><small>全家任務</small><h2>${ep.m}</h2><p>${ep.good ? `左右拖曳去接「${ep.good}」，閃開「${ep.bad}」。` : HOW[ep.g]}</p>${can ? `<button class="skl" id="dsk" aria-pressed="false"><b>發動絕招：${P.sk}</b><span>${P.sd}</span></button>` : '<p class="mut">絕招已經用掉了</p>'}<p class="sec">${secret(i)}</p><button class="btn p" id="dok">${ep.g === 'line' ? '寫台詞' : '開拍！'}</button></div>`);
+    if (can) $('#dsk').onclick = e => { use = !use; e.currentTarget.setAttribute('aria-pressed', use); Snd.fx(use ? 'cut' : 'tap'); };
+    return $('#dok').onclick = async () => {
+      if (ep.g === 'line') return drWrite(i, use, done); D.mode = 'mini'; ov('<div class="mg"><div class="tb"><i></i></div><div class="hud"></div><div class="mf"></div></div>', 'full'); const mf = $('.mf');
+      for (const n of [3, 2, 1]) { mf.innerHTML = `<b class="cd">${n}</b>`; Snd.fx('tap'); await sleep(620); if (D.id !== id) return; } mf.innerHTML = '';
+      const sco = lim100(await MG[ep.g](mf, { ep, i, big: S.big, id, foe: SCRIPTS[g.sc].foe })); if (D.id !== id) return; Snd.fx(sco >= 60 ? 'win' : 'place');
+      ov(`<div class="dc"><small>這一場</small><div class="sco">${sco}</div><p>${sco >= 85 ? '影帝影后等級！' : sco >= 60 ? '導演說：很好，再來一條！' : sco >= 35 ? '觀眾：有誠意。' : '導演默默轉過頭……'}</p></div>`); await sleep(1300); done({ s: sco, u: use });
+    };
+  }
+  if (g.ph === 'vote') { ov(`<div class="dc"><small>${esc(ep.q)}</small><h2>哪一句最狗血？</h2><div class="ln">${shuffle(range(R.seats.length).filter(k => k !== i)).map(k => `<button data-v="${k}">「${esc(g.txt[k])}」</button>`).join('')}</div><p class="mut">不能投自己，也看不到是誰寫的。</p></div>`); return $('.ln').onclick = e => { const b = e.target.closest('[data-v]'); if (b) done({ v: +b.dataset.v }); }; }
+  if (g.ph === 'show') return drResult([i]);
+  if (g.ph === 'accuse') { ov(`<div class="dc"><h2>指出內鬼！</h2><p>五集裡，誰最可疑？猜對多 40 個讚。</p><div class="sus">${range(R.seats.length).filter(k => k !== i).map(k => `<button data-v="${k}">${pav(R.seats[k])}<b>${drN(k)}</b><span class="brs" role="img" aria-label="五集分數 ${g.res.map(r => r.s[k]).join('、')}">${g.res.map(r => `<i${r.s[k] < 40 ? ' class="lo"' : ''} style="height:${Math.max(8, r.s[k])}%"></i>`).join('')}</span></button>`).join('')}</div><p class="mut">長條是五集的關卡分數，越矮越可疑。</p></div>`); $('.sus').onclick = e => { const b = e.target.closest('[data-v]'); if (b) done({ v: +b.dataset.v }); }; }
+}
+function drWrite(i, use, done) {
+  const ep = DR.epOf(S.R.g); D.mode = 'mini'; ov(`<div class="dc"><small>${esc(S.R.seats[i].name)} 的神台詞</small><h2>「${ep.q}」</h2><input class="field" id="dtx" maxlength="24" placeholder="自己寫，或點下面的" autocomplete="off"><div class="ln sug">${shuffle([...ep.sug]).slice(0, 3).map(x => `<button>${x}</button>`).join('')}</div><button class="btn p" id="dok">就這句！</button></div>`);
+  $('.sug').onclick = e => { const b = e.target.closest('button'); if (b) $('#dtx').value = b.textContent; }; const go = () => { const x = clean($('#dtx').value.trim()).slice(0, 24); if (!x) return toast('先寫一句，或點一句現成的'); done({ x, u: use }); };
+  $('#dok').onclick = go; $('#dtx').onkeydown = e => e.key === 'Enter' && !e.isComposing && go();
+}
+function drResult(ids) {
+  const R = S.R, g = R.g, r = g.res[g.ep], i = ids[0], pk = ids.length === 1 || !S.net.local ? g.peek[i] : null; D.mode = 'act';
+  ov(`<div class="dc rs"><h2 class="${r.ok ? 'gd' : 'bd2'}">${r.ok ? '全家反擊成功！' : '反派得逞了…'}</h2><div class="fam"><i style="width:${r.avg}%"></i><u style="left:${r.goal}%"></u></div><p class="mut">全家平均 ${r.avg} 分，過關標準 ${r.goal} 分</p><div class="rl">${range(R.seats.length).sort((a, b) => g.pt[b] - g.pt[a]).map(k => `<div class="${k === r.win ? 'top' : ''}">${pav(R.seats[k], k === r.win ? 'h' : '')}<span><b class="nm">${drN(k)}</b>${r.sk.includes(k) ? `<small>${PERSONA[R.seats[k].av].sk}</small>` : k === r.win ? '<small>本集 MVP</small>' : ''}</span><em>+${r.add[k]}<small>${g.pt[k]} 萬讚</small></em></div>`).join('')}</div>${pk ? `<p class="sec">貓眼看穿：${drN(pk.who)} ${pk.bad ? '是<b>內鬼</b>！' : '是自己人。'}（只有你看得到）</p>` : ''}<button class="btn p" id="dok">${g.ep < 4 ? '看下一集' : '揪出內鬼'}</button></div>`);
+  const id = D.id; $('#dok').onclick = () => { if (D.id !== id) return; if (S.net.local) { ids.forEach(k => S.A[R.seats[k].id] = { k: drKey(), ok: 1 }); drTick(); } else drSend(i, { ok: 1 }); };
+}
+const lim100 = x => Math.max(0, Math.min(100, Math.round(x || 0)));
+
+/* ---- 小關卡：每個都回傳 0～100 分 ---- */
+const MG = {
+  run(sec, o, tick) { return new Promise(ok => { const t0 = performance.now(), bar = $('.tb i'); let last = t0; const f = t => { if (D.id !== o.id) return; const p = (t - t0) / 1000; if (bar) bar.style.width = Math.max(0, 100 - p / sec * 100) + '%'; if (tick?.(p, Math.min(.05, (t - last) / 1000)) === false || p >= sec) return ok(p); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); }); },
+  hud(t) { const h = $('.hud'); if (h) h.textContent = t; },
+  pop(el, t, c = '') { const b = document.createElement('b'); b.className = 'pw ' + c; b.textContent = t; el.append(b); setTimeout(() => b.remove(), 600); },
+  // 打臉：3×3 冒出壞人
+  async slap(f, o) {
+    f.innerHTML = `<div class="holes">${range(9).map(() => '<button><span></span></button>').join('')}</div>`; const B = [...f.querySelectorAll('button')], up = Array(9).fill(null), life = o.big ? 1.45 : .92, gap = o.big ? .85 : .52; let next = .1, all = 0, hit = 0, bad = 0;
+    const pals = shuffle(range(8)), down = k => { up[k] = null; B[k].className = ''; };
+    B.forEach((b, k) => b.onpointerdown = e => { e.preventDefault(); const u = up[k]; if (!u || u.d) return; u.d = 1; u.t += .28; if (u.foe) { hit++; b.classList.add('hit'); b.firstChild.innerHTML = nav(4, 's'); MG.pop(b, '啪！'); Snd.tone(180, 0, .12, 'square', .1); } else { bad++; MG.pop(b, '誤傷！', 'x'); Snd.fx('bad'); } MG.hud(`打中 ${hit}`); });
+    await MG.run(14, o, p => { up.forEach((u, k) => { if (u && p > u.t) down(k); }); if (p > next && p < 13.2) { next = p + gap * (.8 + Math.random() * .4); const k = shuffle(range(9).filter(x => !up[x]))[0]; if (k != null) { const foe = Math.random() < .76; if (foe) all++; up[k] = { foe, t: p + life }; B[k].firstChild.innerHTML = foe ? nav(4) : av(pals[k % 8]); B[k].className = 'up' + (foe ? '' : ' pal'); } } });
+    return (hit - bad * 2) / Math.max(1, all * (o.big ? .88 : .96)) * 100;
+  },
+  // 接東西
+  async cash(f, o) {
+    f.innerHTML = `<div class="fld"><div class="bsk">${pav(S.R.seats[o.i], 'h')}</div></div>`; const F = f.firstChild, K = F.firstChild; let x = .5, next = .2, good = 0, got = 0, bad = 0; const it = [], mv = e => { const r = F.getBoundingClientRect(); x = Math.max(.08, Math.min(.92, (e.clientX - r.left) / r.width)); }; F.onpointerdown = F.onpointermove = mv;
+    await MG.run(15, o, (p, dt) => {
+      const W = F.clientWidth, H = F.clientHeight; K.style.transform = `translate(${x * W - K.offsetWidth / 2}px,0)`;
+      if (p > next && p < 13) { next = p + (o.big ? .62 : .42) * (.7 + Math.random() * .6); const g = Math.random() < .7, e = document.createElement('i'); e.className = 'it ' + (g ? 'g' : 'b'); e.textContent = g ? o.ep.good : o.ep.bad; F.append(e); if (g) good++; it.push({ e, g, x: .1 + Math.random() * .8, y: -.08, v: (o.big ? .34 : .46) + Math.random() * .2, s: Math.random() * 6 }); }
+      for (let k = it.length - 1; k >= 0; k--) { const q = it[k]; q.y += q.v * dt; const X = q.x + Math.sin(p * 2 + q.s) * .04; q.e.style.transform = `translate(${X * W - q.e.offsetWidth / 2}px,${q.y * H}px) rotate(${Math.sin(p * 3 + q.s) * 12}deg)`; if (q.y > .76 && q.y < .92 && Math.abs(X - x) * W < K.offsetWidth * .62) { if (q.g) { got++; Snd.tone(900, 0, .07); } else { bad++; Snd.fx('bad'); K.classList.add('ow'); setTimeout(() => K.classList.remove('ow'), 300); } q.e.remove(); it.splice(k, 1); MG.hud(`接到 ${got}`); } else if (q.y > 1.05) { q.e.remove(); it.splice(k, 1); } }
+    });
+    return (got - bad * 1.2) / Math.max(1, good * (o.big ? .85 : .95)) * 100;
+  },
+  // 找出表情不同的
+  async find(f, o) {
+    let n = 0, lock = 0; const goal = o.big ? 6 : 11, P = [['', 'h'], ['h', 's'], ['', 's']];
+    const make = () => { const c = o.big ? 3 : n < 2 ? 3 : n < 6 ? 4 : 5, q = P[Math.random() * 3 | 0], a = (Math.random() * 8 | 0), who = a === 5 && q[0] === '' && q[1] === 'h' ? 2 : a, odd = Math.random() * c * c | 0; f.innerHTML = `<div class="fg" style="--c:${c}">${range(c * c).map(k => `<button data-k="${k === odd ? 1 : 0}">${av(who, k === odd ? q[1] : q[0])}</button>`).join('')}</div>`; };
+    f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || performance.now() < lock) return; if (b.dataset.k === '1') { n++; Snd.tone(880 + n * 40, 0, .1); MG.hud(`找到 ${n}`); make(); } else { lock = performance.now() + 700; b.classList.add('no'); Snd.fx('bad'); } };
+    make(); await MG.run(18, o); return n / goal * 100;
+  },
+  // 停在目標數字
+  async sign(f, o) {
+    let tot = 0; for (let r = 0; r < 3; r++) {
+      const goal = o.ep.goal[r], max = Math.round(goal * 1.7), spd = (o.big ? .42 : .62) + r * .12; let v = 0, stop = false, dir = 1;
+      f.innerHTML = `<div class="sg"><p>第 ${r + 1} 次，目標</p><b class="tg">${goal}${o.ep.u}</b><div class="rail"><u style="left:${goal / max * 100}%"></u><i></i></div><b class="nu">0</b><button class="btn p big">${o.ep.btn}</button></div>`; const nu = f.querySelector('.nu'), dot = f.querySelector('.rail i'); f.querySelector('button').onpointerdown = e => { e.preventDefault(); stop = true; };
+      await MG.run(9, o, (p, dt) => { v += dir * spd * dt; if (v > 1) { v = 1; dir = -1; } if (v < 0) { v = 0; dir = 1; } dot.style.left = v * 100 + '%'; nu.textContent = Math.round(v * max) + o.ep.u; return !stop; }); if (D.id !== o.id) return 0;
+      const off = Math.abs(v * max - goal) / goal, s = stop ? Math.max(0, 1 - off / (o.big ? .42 : .3)) : 0; tot += s; MG.hud(off < .02 ? '分毫不差！' : off < .1 ? '很接近！' : '差一點…'); Snd.fx(s > .7 ? 'turn' : 'bad'); nu.classList.add(s > .7 ? 'ok' : 'no'); await sleep(900); if (D.id !== o.id) return 0;
+    } return tot / 3 * 100;
+  },
+  // 看到「反轉！」才拍
+  async flip(f, o) {
+    const W = ['反省！', '反正！', '反胃！', '反而！', '反彈！', '反應！', '回轉！', '反對！'], N = 5, ok = o.big ? 2.4 : 1.5; let tot = 0; f.innerHTML = '<button class="desk"><b></b><span>拍桌</span></button>'; const b = f.querySelector('button'), w = f.querySelector('b'); let hit = 0; b.onpointerdown = e => { e.preventDefault(); hit = performance.now(); b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 120); };
+    for (let r = 0; r < N; r++) {
+      hit = 0; let early = false; const seq = shuffle([...W]).slice(0, 1 + (Math.random() * 3 | 0)); w.className = ''; w.textContent = '……'; await sleep(500 + Math.random() * 500);
+      for (const x of seq) { if (D.id !== o.id) return 0; w.textContent = x; Snd.tone(330, 0, .05); await sleep((o.big ? 950 : 640) + Math.random() * 250); if (hit) { early = true; break; } }
+      if (D.id !== o.id) return 0; if (early) { w.className = 'no'; w.textContent = '太早了！'; Snd.fx('bad'); MG.hud(`${r + 1}／${N}`); await sleep(800); continue; }
+      hit = 0; w.className = 'go'; w.textContent = '反轉！'; const t0 = performance.now(); Snd.tone(990, 0, .1); await MG.run(ok, o, () => !hit); if (D.id !== o.id) return 0; const d = (hit - t0) / 1000; if (hit) { const s = Math.max(.15, Math.min(1, 1 - (d - (o.big ? .7 : .38)) / (ok - .3))); tot += s; w.textContent = s > .75 ? '漂亮！' : '拍到了'; Snd.fx('cut'); } else { w.className = 'no'; w.textContent = '太慢了…'; } MG.hud(`${r + 1}／${N}`); await sleep(700);
+    } return tot / N * 104;
+  },
+  // 照順序點數字
+  async safe(f, o) {
+    const n = o.big ? 9 : 12, lo = o.big ? 11 : 8, hi = o.big ? 34 : 25; let k = 1, pen = 0; f.innerHTML = `<div class="nums" style="--c:3">${shuffle(range(n)).map(x => `<button data-n="${x + 1}">${x + 1}</button>`).join('')}</div>`; MG.hud('從 1 開始');
+    f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || b.classList.contains('ok')) return; if (+b.dataset.n === k) { b.classList.add('ok'); k++; Snd.tone(400 + k * 45, 0, .08); MG.hud(k > n ? '開了！' : `下一個 ${k}`); } else { pen++; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 250); Snd.fx('bad'); } };
+    const t = await MG.run(hi, o, () => k <= n) + pen; return k <= n ? (k - 1) / n * 35 : 100 - Math.max(0, t - lo) / (hi - lo) * 65;
+  },
+  // 狂點集氣
+  async rage(f, o) {
+    const goal = o.big ? 34 : 60; let n = 0; f.innerHTML = `<button class="rg"><span>${actor(o.i, 'h')}</span><b>狂點！</b></button><div class="pw2"><i></i></div>`; const b = f.querySelector('button'), i = f.querySelector('.pw2 i'); b.onpointerdown = e => { e.preventDefault(); n++; i.style.width = Math.min(100, n / goal * 100) + '%'; b.style.setProperty('--z', 1 + Math.min(.35, n / goal * .35)); MG.hud(`${n} 下`); if (n % 4 === 0) Snd.tone(200 + n * 12, 0, .06, 'sawtooth', .05); };
+    await MG.run(8, o); return n / goal * 100;
+  },
+  // 記順序
+  async echo(f, o) {
+    f.innerHTML = `<div class="ec">${range(4).map(k => `<button style="--k:${['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c'][k]}" data-n="${k}">${av([0, 1, 3, 7][k])}</button>`).join('')}</div>`; const B = [...f.querySelectorAll('button')], N = [523, 659, 784, 988], seq = []; let best = 0; const lit = async (k, ms) => { B[k].classList.add('lit'); Snd.tone(N[k], 0, .22); await sleep(ms); B[k].classList.remove('lit'); }, from = o.big ? 2 : 3, to = o.big ? 5 : 7;
+    while (seq.length < from - 1) seq.push(Math.random() * 4 | 0);
+    for (let len = from; len <= to; len++) {
+      seq.push(Math.random() * 4 | 0); MG.hud('看好順序'); await sleep(600); for (const k of seq) { if (D.id !== o.id) return 0; await lit(k, o.big ? 620 : 430); await sleep(130); }
+      MG.hud(`換你，共 ${len} 個`); let p = 0, bad = false; f.onpointerdown = e => { const b = e.target.closest('button'); if (!b || bad || p >= len) return; const k = +b.dataset.n; lit(k, 160); if (k === seq[p]) p++; else bad = true; }; await MG.run(4 + len * (o.big ? 2 : 1.3), o, () => !bad && p < len); f.onpointerdown = null; if (D.id !== o.id) return 0;
+      if (p < len) { MG.hud('記錯了！'); Snd.fx('bad'); await sleep(700); break; } best = len; Snd.fx('turn'); await sleep(450);
+    } return best ? 40 + (best - from) / (to - from) * 60 : 15;
+  },
+};
+const DA = { drskip() { D.skip = true; D.tap?.(); }, drgo: v => drAct(+v), drnowait() { const a = S.A[me().id]; if (a) { a.skip = 1; S.net.put('a', me().id, a); drTick(); } }, drs: v => lob(R => R.opt.dr = +v) };
