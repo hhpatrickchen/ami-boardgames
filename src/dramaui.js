@@ -2,21 +2,31 @@
    每支手機各自看戲、各自玩小關卡，只把結果交出去（kind 'a'）；房主收齊後算下一步，再把新狀態傳給大家 */
 const D = { id: 0, key: '', mode: '' };
 const DRLIM = { cast: 80e3, ep: 130e3, vote: 75e3, show: 45e3, accuse: 110e3 };
+// 一半以上的人都好了，就開始倒數，時間到幫還沒好的人交卷，不讓全家乾等
+const DRWAIT = { cast: 30e3, ep: 60e3, line: 75e3, vote: 30e3, show: 20e3, accuse: 40e3 };
 const drKey = () => `${S.R.t0}.${S.R.g.ep}.${S.R.g.ph}`, sleep = ms => new Promise(r => setTimeout(r, ms));
 Snd.TONE.push([1, 1.12], [.62, 1.1], [.92, 1.25], [1.25, 1], [.4, 1.15]);   // 8 旁白，9～12 反派
 
 /* ---- 流程：交卷、收卷 ---- */
-function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !S.P[s.id]?.left && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
+function drBoss() { const R = S.R; if (S.net.local) return true; const ok = s => !s.ai && !away(s.id) && !S.P[s.id]?.off, h = R.seats.find(s => s.id === R.host); return (h && ok(h) ? h : R.seats.find(ok))?.id === me().id; }
 function drCommit(g) { const N = { ...clone(S.R), g }; if (g.over) N.seats.forEach((s, i) => N.sc[s.id] = (N.sc[s.id] || 0) + g.pts[i]); commit(N); }
 function drTick() {
-  clearTimeout(S.drT); const R = S.R, g = R?.g; if (g?.t !== 'dr' || g.over || R.status !== 'play' || !drBoss()) return;
-  const k = drKey(), el = Date.now() - g.at, late = !S.net.local && (el > DRLIM[g.ph] || Object.values(S.A).some(a => a.k === k && a.skip));
+  clearTimeout(S.drT); const R = S.R, g = R?.g; if (g?.t !== 'dr' || g.over || R.status !== 'play') return; const k = drKey(); if (!drBoss() && S.force !== k) return;
+  const el = Date.now() - g.at, late = !S.net.local && (el > DRLIM[g.ph] || (g.dl && Date.now() > g.dl) || S.force === k || Object.values(S.A).some(a => a.k === k && a.skip));
   const sub = g.sub.map((x, i) => { if (x || isBot(R.seats[i])) return x; const a = S.A[R.seats[i].id]; return a?.k === k ? { s: a.s ?? null, k: !!a.u, x: a.x ?? null, v: a.v ?? null, ok: 1 } : late ? DR.auto(g, i, R.opt.lv, true) : null; });
   if (R.seats.every((s, i) => isBot(s) || sub[i]) || el > 2500) R.seats.forEach((s, i) => { if (isBot(s) && !sub[i]) sub[i] = DR.auto(g, i, R.opt.lv); });
-  if (sub.every(Boolean)) return drCommit(DR.step({ ...clone(g), sub }, R.seats, R.opt.lv));
-  if (sub.some((x, i) => x && !g.sub[i])) return drCommit({ ...clone(g), sub, n: g.n + 1 });
+  if (sub.every(Boolean)) return drCommit({ ...DR.step({ ...clone(g), sub }, R.seats, R.opt.lv), dl: 0 });
+  const hs = range(sub.length).filter(i => !isBot(R.seats[i])), left = hs.filter(i => !sub[i]).length, dl = g.dl || (!S.net.local && left && left <= hs.length / 2 ? Date.now() + (g.ph === 'ep' && DR.epOf(g).g === 'line' ? DRWAIT.line : DRWAIT[g.ph]) : 0);
+  if (sub.some((x, i) => x && !g.sub[i])) return drCommit({ ...clone(g), sub, dl, n: g.n + 1 });
   S.drT = setTimeout(drTick, el < 2600 ? 2600 - el : 2000);
 }
+// 房主那邊沒反應時，由其他人接手往下推
+function drGuard() { const g = S.R.g; if (g.over || S.R.status !== 'play' || mySeat() < 0) return; if (Date.now() > (g.dl || g.at + DRLIM[g.ph]) + 6e3 + mySeat() * 3e3) { S.force = drKey(); drTick(); } }
+function drClock() {
+  const R = S.R, g = R?.g; if (S.view !== 'game' || g?.t !== 'dr') return; const n = g.dl && !g.over ? Math.max(0, Math.ceil((g.dl - Date.now()) / 1e3)) : null, m = mySeat(), slow = n != null && m >= 0 && !g.sub[m] && D.mode !== 'wait' && S.A[me().id]?.k !== drKey(), h = $('#hur'), c = $('#drcd');
+  if (h) { h.hidden = !slow; if (slow) h.textContent = `大家在等你，剩 ${n} 秒`; } if (c) c.textContent = n == null ? '' : n ? `再等 ${n} 秒就自動繼續` : '馬上繼續…';
+}
+setInterval(drClock, 500);
 function drSend(i, v) { const s = S.R.seats[i], o = { k: drKey(), ...v }; S.A[s.id] = o; if (!S.net.local) S.net.put('a', s.id, o); drTick(); if (D.mode !== 'wait' && S.R.g && !S.R.g.over && drKey() === o.k) drTurns(); }
 function drStop() { D.id++; D.mode = ''; D.key = ''; clearTimeout(D.t); clearInterval(D.iv); D.tap = null; try { speechSynthesis.cancel(); } catch { } }
 
@@ -50,7 +60,7 @@ function vDrama(fresh) {
   const R = S.R, g = R.g, key = R.code + '|' + R.round + '|dr', sc = SCRIPTS[g.sc];
   if (fresh || S.skel !== key || !$('#stg')) {
     S.skel = key; drStop(); app.innerHTML = `<main class="play dram"><div class="bar"><button class="ib" data-a="askleave" aria-label="離開">${ic('back')}</button><h2>${sc.title}</h2>${S.net.local ? '' : `<button class="ib" data-a="emo" aria-label="喊話">${ic('chat')}</button>`}<button class="ib" data-a="rules" aria-label="玩法">${ic('help')}</button><button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><div class="strip" id="strip"></div>
-    <div class="stg" id="stg"><div id="bg"></div><div id="act"></div><div id="dmk" aria-hidden="true"></div><div class="ept" id="ept"></div><button class="skip" id="skip" data-a="drskip" hidden>跳過劇情</button><div class="sub" id="sub"></div><div class="ov" id="ov"></div></div></main>`;
+    <div class="stg" id="stg"><div id="bg"></div><div id="act"></div><div id="dmk" aria-hidden="true"></div><div class="ept" id="ept"></div><button class="skip" id="skip" data-a="drskip" hidden>跳過劇情</button><div class="sub" id="sub"></div><div class="ov" id="ov"></div><div class="hur" id="hur" hidden></div></div></main>`;
     $('#stg').onclick = e => { if (!e.target.closest('button,input,#ov > *')) D.tap?.(); };
   }
   strip(); const k = drKey(); if (D.key !== k) { drStop(); D.key = k; drEnter(); } else if (D.mode === 'wait') drTurns();
@@ -93,8 +103,8 @@ function drTurns() {
 }
 function drWait() {
   const R = S.R, g = R.g, left = R.seats.filter((s, i) => !g.sub[i] && !isBot(s) && S.A[s.id]?.k !== drKey()); D.mode = 'wait'; clearInterval(D.iv);
-  ov(`<div class="dc"><h2>${mySeat() < 0 ? '觀戰中' : '交出去了！'}</h2><p>${left.length ? '等 ' + left.map(s => esc(s.name)).join('、') + (g.ph === 'ep' ? ' 拍完這一場' : ' 決定') : '馬上揭曉…'}</p><div class="who">${R.seats.map((s, i) => `<span class="${g.sub[i] ? 'ok' : ''}">${pav(s)}</span>`).join('')}</div><button class="btn s" id="drno" data-a="drnowait" hidden>不等了，直接繼續</button></div>`);
-  const t0 = Date.now(); D.iv = setInterval(() => { const a = S.A[me().id]; if (!S.net || S.net.local || D.mode !== 'wait') return; if (Date.now() - t0 > 25e3 && $('#drno') && left.length && mySeat() >= 0) $('#drno').hidden = false; const i = mySeat(); if (i >= 0 && a?.k === drKey() && !S.R.g.sub[i]) S.net.put('a', me().id, a); }, 5000);
+  ov(`<div class="dc"><h2>${mySeat() < 0 ? '觀戰中' : '交出去了！'}</h2><p>${left.length ? '等 ' + left.map(s => esc(s.name)).join('、') + (g.ph === 'ep' ? ' 拍完這一場' : ' 決定') : '馬上揭曉…'}</p><p class="mut" id="drcd"></p><div class="who">${R.seats.map((s, i) => `<span class="${g.sub[i] ? 'ok' : ''}">${pav(s)}</span>`).join('')}</div><button class="btn s" id="drno" data-a="drnowait" hidden>不等了，直接繼續</button></div>`);
+  const t0 = Date.now(); D.iv = setInterval(() => { const a = S.A[me().id]; if (!S.net || S.net.local || D.mode !== 'wait') return; if (Date.now() - t0 > 12e3 && $('#drno') && left.length && mySeat() >= 0) $('#drno').hidden = false; const i = mySeat(); if (i >= 0 && a?.k === drKey() && !S.R.g.sub[i]) S.net.put('a', me().id, a); }, 5000);
 }
 const secret = i => S.R.g.mole === i ? '你是<b>內鬼</b>：全家失敗你就多拿 45 個讚，別被發現！' : '你是<b>自己人</b>：一起過關，順便找出內鬼。';
 function drAct(i) {
@@ -198,4 +208,4 @@ const MG = {
     } return best ? 40 + (best - from) / (to - from) * 60 : 15;
   },
 };
-const DA = { drskip() { D.skip = true; D.tap?.(); }, drgo: v => drAct(+v), drnowait() { const a = S.A[me().id]; if (a) { a.skip = 1; S.net.put('a', me().id, a); drTick(); } }, drs: v => lob(R => R.opt.dr = +v) };
+const DA = { drskip() { D.skip = true; D.tap?.(); }, drgo: v => drAct(+v), drnowait() { const k = drKey(), o = S.A[me().id], a = o?.k === k ? o : S.A[me().id] = { k }; a.skip = 1; S.net.put('a', me().id, a); drTick(); if ($('#drno')) $('#drno').disabled = true; setTimeout(() => { if (S.R?.g?.t === 'dr' && !S.R.g.over && drKey() === k) { S.force = k; drTick(); } }, 2500); }, drs: v => lob(R => R.opt.dr = +v) };

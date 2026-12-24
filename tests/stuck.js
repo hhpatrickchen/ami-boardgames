@@ -1,0 +1,30 @@
+// 沒有人能卡住整局：手機鎖螢幕、發呆、漏訊息、同時動作、重新整理後，牌局都要能往下走，回來也要接得上
+const L=require('./lib'),assert=require('assert');(async()=>{const s=await L.serve(),B=await L.broker(),b=await L.browser(),bad=[];const say=(t,ok,...x)=>{if(!ok)bad.push(t);console.log(ok?'ok ':'壞了',t,...x)};
+const prep=p=>p.evaluate(()=>{Snd.voxOn=Snd.sfxOn=false;LIM.gone=7e3;LIM.claim=3e3;LIM.stuck=5e3;Object.assign(DRWAIT,{cast:8e3,ep:9e3,line:9e3,vote:8e3,show:6e3,accuse:8e3});for(const k of ['slap','cash','find','sign','flip','safe','rage','echo'])MG[k]=async()=>{await sleep(300);return 60}});
+const mk=async(n,a)=>{const p=await L.page(b);p.cdp=await p.context().newCDPSession(p);await p.goto('http://localhost:8099/');await p.evaluate(([n,a])=>{S.profs[0].name=n;S.profs[0].av=a;saveProfs();disk.set('fam',TESTFAM);vHome()},[n,a]);await prep(p);return p};
+const sleepPhone=p=>p.cdp.send('Page.setWebLifecycleState',{state:'frozen'}),wakePhone=p=>p.cdp.send('Page.setWebLifecycleState',{state:'active'});
+const auto=p=>p.evaluate(()=>{clearInterval(window.AU);window.AU=setInterval(()=>{const g=S.R?.g;if(!g||S.R.status!=='play'||window.PAUSE)return;if(g.t==='dr'){if(D.mode==='story'){D.skip=true;D.tap?.()}const q=document.querySelector('#ov');if(!q)return;const s=q.querySelector('.sug button');if(s&&!q.querySelector('#dtx').value)s.click();const v=q.querySelector('.ln:not(.sug) button,.sus button');if(v)return v.click();q.querySelector('#dok')?.click()}else if(g.ph!=='sum'&&!g.over&&myTurn())play(GAMES[S.R.game].ai(g,g.turn,1))},120)});
+const until=(p,f,a,ms=60000)=>p.waitForFunction(f,a,{timeout:ms,polling:100}).then(()=>true,()=>false),st=p=>p.evaluate(()=>S.R.seq+'/'+S.R.by+JSON.stringify(S.R.g)),same=async(...P)=>{for(let i=0;i<60;i++){if(new Set(await Promise.all(P.map(st))).size===1)return true;await P[0].waitForTimeout(200)}return false};
+const h=await mk('爸爸',4),j=await mk('奶奶',6),k=await mk('小寶',1);await h.click('[data-a=host]');await h.waitForSelector('.code');const code=await h.textContent('.code');const join=async p=>{await p.click('[data-a=join]');await p.fill('#jcode',code);await p.click('#jok');return until(p,()=>!!S.R)};for(const p of [j,k])await join(p);await h.waitForTimeout(500);
+// 1. 有人發呆：看得到倒數，時間到自動繼續
+await h.click('[data-a=game][data-v=dr]');await h.click('[data-a=start]');for(const p of [h,j])await auto(p);await k.evaluate(()=>{window.PAUSE=1});
+say('發呆的人看到倒數',await until(k,()=>!$('#hur').hidden&&/剩 \d+ 秒/.test($('#hur').textContent)),await k.evaluate(()=>$('#hur').textContent));await k.screenshot({path:'st1.png'});say('等的人看到倒數',await until(j,()=>/再等 \d+ 秒/.test($('#drcd')?.textContent||'')),await j.evaluate(()=>$('#drcd')?.textContent));await j.screenshot({path:'st2.png'});
+let t=Date.now();say('發呆不會卡住',await until(j,()=>S.R.g.ep>=1),((Date.now()-t)/1e3).toFixed(0)+' 秒');await auto(k);await k.evaluate(()=>{window.PAUSE=0});
+// 2. 房主手機鎖螢幕：別人接手；醒來後跟上
+await until(j,()=>S.R.g.ph==='ep');const e0=await j.evaluate(()=>S.R.g.ep);await sleepPhone(h);t=Date.now();say('房主睡著，其他人繼續',await until(j,e=>S.R.g.ep>e,e0),((Date.now()-t)/1e3).toFixed(0)+' 秒');await wakePhone(h);say('房主醒來後三支一致',await same(h,j,k));
+// 3. 等的人重新整理後，按「不等了」要有用
+await k.evaluate(()=>{window.PAUSE=1});for(const p of [h,j])await p.evaluate(()=>{DRWAIT.ep=DRWAIT.line=DRWAIT.vote=DRWAIT.show=9e4});const ok3=await until(j,()=>S.R.g.ph!=='end'&&D.mode==='wait'&&S.R.g.sub[1]&&!S.R.g.sub[2]&&(S.R.g.dl===0||S.R.g.dl-Date.now()>3e4));if(ok3){await j.evaluate(()=>{S.A={}});const key=await j.evaluate(()=>drKey());await until(j,()=>$('#drno')&&!$('#drno').hidden);await j.click('#drno').catch(()=>{});say('不等了有反應',await until(j,k=>drKey()!==k,key,9000))}else say('不等了（沒等到時機）',false);
+await k.evaluate(()=>{window.PAUSE=0});say('劇場演完',await until(j,()=>S.R.g.over,null,120000));say('演完一致',await same(h,j,k));await h.waitForTimeout(3500);
+for(const p of [h,j,k])await p.evaluate(()=>{clearInterval(AU);closeDlg()});await h.evaluate(()=>lob(R=>{R.status='lobby';R.g=null;R.game='mj'}));await h.waitForTimeout(500);await h.evaluate(()=>startGame());
+// 4. 麻將：輪到的人手機睡著 → 電腦代打；醒來接手
+for(const p of [h,j,k])await auto(p);await until(k,()=>S.R.g.riv.flat().length>5);await sleepPhone(k);const n0=await j.evaluate(()=>S.R.g.no*1000+S.R.g.riv.flat().length);t=Date.now();say('有人睡著，牌局繼續',await until(j,n=>S.R.g.no*1000+S.R.g.riv.flat().length>n+9||S.R.g.no*1000>n,n0),((Date.now()-t)/1e3).toFixed(0)+' 秒',await j.evaluate(()=>[...document.querySelectorAll('.mh small')].map(e=>e.textContent).join()));
+await wakePhone(k);say('電腦座位照樣顯示分數',await j.evaluate(()=>S.R.seats.every((x,i)=>!x.ai||/分/.test(document.querySelector(`.mh[data-s="${i}"] small`)?.textContent||'分'))));say('醒來後不再被代打',await until(j,()=>!S.R.seats.some(s=>away(s.id)),null,15000));
+// 5. 吃碰沒回應 → 自動過
+for(const p of [h,j,k])await p.evaluate(()=>{clearInterval(AU)});await h.evaluate(()=>{for(;;){let g=MJ.init(4,{}),ok=0;for(let i=0;i<400&&!g.over;i++){if(g.ph==='claim'&&g.turn===1&&!g.q[0].o.hu){ok=1;break}g=MJ.act(g,g.turn,MJ.ai(g,g.turn,1))}if(ok){const R=clone(S.R);R.g=g;commit(R);break}}});await until(j,()=>myTurn()&&S.R.g.ph==='claim');await j.waitForTimeout(600);console.log('   按鈕',await j.evaluate(()=>document.querySelector('[data-a=mjx]')?.textContent));const q0=await j.evaluate(()=>S.R.seq);say('吃碰沒按會自動過',await until(j,q=>S.R.seq>q,q0,8000));
+// 6. 漏收一則牌局訊息 → 自己補回來
+await k.evaluate(()=>{const o=applyR;let n=0;window.applyR=R=>{if(n++<2&&R.by!==me().id)return;o(R)}});for(const p of [h,j,k])await auto(p);await h.waitForTimeout(2500);for(const p of [h,j,k])await p.evaluate(()=>clearInterval(AU));say('漏訊息會補回來',await same(h,j,k));
+// 7. 兩支手機同一瞬間動作 → 大家採用同一份
+for(let i=0;i<3;i++){await Promise.all([h,j].map(p=>p.evaluate(()=>{const R=clone(S.R);R.g.pts=R.g.pts.map(x=>x);R.mark=me().id;commit(R)})));await h.waitForTimeout(500)}say('同時動作後一致',await same(h,j,k));
+// 8. 畫面切到背景再回來、重新整理再回來
+await k.reload();await prep(k);await k.click('[data-a=resume]');say('重新整理後回到牌局',await until(k,()=>S.R?.g?.t==='mj',null,15000)&&await same(h,j,k));
+console.log('errs',[h,j,k].flatMap(x=>x.errs));assert.deepEqual(bad,[]);await b.close();process.exit()})().catch(e=>{console.log(e.message);process.exit(1)})

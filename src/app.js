@@ -12,7 +12,7 @@ const PC = ['#ff5a4e', '#2f7df0', '#ffc21a', '#16b39c', '#a35bf0', '#ff86c3'];
 /* ---- 存檔 ---- */
 const mem = {}, disk = { get(k, d) { try { return JSON.parse(localStorage.getItem('wkg.' + k)) ?? mem[k] ?? d; } catch { return mem[k] ?? d; } }, set(k, v) { mem[k] = v; try { v == null ? localStorage.removeItem('wkg.' + k) : localStorage.setItem('wkg.' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const rid = () => Math.random().toString(36).slice(2, 10);
-const S = { view: 'home', game: disk.get('game', 'cc'), profs: disk.get('profs', []), R: null, net: null, code: null, P: {}, vs: -1, sel: new Set(), sort: 'n', d: null, aiT: 0, link: true };
+const S = { view: 'home', game: disk.get('game', 'cc'), seen: {}, beat: {}, offAt: {}, awayK: '', profs: disk.get('profs', []), R: null, net: null, code: null, P: {}, vs: -1, sel: new Set(), sort: 'n', d: null, aiT: 0, link: true };
 if (!S.profs.length) S.profs = [{ id: rid(), name: '', av: Math.random() * 8 | 0 }];
 const me = () => S.profs[0], saveProfs = () => disk.set('profs', S.profs);
 S.profs.forEach(p => { const v = disk.get('v.' + p.id); if (v) Snd.packs[p.id] = v; });
@@ -266,10 +266,33 @@ function vRank(g = S.rankG || 'all') {
   ${past.length ? `<section class="panel"><h3>歷屆冠軍</h3><div class="hs">${past.map(s => { const c = Lad.board(S.rec, g, s)[0]; return c ? `<div><span>${Lad.sName(s)}</span><div style="width:36px">${pav(c, 'h')}</div><b class="nm grow">${esc(c.name)}</b><em>${c.pt}</em></div>` : ''; }).join('')}</div></section>` : ''}</main>`;
 }
 
+/* ---- 誰還在 ----
+   每支手機幾秒報一次「我還在，看到第幾步」。太久沒消息就由電腦代打，回來再接手；步數對不上就補傳牌局 */
+const LIM = { gone: 25e3, beat: 3000, claim: 20e3, stuck: 30e3 };
+const away = id => { if (!S.net || S.net.local || !id || id === me().id || S.R?.seats.some(s => s.ai && s.id === id)) return false; const p = S.P[id], t = Date.now(); return !!(p?.left || (p?.off && t - (S.offAt[id] || t) > LIM.gone) || (S.beat[id] && t - S.seen[id] > LIM.gone) || (!p && !S.seen[id] && t - S.inAt > LIM.gone)); };
+const lineReset = () => { const t = Date.now(); S.seen = {}; S.beat = {}; S.offAt = {}; S.inAt = t; S.rAt = t; S.pushAt = S.askAt = 0; S.awayK = ''; S.pulseAt = t; };
+function wake() {   // 手機剛從背景回來：先別急著判斷別人不見了，問一下現在打到哪
+  const t = Date.now(); for (const k in S.seen) S.seen[k] = t; for (const k in S.offAt) S.offAt[k] = t; S.inAt = t; S.pulseAt = t;
+  if (S.net && !S.net.local) { S.net.put('p', me().id, pl()); S.net.wake?.(); }
+}
+function gotBeat(id, o) {
+  S.beat[id] = 1; const R = S.R, t = Date.now(); if (!R) return; const n = +o?.n || 0, by = String(o?.b || ''), d = n - R.seq || (by === R.by ? 0 : by > R.by ? 1 : -1); if (!d || t - S.rAt < 2500) return;
+  if (d > 0) { if (t - S.askAt > 4000) { S.askAt = t; S.net.ask?.(1); } } else if (t - S.pushAt > 4000) { S.pushAt = t; setTimeout(() => S.R === R && S.net && !S.net.local && S.net.put('s', '0', R), Math.random() * 900); }
+}
+function pulse() {
+  const R = S.R, t = Date.now(); if (!S.net || S.net.local || !R) return void (S.pulseAt = t); if (t - S.pulseAt > 9e3) wake(); S.pulseAt = t;
+  if (!document.hidden) S.net.beat?.({ n: R.seq, b: R.by });
+  const g = R.seats.filter(s => !s.ai && away(s.id)), k = g.map(s => s.id).join(); if (k !== S.awayK) { const old = S.awayK.split(','); S.awayK = k; if (S.view === 'game') { g.filter(s => !old.includes(s.id) && !S.P[s.id]?.left).forEach(s => toast(s.name + ' 沒有回應，電腦先代打', 3500)); strip(); acts(); schedule(); if (R.g?.t === 'dr' && D.mode === 'wait') drTurns(); } else if (S.view === 'lobby') vLobby(); }
+  if (R.g?.t === 'dr') drGuard();
+}
+setInterval(pulse, LIM.beat);
+document.addEventListener('visibilitychange', () => { if (!S.net || S.net.local) return; if (document.hidden) { if (!inClaude) S.net.put('p', me().id, { ...pl(), off: 1 }); } else wake(); });
+addEventListener('pageshow', e => e.persisted && wake()); addEventListener('online', () => wake());
+
 /* ---- 房間狀態 ---- */
-const isHost = () => !!S.net?.local || S.R?.host === me().id || (S.P[S.R?.host]?.left && S.R.seats.find(s => !s.ai && !S.P[s.id]?.left)?.id === me().id);
+const isHost = () => !!S.net?.local || S.R?.host === me().id || (!!S.R && away(S.R.host) && S.R.seats.find(s => !s.ai && !away(s.id))?.id === me().id);
 const mySeat = () => S.net?.local ? (S.vs >= 0 ? S.vs : S.R.seats.findIndex(s => !s.ai)) : S.R.seats.findIndex(s => s.id === me().id);
-const isBot = s => !!(s.ai || S.P[s.id]?.left);
+const isBot = s => !!(s.ai || away(s.id));
 const humans = () => S.R.seats.filter(s => !s.ai).length;
 const myTurn = () => { const { R } = S, g = R?.g; if (!g || g.t === 'dr' || g.ph === 'sum' || g.over || R.status !== 'play') return false; return g.turn === mySeat() && !isBot(R.seats[g.turn]); };
 const curtain = () => { const { R } = S, g = R.g; return S.net?.local && humans() > 1 && g.t !== 'cc' && g.t !== 'dr' && g.ph !== 'sum' && !g.over && !R.seats[g.turn].ai && S.vs !== g.turn; };
@@ -284,8 +307,8 @@ function nag(first) {
 const tips = () => { const g = S.R.g, s = mySeat(); if (!S.big || !myTurn() || curtain()) return null; if (S.tip?.R === S.R) return S.tip.v;   // 這一手能出的牌
   const v = new Set(); if (g.t === 'b2') B2.plays(g.hands[s]).filter(c => B2.legal(g, s, c)).flat().forEach(c => v.add(c)); else if (g.t === 'rk') { const a = RK.ai(g, s, 1); if (a.sets) a.sets.flat().filter(i => g.hands[s].includes(i)).forEach(i => v.add(i)); } else g.p[s].filter(c => CC.moves(g, s, c).size).forEach(c => v.add(c)); S.tip = { R: S.R, v }; return v; };
 function applyR(R) {
-  const old = S.R; if (old && (R.seq < old.seq || (R.seq === old.seq && R.by === old.by && old.code === R.code))) return;
-  S.R = R; disk.set('last', { t: Date.now(), game: R.game, code: S.net.local ? null : R.code, R });
+  const old = S.R; if (old && old.code === R.code && (R.seq < old.seq || (R.seq === old.seq && String(R.by) <= String(old.by)))) return;   // 兩個人同時動作：大家都採用同一份
+  S.R = R; S.rAt = Date.now(); disk.set('last', { t: Date.now(), game: R.game, code: S.net.local ? null : R.code, R });
   if (R.status === 'lobby') { drStop(); if (old?.status === 'play') closeDlg(); S.view = 'lobby'; S.vs = -1; vLobby(); hostSync(); }
   else {
     const isNew = !old || old.round !== R.round || old.status !== 'play';
@@ -298,7 +321,7 @@ function applyR(R) {
   shareVoice(); shareRec(600); noteGame(R);
 }
 function gotP(id, o) {
-  o = okSeat(clean(o)); const old = S.P[id]; S.P[id] = o; if (!S.R || id === me().id) return;
+  o = okSeat(clean(o)); const old = S.P[id]; S.P[id] = o; if (o.off) { if (!old?.off) S.offAt[id] = Date.now(); } else delete S.offAt[id]; if (!S.R || id === me().id) return;
   if (o.e && (!old || old.e?.k !== o.e.k) && Date.now() - o.e.k < 9000) emote(id, o.e.i);
   if (S.R.status === 'lobby') hostSync(); else if (!old || old.off !== o.off || old.left !== o.left) { if (o.left && !old?.left) toast(o.name + ' 離開了，電腦先代打'); strip(); acts(); schedule(); }
 }
@@ -322,16 +345,16 @@ function local(kind) {
   const R = freshR('', [seatOf(me())]); if (kind === 'solo') while (R.seats.length < (GAMES[S.game].min === 4 || S.game === 'dr' ? 4 : 3)) R.seats.push(bot(R)); else { const q = S.profs[1]; R.seats.push(q ? seatOf(q) : { id: 'loc' + rid(), name: CAST[NEXTAV(R)].name, av: NEXTAV(R) }); }
   applyR(R);
 }
-const onNet = (kind, id, o) => { try { if (kind === 's') { const R = clean(o); if (!R?.seats || !GAMES[R.game]) return; R.seats = R.seats.map(okSeat); S.net ? applyR(R) : S.first = R; } else if (kind === 'p') gotP(id, o); else if (kind === 'a') { if (S.A) { S.A[id] = clean(o); if (S.R?.g?.t === 'dr') drTick(); } } else if (kind === 'v') gotVoice(id, o); else if (kind === 'r' && Array.isArray(o?.m)) { if (addRecs(o.m)) { if (S.R && S.view === 'lobby') vLobby(); shareRec(2500); } } } catch (e) { console.warn(e); } };
+const onNet = (kind, id, o) => { try { if (kind !== 's' && kind !== 'r') S.seen[id] = Date.now(); if (kind === 'b') return gotBeat(id, o); if (kind === 's') { const R = clean(o); if (!R?.seats || !GAMES[R.game]) return; R.seats = R.seats.map(okSeat); S.net ? applyR(R) : S.first = R; } else if (kind === 'p') gotP(id, o); else if (kind === 'a') { if (S.A) { S.A[id] = clean(o); if (S.R?.g?.t === 'dr') drTick(); } } else if (kind === 'v') gotVoice(id, o); else if (kind === 'r' && Array.isArray(o?.m)) { if (addRecs(o.m)) { if (S.R && S.view === 'lobby') vLobby(); shareRec(2500); } } } catch (e) { console.warn(e); } };
 const onLink = up => { S.link = up; if (up && S.net) S.net.put('p', me().id, pl()); if (!up) toast('連線中斷，正在重新連線…'); };
 async function host() {
-  leaveQuiet(); toast('正在開房…', 9000); let net, code, err; S.P = {}; S.first = null; const seg = inClaude ? [Math.random() * 8 | 0] : [Math.random() * 4 | 0, 4 + (Math.random() * 4 | 0)];
+  leaveQuiet(); toast('正在開房…', 9000); let net, code, err; S.P = {}; S.first = null; lineReset(); const seg = inClaude ? [Math.random() * 8 | 0] : [Math.random() * 4 | 0, 4 + (Math.random() * 4 | 0)];
   for (const d of seg) { code = (d + 1) + String(Math.random() * 1e5 | 0).padStart(5, '0'); try { net = await openNet(code, pl(), onNet, onLink); break; } catch (e) { err = e; } }
   if (!net) return toast(err instanceof Oops ? err.message : '開房失敗，請再試一次', 4000); $('#toast').hidden = true;
   S.net = net; S.code = code; S.link = true; const R = freshR(code, [seatOf(me())]); net.put('p', me().id, pl()); net.put('s', '0', R); applyR(R); if (inClaude) sweepRooms().catch(() => { });
 }
 async function enter(code, saved) {
-  leaveQuiet(); S.P = {}; S.first = null; S.R = null; const net = await openNet(code, pl(), onNet, onLink);
+  leaveQuiet(); S.P = {}; S.first = null; S.R = null; lineReset(); const net = await openNet(code, pl(), onNet, onLink);
   for (let i = 0; i < (saved ? 45 : 80) && !S.first; i++) { if (i % 15 === 14) net.ask?.(); await new Promise(r => setTimeout(r, 100)); }
   if (!S.first && saved?.code === code) { S.first = saved; net.put('s', '0', saved); }   // 大家都重開過：用這支手機存的牌局接著玩
   if (!S.first) { net.close(); throw new Oops(inClaude ? '找不到這個房間，請確認房號' : '找不到這個房間，請確認房號和家庭密碼'); }
@@ -350,9 +373,10 @@ function play(a) {
 }
 function schedule() {   // 電腦（或離線代打）出手
   if (S.R?.g?.t === 'dr') return drTick();
-  clearTimeout(S.aiT); const R = S.R, g = R?.g; if (!g || g.over || R.status !== 'play') return;
+  clearTimeout(S.aiT); clearInterval(S.clT); const R = S.R, g = R?.g; if (!g || g.over || R.status !== 'play') return;
+  if (g.t === 'mj' && g.ph === 'claim' && myTurn() && !S.net.local) { const end = Date.now() + LIM.claim * (g.q[0].o.hu ? 2.5 : S.big ? 1.5 : 1), f = () => { if (S.R !== R) return clearInterval(S.clT); const n = Math.ceil((end - Date.now()) / 1e3), e = $('#mjcd'); if (e) e.textContent = `（${Math.max(0, n)}）`; if (n <= 0) { clearInterval(S.clT); play({ pass: 1 }); } }; f(); S.clT = setInterval(f, 500); }
   if (g.ph === 'sum') { if (!S.net.local) S.aiT = setTimeout(() => S.R === R && play({ next: 1 }), 30e3 + (isHost() ? 0 : 6000 + mySeat() * 2500)); return; } const seat = R.seats[g.turn], seq = R.seq;
-  if (!isBot(seat)) { if (!S.net.local && g.turn !== mySeat()) S.aiT = setTimeout(acts, Math.max(500, 41e3 - (Date.now() - R.at))); return; }
+  if (!isBot(seat)) { if (!S.net.local && g.turn !== mySeat()) S.aiT = setTimeout(acts, Math.max(500, LIM.stuck + 1000 - (Date.now() - R.at))); return; }
   const wait = (isHost() ? 0 : 5000 + mySeat() * 2500) + (g.ph === 'claim' ? 450 : 850) + (g.fx ? 1900 : 0) + (g.t === 'cc' && g.last ? g.last.path.length * 190 : 0), t0 = Date.now();
   const go = () => { if (S.R?.seq !== seq) return; if (Snd.waiting && Date.now() - t0 < wait + 3500) return S.aiT = setTimeout(go, 200); botMove(); }; S.aiT = setTimeout(go, wait);
 }
@@ -386,14 +410,14 @@ function vGame(fresh) {
 function strip() {
   const el = $('#strip'), R = S.R, g = R?.g; if (!el || !g) return; if (g.t === 'mj') return $('#board').innerHTML ? bMJ() : 0; const m = mySeat();
   el.innerHTML = R.seats.map((s, i) => { const n = g.t === 'dr' ? g.pt[i] + ' 萬' : g.t === 'cc' ? CC.inGoal(g, i) + '／10' : g.hands[i].length + ' 張', hot = g.t === 'b2' && g.hands[i].length <= 2; const p = S.P[s.id], rank = g.rank?.indexOf(i) ?? -1;
-    return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : p?.left ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
+    return `<div class="seat ${!g.over && g.turn === i ? 'on' : ''} ${g.t === 'dr' && !g.over && g.sub[i] ? 'done' : ''} ${p?.off ? 'off' : ''}" data-s="${i}">${pav(s, g.over ? (g.rank[0] === i ? 'h' : '') : '')}${g.t === 'cc' ? `<i class="pc" style="background:${PC[i]}"></i>` : ''}<span class="nm">${i === m && !(S.net.local && humans() > 1) ? '你' : esc(s.name)}</span><span class="mt ${hot ? 'hot' : ''}">${g.t === 'cc' && rank >= 0 ? '第 ' + (rank + 1) + ' 名' : away(s.id) ? '電腦代打' : p?.off ? '離線' : n}</span></div>`; }).join('');
 }
 const board = () => ({ cc: bCC, rk: bRK, b2: bB2, mj: bMJ })[S.R.g.t]();
 function acts() {
   if (S.R?.g?.t === 'dr') return;
   const el = $('#acts'), R = S.R, g = R?.g; if (!el || !g) return; const s = R.seats[g.turn], mine = myTurn();
   if (g.over) return void (el.innerHTML = `<div class="row"><button class="btn y" data-a="end">${g.t === 'mj' && g.len ? '看這一圈的成績' : '看結果'}</button></div>`);
-  const stuck = !mine && !S.net.local && !isBot(s) && (S.P[s.id]?.off || Date.now() - R.at > 40e3) && mySeat() >= 0 ? `<button class="btn s" data-a="sub">請電腦幫 ${esc(s.name)} 出這一手</button>` : '';
+  const stuck = !mine && !S.net.local && !isBot(s) && (S.P[s.id]?.off || Date.now() - R.at > LIM.stuck) && mySeat() >= 0 ? `<button class="btn s y" data-a="sub">請電腦幫 ${esc(s.name)} 出這一手</button>` : '';
   const who = mine ? '' : mySeat() < 0 ? `觀戰中，輪到 ${esc(s.name)}` : `等 ${esc(s.name)} ${g.t === 'cc' ? '走棋' : '出牌'}…`;
   el.innerHTML = ({ cc: aCC, rk: aRK, b2: aB2, mj: aMJ })[g.t](mine, who, stuck);
 }

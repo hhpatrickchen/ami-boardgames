@@ -1,5 +1,5 @@
 /* ===== 連線：同一套介面，兩種做法 =====
-   put(kind, id, obj)：kind 是 s(牌局) / p(玩家) / v(語音和照片) / r(戰績) / a(小關卡結果)；對方收到時呼叫 on(kind, id, obj) */
+   put(kind, id, obj)：kind 是 s(牌局) / p(玩家) / v(語音和照片) / r(戰績) / a(小關卡結果) / b(我還在，看到第幾步)；對方收到時呼叫 on(kind, id, obj) */
 const inClaude = !!window.claude?.use;
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('載入失敗')); document.head.append(s); });
 const hexOf = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -21,20 +21,21 @@ async function mqttNet(code, me, on, onLink) {
   const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), d = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(o)))), r = new Uint8Array(12 + d.length); r.set(iv); r.set(d, 12); return r; };
   const open = async b => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))));
   const url = (window.TEST_BROKERS || BROKERS)[+code[0] <= 4 ? 0 : 1], life = { messageExpiryInterval: 86400 };
-  const c = mqtt.connect(url, { protocolVersion: 5, keepalive: 30, reconnectPeriod: 1500, connectTimeout: 7000, clientId: 'wkg' + Math.random().toString(36).slice(2, 12), will: { topic: top + 'p/' + me.id, payload: await seal({ ...me, off: 1 }), qos: 1 } });
+  const c = mqtt.connect(url, { protocolVersion: 5, keepalive: 15, reconnectPeriod: 1500, connectTimeout: 7000, clientId: 'wkg' + Math.random().toString(36).slice(2, 12), will: { topic: top + 'p/' + me.id, payload: await seal({ ...me, off: 1 }), qos: 1 } });
   let inq = Promise.resolve(), outq = Promise.resolve(), up = false, shut = false;
   // 公用中繼站不一定會幫忙保存訊息，所以新來的人（或重新連上的人）會問一聲「q」，房裡的人把牌局、自己的資料和語音直接傳給他
-  let state = null, stateAt = 0, keep = true, voiceAt = -1e6, voiceT = 0; const mine = {};
+  let state = null, stateAt = 0, keep = true, voiceAt = -1e6, voiceT = 0, heard = 0; const mine = {};
   const send = (kind, id, o, retain = keep) => outq = outq.then(async () => c.publish(top + kind + '/' + id, await seal(o), retain ? { qos: 1, retain: true, properties: life } : { qos: 1 })).catch(() => { });
-  const ask = () => send('q', me.id, { t: Date.now() }, false);
-  const answer = () => {
+  const ask = lite => send('q', me.id, { t: Date.now(), l: lite ? 1 : 0 }, false);   // lite：只要牌局，不用重傳語音
+  const newer = (a, b) => a.seq > b.seq || (a.seq === b.seq && String(a.by) >= String(b.by));
+  const answer = lite => {
     const t0 = performance.now(); setTimeout(() => { if (!shut && state && stateAt < t0) { stateAt = performance.now(); send('s', '0', state); } }, state?.by === me.id ? 0 : 200 + Math.random() * 500);
-    for (const k in mine) if (k[0] === 'p') send('p', k.slice(2), mine[k]); voiceT ||= setTimeout(() => { voiceT = 0; voiceAt = performance.now(); if (!shut) for (const k in mine) if (k[0] !== 'p') send(k[0], k.slice(2), mine[k]); }, Math.max(100, voiceAt + 8000 - performance.now()));
+    for (const k in mine) if (k[0] === 'p') send('p', k.slice(2), mine[k]); if (!lite) voiceT ||= setTimeout(() => { voiceT = 0; voiceAt = performance.now(); if (!shut) for (const k in mine) if (k[0] !== 'p') send(k[0], k.slice(2), mine[k]); }, Math.max(100, voiceAt + 8000 - performance.now()));
   };
-  c.on('message', (t, b) => {
+  c.on('message', (t, b) => { heard = Date.now();
     const [kind, id] = t.slice(top.length).split('/'); inq = inq.then(async () => {
-      if (b.length <= 12 || shut) return; const o = await open(new Uint8Array(b)); if (kind === 'q') return id !== me.id && answer();
-      if (kind === 's') { stateAt = performance.now(); if (!state || o.seq >= state.seq) state = o; } on(kind, id, o);
+      if (b.length <= 12 || shut) return; const o = await open(new Uint8Array(b)); if (kind === 'q') return id !== me.id && answer(o.l);
+      if (kind === 's') { stateAt = performance.now(); if (!state || newer(o, state)) state = o; } on(kind, id, o);
     }).catch(() => { });
   });
   await new Promise((ok, no) => {
@@ -42,7 +43,7 @@ async function mqttNet(code, me, on, onLink) {
     c.once('connect', k => { keep = k?.properties?.retainAvailable !== false; c.subscribe(top + '#', { qos: 1 }, e => { clearTimeout(t); e ? no(new Oops('連線失敗')) : ok(); }); });
   });
   up = true; ask(); c.on('connect', () => { up = true; onLink(true); ask(); }); c.on('close', () => { if (up) { up = false; if (!shut) onLink(false); } });
-  return { ok: () => up, ask, put(kind, id, o) { if (kind === 's') { state = o; stateAt = performance.now(); } else mine[kind + '/' + id] = o; return send(kind, id, o); }, close() { shut = true; outq.finally(() => setTimeout(() => c.end(), 300)); } };
+  return { ok: () => up, ask, beat: o => { if (up) send('b', me.id, o, false); }, wake() { const t = Date.now(); ask(1); setTimeout(() => { if (!shut && up && heard < t) c.stream?.destroy?.(); }, 4000); }, put(kind, id, o) { if (kind === 's') { state = o; stateAt = performance.now(); } else mine[kind + '/' + id] = o; return send(kind, id, o); }, close() { shut = true; outq.finally(() => setTimeout(() => c.end(), 300)); } };
 }
 
 async function dbNet(code, me, on, onLink) {
