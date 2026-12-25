@@ -1,5 +1,5 @@
 /* ===== 象棋：棋盤、操作、出棋動畫 ===== */
-const OPEN = t => t === 'cc' || t === 'xq';   // 沒有暗牌的遊戲，同一台輪流玩時不用遮
+const OPEN = t => t === 'cc' || t === 'xq' || t === 'gm';   // 沒有暗牌的遊戲，同一台輪流玩時不用遮
 const XSIDE = ['紅方', '黑方'];
 POSTER.xq = () => `<svg viewBox="0 0 380 110" preserveAspectRatio="xMidYMid slice"><rect width="380" height="110" fill="#d9772f"/>${inkRays('#e58d45', 30, 262, 58, 60, 330, .045)}<g transform="translate(214 -8) rotate(-7)" style="color:${INK.red}"><use href="#xa6" x="-6" y="4" width="122" height="119"/></g><g style="color:${INK.blue}"><use href="#xa5" x="284" y="10" width="102" height="99"/></g>${[[196, 82, 40, 1, -12], [332, 12, 30, 12, 16], [186, 16, 26, 15, -22]].map(([x, y, w, p, r]) => `<g transform="rotate(${r} ${x} ${y})"><use href="#qp${p}" x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}"/></g>`).join('')}</svg>`;
 
@@ -17,26 +17,26 @@ const hfBoard = land => {
   const m = [[2, 1], [2, 7], [3, 2], [3, 4], [3, 6]].map(([a, b]) => { const [x, y] = X(a, b); return [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, j]) => `M${x + i * 4} ${y + j * 10}V${y + j * 4}H${x + i * 10}`).join(''); }).join('');
   return `<svg class="xqg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${box}" fill="#e9bd72"/>${tone(box, 'dM', .5)}${h}<path d="${m}" fill="none" stroke="${LINE}" stroke-width="1.700"/></svg>`;
 };
-const xqE = g => g.hf ? BQ : XQ, xqDim = () => S.R.g.hf ? S.xqL ? [8, 4] : [4, 8] : [9, 10], xqName = g => g?.hf ? '暗棋' : '象棋', hfWait = g => g?.hf && XF.on && g.last?.k === 'fl';   // hfWait：還在翻，先別把答案寫出來
-const xqFlip = () => !S.R.g.hf &&  !(S.net.local && humans() > 1) && mySeat() >= 0 && XQ.seatSide(S.R.g, mySeat()) === 1, xqAt = q => S.R.g.hf ? S.xqL ? [q >> 2, 3 - (q & 3)] : [q & 3, q >> 2] : S.xqF ? [8 - q % 9, 9 - (q / 9 | 0)] : [q % 9, q / 9 | 0];
+const xqG = () => S.R.g.t === 'gm', xqE = g => g.hf ? BQ : XQ, xqDim = () => xqG() ? [GM.W, GM.W] : S.R.g.hf ? S.xqL ? [8, 4] : [4, 8] : [9, 10], xqName = g => g?.t === 'gm' ? '五子棋' : g?.hf ? '暗棋' : '象棋', hfWait = g => g?.hf && XF.on && g.last?.k === 'fl';   // hfWait：還在翻，先別把答案寫出來
+const xqFlip = () => !S.R.g.hf && !xqG() &&  !(S.net.local && humans() > 1) && mySeat() >= 0 && XQ.seatSide(S.R.g, mySeat()) === 1, xqAt = q => xqG() ? [q % GM.W, q / GM.W | 0] : S.R.g.hf ? S.xqL ? [q >> 2, 3 - (q & 3)] : [q & 3, q >> 2] : S.xqF ? [8 - q % 9, 9 - (q / 9 | 0)] : [q % 9, q / 9 | 0];
 const qz = (q, p, cls = '') => { const [c, r] = xqAt(q), [W, H] = xqDim(); return `<div class="xz ${cls}" data-q="${q}" style="left:${r1(c * 1000 / W) / 10}%;top:${r * 100 / H}%">${qp(p)}</div>`; };
 function bXQ() {
   const g = S.R.g, el = $('#board'), F = xqFlip(), view = S.skel + innerWidth + 'x' + innerHeight, land = S.xqV === view ? S.xqL : !!g.hf && el.clientWidth > el.clientHeight - 52, key = S.skel + F + land; S.xqV = view;   // 直放或橫放只在螢幕大小變了才重算，不然按鈕列高度一變，棋盤就跟著轉
-  if (S.xqK !== key || !$('#xqb')) { xfStop(); S.xqK = key; S.xqF = F; S.xqL = land; S.xqN = null; el.innerHTML = `<div class="xqt" id="xqt1"></div><div class="xqw"><div class="xqb ${g.hf ? land ? 'hf hl' : 'hf' : ''}" id="xqb">${g.hf ? hfBoard(land) : xqBoard()}<div id="xqu"></div><div id="xqp"></div><div id="xqx"></div></div></div><div class="xqt" id="xqt0"></div>`; }
+  if (S.xqK !== key || !$('#xqb')) { xfStop(); S.xqK = key; S.xqF = F; S.xqL = land; S.xqN = null; el.innerHTML = `<div class="xqt" id="xqt1"></div><div class="xqw"><div class="xqb ${xqG() ? 'gm' : g.hf ? land ? 'hf hl' : 'hf' : ''}" id="xqb">${xqG() ? gmBoard() : g.hf ? hfBoard(land) : xqBoard()}<div id="xqu"></div><div id="xqp"></div><div id="xqx"></div></div></div><div class="xqt" id="xqt0"></div>`; }
   if (S.xqN !== g.n) {
-    const go = S.xqN != null && S.xqN < g.n && g.last; xfStop(); $('#xqp').innerHTML = g.b.map((p, q) => p ? qz(q, p, g.over && g.win >= 0 && (g.hf ? p !== 16 && p >> 3 !== g.win : p === 1 + 8 * (1 - g.win)) ? 'ko' : '') : '').join(''); S.xqN = g.n;
-    const tray = s => g.lost.filter(p => p >> 3 !== s).sort((a, b) => (b & 7) % 7 - (a & 7) % 7 || a - b).map(p => qp(p)).join(''); $('#xqt0').innerHTML = tray(F ? 1 : 0); $('#xqt1').innerHTML = tray(F ? 0 : 1);
+    const go = S.xqN != null && S.xqN < g.n && g.last; xfStop(); $('#xqp').innerHTML = xqG() ? gStones(g) : g.b.map((p, q) => p ? qz(q, p, g.over && g.win >= 0 && (g.hf || g.last.k === 'res' ? p !== 16 && p >> 3 !== g.win : p === 1 + 8 * (1 - g.win)) ? 'ko' : '') : '').join(''); S.xqN = g.n;
+    if (!xqG()) { const tray = s => g.lost.filter(p => p >> 3 !== s).sort((a, b) => (b & 7) % 7 - (a & 7) % 7 || a - b).map(p => qp(p)).join(''); $('#xqt0').innerHTML = tray(F ? 1 : 0); $('#xqt1').innerHTML = tray(F ? 0 : 1); }
     dotsXQ(); if (go) xqPlay(g);
   } else dotsXQ();
 }
 function dotsXQ() {
-  const g = S.R.g, d = $('#xqu'), l = g.last, from = S.sel.size ? [...S.sel][0] : null; if (!d) return; const at = (q, c) => { const [x, y] = xqAt(q); return `<i class="${c}" style="left:${x * 100 / W}%;top:${y * 100 / H}%"></i>`; }, [W, H] = xqDim(); let h = '';
+  const g = S.R.g, d = $('#xqu'), l = g.last, from = S.sel.size ? [...S.sel][0] : null; if (!d) return; const at = (q, c) => { const [x, y] = xqAt(q); return `<i class="${c}" style="left:${x * 100 / W}%;top:${y * 100 / H}%"></i>`; }, [W, H] = xqDim(); let h = ''; if (xqG()) return void (d.innerHTML = dotsGM(at));
   if (l?.k === 'mv') h += at(l.f, 'lf') + (XF.on ? '' : at(l.t, 'lt')); if (g.ch && !XF.on && !g.over) h += at(g.b.indexOf(1 + 8 * g.c), 'ck');
   if (l?.k === 'fl' && !XF.on) h += at(l.t, 'lt'); if (S.hintUp != null) h += at(S.hintUp, 'lt hint');
   if (from != null) h += at(from, 'se') + xqE(g).moves(g, from).map(t => at(t, (g.b[t] ? 'ea' : 'go') + (S.hintTo === t ? ' hint' : ''))).join(''); d.innerHTML = h;
 }
 function tapXQ(e) {
-  if (S.R.g.hf) return tapHF(e);
+  if (S.R.g.hf) return tapHF(e); if (xqG()) return tapGM(e);
   if (XF.on) xfStop(); const g = S.R.g, r = $('#xqb').getBoundingClientRect(); let c = Math.floor((e.clientX - r.left) / r.width * 9), y = Math.floor((e.clientY - r.top) / r.height * 10); if (!myTurn() || g.ph !== 'play') return dotsXQ();
   c = Math.max(0, Math.min(8, c)); y = Math.max(0, Math.min(9, y)); const q = S.xqF ? (9 - y) * 9 + 8 - c : y * 9 + c, p = g.b[q], from = S.sel.size ? [...S.sel][0] : null;
   if (p && XQ.sideOf(p) === g.c) { S.sel.clear(); S.hintTo = null; if (from !== q) { S.sel.add(q); if (!XQ.moves(g, q).length) toast(g.ch ? '被將軍了，這顆救不了' : '這顆現在不能動'); } Snd.fx('tap'); dotsXQ(); acts(); } else if (from != null) play({ f: from, t: q }); else dotsXQ();
@@ -52,20 +52,19 @@ function tapHF(e) {
 function aHF(mine, stuck, btn, me1, who) {
   const g = S.R.g, l = g.last, w = hfWait(g), left = BQ.QUIET - XQ.quiet(g.h), low = left <= 20 && !S.sel.size && !w ? `${left} 手後比點數　紅 ${BQ.pts(g, 0)} 黑 ${BQ.pts(g, 1)}` : '';   // 太久沒翻沒吃，開始倒數
   const t = w ? '會翻到誰呢…' : low ? mine ? '輪到你' : '等 ' + esc(S.R.seats[g.turn].name) : !mine ? who : !g.set ? '你先翻，翻到什麼色就是什麼色' : S.sel.size ? '點黃色圓點，或點要吃的棋' : g.b.includes(BQ.UP) ? `${me1}，翻一顆，或點自己的棋走` : `輪到${me1}`;
-  return `<p class="say">${t}${low ? `<small>${low}</small>` : l?.note && !w && !S.sel.size ? `<small>${l.note}</small>` : ''}</p><div class="row">${mine ? btn('hint', ic('bulb') + '提示') + (g.h.length > 1 ? btn('xqu', ic('undo') + '悔棋') : '') : stuck}${btn('xqm', '更多')}</div>`;
+  return `<p class="say">${t}${low ? `<small>${low}</small>` : l?.note && !w && !S.sel.size ? `<small>${l.note}</small>` : ''}</p><div class="row">${mine ? btn('hint', ic('bulb') + '提示') + (g.h.length > 1 ? btn('xqu', ic('undo') + '悔棋') : '') : stuck}${resBtn()}${btn('xqm', '更多')}</div>`;
 }
 function aXQ(mine, who, stuck) {
   const g = S.R.g, s = S.R.seats[g.turn], many = S.net.local && humans() > 1, l = g.last, btn = (a, t, c = '') => `<button class="btn s ${c}" data-a="${a}">${t}</button>`;
   if (g.ph === 'ask') { const w = esc(S.R.seats[g.q.s].name), t = g.q.k === 'u' ? `${w} 想悔棋` : `${w} 想和棋`; return mine ? `<p class="say">${many ? esc(s.name) + '，' : ''}${t}，可以嗎？</p><div class="row">${btn('xqy', g.q.k === 'u' ? '好，讓你悔' : '好，和棋', 'y')}${btn('xqno', '不行')}</div>` : `<p class="say">${t}，等 ${esc(s.name)} 回答…</p><div class="row">${stuck}</div>`; }
-  const me1 = many ? `${esc(s.name)}（${XSIDE[g.c]}）` : `你（${XSIDE[g.c]}）`; if (g.hf) return aHF(mine, stuck, btn, many ? g.set ? me1 : esc(s.name) : g.set ? me1 : '你', who);
-  return `<p class="say">${mine ? g.ch ? `${me1}被將軍了，快救${g.c ? '將' : '帥'}！` : S.sel.size ? '點黃色圓點，或點要吃的棋' : `輪到${me1}` : who}${l?.note && !S.sel.size && !(mine && g.ch) ? `<small>${l.note}</small>` : ''}</p><div class="row">${mine ? btn('hint', ic('bulb') + '提示') + btn('xqu', ic('undo') + '悔棋') : stuck}${btn('xqm', '更多')}</div>`;
+  const me1 = many ? `${esc(s.name)}（${sideName(g, g.c)}）` : `你（${sideName(g, g.c)}）`; if (xqG()) return aGM(mine, stuck, btn, me1, who); if (g.hf) return aHF(mine, stuck, btn, many ? g.set ? me1 : esc(s.name) : g.set ? me1 : '你', who);
+  return `<p class="say">${mine ? g.ch ? `${me1}被將軍了，快救${g.c ? '將' : '帥'}！` : S.sel.size ? '點黃色圓點，或點要吃的棋' : `輪到${me1}` : who}${l?.note && !S.sel.size && !(mine && g.ch) ? `<small>${l.note}</small>` : ''}</p><div class="row">${mine ? btn('hint', ic('bulb') + '提示') + btn('xqu', ic('undo') + '悔棋') : stuck}${resBtn()}${btn('xqm', '更多')}</div>`;
 }
 const XA = {
   xqu: () => play({ ask: 'u' }), xqd() { closeDlg(); play({ ask: 'd' }); }, xqy: () => play({ yes: 1 }), xqno: () => play({ no: 1 }), xqf() { S.xqf = S.xqf === 0 ? 1 : 0; disk.set('xqf', S.xqf); XA.xqm(); },
-  xqr: () => dlg('<h2>真的要認輸嗎？</h2><p>這一盤會算對方贏。</p><div class="row"><button class="btn p" data-a="xqr2">認輸</button><button class="btn" data-a="close">再拚一下</button></div>'), xqr2() { closeDlg(); play({ res: 1 }); },
-  xqm: () => dlg(`${head('更多')}${S.R.g.hf && S.R.g.pool.length ? `<h3>還蓋著的棋</h3><div class="hfp">${S.R.g.pool.map(p => qp(p)).join('')}</div>` : ''}<div>${sw('xqf', S.xqf !== 0, '誇張動畫', '關掉就只滑過去，下得比較快。動畫中點一下棋盤也能跳過')}</div>${myTurn() && S.R.g.ph === 'play' ? '<div class="row two"><button class="btn s" data-a="xqd">提議和棋</button><button class="btn s" data-a="xqr">認輸</button></div>' : '<p class="mut">輪到你的時候，這裡可以提議和棋或認輸。</p>'}`),
+  xqm: () => dlg(`${head('更多')}${S.R.g.hf && S.R.g.pool.length ? `<h3>還蓋著的棋</h3><div class="hfp">${S.R.g.pool.map(p => qp(p)).join('')}</div>` : ''}<div>${sw('xqf', S.xqf !== 0, '誇張動畫', '關掉就只滑過去，下得比較快。動畫中點一下棋盤也能跳過')}</div>${myTurn() && S.R.g.ph === 'play' ? '<button class="btn s" data-a="xqd">提議和棋</button>' : '<p class="mut">輪到你的時候，這裡可以提議和棋。</p>'}`),
 };
-function xqTitle(g) { const R = S.R; return g.win < 0 ? '和棋，不分勝負' : g.team[g.win].length > 1 ? `${XSIDE[g.win]}獲勝！` : esc(R.seats[g.rank[0]].name) + ' 獲勝！'; }
+function xqTitle(g) { const R = S.R; return g.win < 0 ? '和棋，不分勝負' : g.team[g.win].length > 1 ? (g.hf && !g.set ? g.team[g.win].map(i => esc(R.seats[i].name)).join('、') : sideName(g, g.win)) + ' 獲勝！' : esc(R.seats[g.rank[0]].name) + ' 獲勝！'; }
 
 /* ---- 音效：用雜音和滑音做出風聲、爆炸、刀聲 ---- */
 Object.assign(Snd, {
@@ -85,13 +84,13 @@ Object.assign(Snd, {
    棋盤先直接畫成走完的樣子，動畫只是把棋子「從原位演過來」。所以任何時候取消，畫面都是對的 */
 const XF = { id: 0, an: [], on: false }, xqOn = () => S.xqf !== 0 && !matchMedia('(prefers-reduced-motion:reduce)').matches;
 function xfStop() {
-  XF.id++; const was = XF.on; XF.on = false; clearTimeout(XF.t); XF.an.forEach(a => { try { a.cancel(); } catch { } }); XF.an = []; const x = $('#xqx'); if (x) x.innerHTML = ''; document.querySelectorAll('#xqp .gh, #cut .xpan').forEach(e => e.remove()); document.querySelectorAll('#xqp .xz').forEach(e => { e.style.visibility = ''; }); if (was && S.R?.g?.t === 'xq') { dotsXQ(); if (S.R.g.hf) { strip(); acts(); } }
+  XF.id++; const was = XF.on; XF.on = false; clearTimeout(XF.t); XF.an.forEach(a => { try { a.cancel(); } catch { } }); XF.an = []; const x = $('#xqx'); if (x) x.innerHTML = ''; document.querySelectorAll('#xqp .gh, #cut .xpan').forEach(e => e.remove()); document.querySelectorAll('#xqp .xz').forEach(e => { e.style.visibility = ''; }); if (was && QB(S.R?.g)) { dotsXQ(); if (S.R.g.hf) { strip(); acts(); } }
 }
 const XMS = { m: [0, 720, 560, 920, 700, 640, 660, 540], c: [0, 1280, 1080, 1100, 1000, 840, 1380, 1140], pan: 640, ck: 620, end: 2300, fu: [0, 560, 340, 340, 280, 280, 340, 220], fh: [0, 0, 170, 150, 110, 110, 190, 70] };   // fu 彈上去、fh 停住亮相
 // 這一步的演出大概多久，電腦要等演完再出手
 const xqMs = g => {
-  const l = g.last; if (!l) return 0; if (!xqOn() && S.net?.local) return 250 + (g.fx ? 1700 : 0); if (g.hf && (l.k === 'mv' || l.k === 'fl')) return (l.k === 'fl' ? (l.p & 7) === 1 ? 1950 : 370 + XMS.fu[l.p & 7] + XMS.fh[l.p & 7] : l.x ? XMS.pan + XMS.c[l.p & 7] : XMS.m[l.p & 7]) + (l.first ? 600 : l.md ? l.big ? 1000 : 500 : 0) + (g.over && g.win >= 0 ? 1500 : 0);
-  return (l.k === 'mv' ? (l.x ? XMS.pan + XMS.c[l.p & 7] : XMS.m[l.p & 7]) + (l.river ? 250 : 0) : l.k === 'undo' ? 900 : 300) + (g.over && g.win >= 0 && l.k === 'mv' ? XMS.end : 0) + (g.fx ? 1650 + (g.fx.big ? 0 : XMS.ck) : 0);
+  const l = g.last; if (!l) return 0; if (!xqOn() && S.net?.local) return 250 + (g.fx ? 1700 : 0); if (g.t === 'gm') return gmMs(g); if (g.hf && (l.k === 'mv' || l.k === 'fl')) return (l.k === 'fl' ? (l.p & 7) === 1 ? 1950 : 370 + XMS.fu[l.p & 7] + XMS.fh[l.p & 7] : l.x ? XMS.pan + XMS.c[l.p & 7] : XMS.m[l.p & 7]) + (l.first ? 600 : l.md ? l.big ? 1000 : 500 : 0) + (g.over && g.win >= 0 ? 1500 : 0);
+  return (l.k === 'mv' ? (l.x ? XMS.pan + XMS.c[l.p & 7] : XMS.m[l.p & 7]) + (l.river ? 250 : 0) : l.k === 'undo' ? 900 : l.k === 'res' && xqOn() ? 1500 : 300) + (g.over && g.win >= 0 && l.k === 'mv' ? XMS.end : 0) + (g.fx && l.k !== 'res' ? 1650 + (g.fx.big ? 0 : XMS.ck) : 0);
 };
 const XSTAR = (n, r, s) => { inkSeed = s; return 'M' + range(n * 2).map(i => { const a = i * Math.PI / n, q = i % 2 ? r * (.5 + inkR() * .12) : r * (.82 + inkR() * .3); return r1(50 + q * Math.cos(a)) + ' ' + r1(50 + q * Math.sin(a)); }).join('L') + 'Z'; };
 const XSVG = {
@@ -101,12 +100,13 @@ const XSVG = {
   crack: `<svg viewBox="0 0 100 100">${(() => { inkSeed = 21; return ['M50 50L38 36L40 24L26 8', 'M50 50L66 40L70 26L88 20', 'M50 50L64 62L62 76L78 92', 'M50 50L36 60L22 58L8 72', 'M50 50L52 70L44 82L48 98', 'M50 50L30 48L18 40L2 42', 'M50 50L76 52L84 58L99 54'].map(d => ink(d, 4.6, 1, .05, .1)).join(''); })()}</svg>`,
   bolt: `<svg viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M36 0L8 92L28 88L12 200L56 74L34 80L54 0Z" fill="${LINE}"/><path d="M37 0L16 84L35 80L20 172L48 82L27 87L47 0Z" fill="#ffe27a"/></svg>`,
   wave: `<svg viewBox="0 0 100 60"><path d="M4 58C2 30 22 8 40 14C28 18 28 32 36 38C40 20 62 8 76 18C62 22 60 34 68 40C74 30 88 26 97 34C98 46 96 54 94 58Z" fill="#8fc1cc" stroke="${LINE}" stroke-width="4" stroke-linejoin="round"/><path d="M14 54C14 40 20 30 28 26M50 54C48 42 54 32 60 28" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/></svg>`,
+  flag: `<svg viewBox="0 0 100 100"><path d="M24 12C40 2 54 22 72 12C80 8 86 8 92 12L84 54C68 44 56 62 40 54C34 51 30 52 28 54Z" fill="#fffaf0" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/><path d="M40 26C48 24 56 32 64 28M42 38C50 36 58 44 66 40" fill="none" stroke="${LINE}" stroke-width="2.500" stroke-linecap="round"/><path d="M22 8L30 96" stroke="${LINE}" stroke-width="8" stroke-linecap="round"/></svg>`,
   drop: `<svg viewBox="0 0 40 60"><path d="M20 3C8 24 4 32 4 41C4 62 36 62 36 41C36 32 32 24 20 3Z" fill="#cfe3ea" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/></svg>`,
   aura: `<svg viewBox="0 0 100 100">${range(16).map(i => `<path d="M50 50L${r1(50 + 50 * Math.cos(i * .3927))} ${r1(50 + 50 * Math.sin(i * .3927))}L${r1(50 + 50 * Math.cos(i * .3927 + .2))} ${r1(50 + 50 * Math.sin(i * .3927 + .2))}Z" fill="#f0b32e"/>`).join('')}</svg>`,
 };
 const XSAY = ['', ['駕到！', '放肆！'], ['唰！', '納命來！'], ['咚！', '踏扁你！'], ['咻！', '閃開！'], ['噠！', '飛踏！'], ['砰！', '轟爆你！'], ['踏！', '衝啊！']];
 async function xqPlay(g) {
-  const l = g.last, B = $('#xqb'), X = $('#xqx'), id = XF.id; if (!xqOn()) return xqFast(g); if (l.k !== 'mv' && l.k !== 'undo' && l.k !== 'fl') return; XF.on = true; dotsXQ();
+  const l = g.last, B = $('#xqb'), X = $('#xqx'), id = XF.id; if (!xqOn()) return xqFast(g); if (l.k !== 'mv' && l.k !== 'undo' && l.k !== 'fl' && l.k !== 'res') return; XF.on = true; dotsXQ();
   XF.t = setTimeout(() => id === XF.id && xfStop(), xqMs(g) + 2500);   // 萬一動畫卡住，也一定會結束
   const [W, H] = xqDim(), BW = B.clientWidth, BH = B.clientHeight, cw = BW / W, ch = BH / H, u = g.hf ? cw * .64 : cw, v = g.hf ? ch * .64 : ch, live = () => { if (id !== XF.id || !B.isConnected) throw XF; }, soft = p => { p.catch(() => { }); return p; };
   const an = (e, fr, ms, o = {}) => { live(); const a = e.animate(fr, { duration: ms, easing: 'ease-out', fill: 'both', ...o }); XF.an.push(a); return soft(new Promise((ok, no) => { a.onfinish = () => id === XF.id ? ok(a) : no(XF); a.oncancel = () => no(XF); })); };
@@ -123,10 +123,16 @@ async function xqPlay(g) {
   const rays = (x, y, ms = 420) => { const e = document.createElement('div'); e.className = 'xv ry'; e.style.setProperty('--x', x + 'px'); e.style.setProperty('--y', y + 'px'); e.style.setProperty('--r', u * 1.5 + 'px'); X.append(e); an(e, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .7 }, { opacity: 0 }], ms); };
   const shards = (e, x, y, k = 1, ms = 620) => { e.style.visibility = 'hidden'; const s = e.firstElementChild.outerHTML, cut = [[0, 0, 55, 0, 48, 48], [55, 0, 100, 0, 100, 42, 48, 48], [100, 42, 100, 100, 62, 100, 48, 48], [62, 100, 18, 100, 48, 48], [18, 100, 0, 100, 0, 52, 48, 48], [0, 52, 0, 0, 48, 48]]; cut.forEach((c, i) => { const w = e.offsetWidth * k, q = spr(s, x, y, w, 'sh'), a = -2.5 + i * 1.05 + Math.random() * .5, f = (2.4 + Math.random() * 2.6) * u * k; q.style.clipPath = `polygon(${range(c.length / 2).map(j => c[j * 2] + '% ' + c[j * 2 + 1] + '%').join()})`; an(q, [{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * f}px,${Math.sin(a) * f - u}px) rotate(${(Math.random() - .5) * 700}deg)`, opacity: 1, offset: .55, easing: 'ease-in' }, { transform: `translate(${Math.cos(a) * f * 1.5}px,${Math.sin(a) * f + 5 * u}px) rotate(${(Math.random() - .5) * 1400}deg)`, opacity: 0 }], ms); }); };
   const el = q => $(`#xqp [data-q="${q}"]:not(.gh)`);
+  const over = () => { XF.on = false; if (g.hf) { strip(); acts(); } if (g.over) xfStop(); else { clearTimeout(XF.t); XF.t = setTimeout(() => id === XF.id && xfStop(), 750); } dotsXQ(); };   // 棋已經走完，可以操作了；剩下的煙和字讓它自己散掉
   try {
+    if (g.t === 'gm' && l.k !== 'res') { await gmPlay(g, { an, wait, later, P, T, spr, under, word, dust, pow, shake, hop, veil, rays, el, u, BW, BH }); return over(); }
     if (l.k === 'undo') {   // 時光倒流
       Snd.xq('back'); veil('rgba(31,80,120,.4)', [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], 860); rays(BW / 2, BH / 2, 860); word('時光倒流！', BW / 2, BH / 2, 1.35, -5, 860);
       l.un.forEach(([f, t, x], i) => { const e = el(f), [a, b] = P(f), [c, d] = P(t); if (e) an(e, [T(c - a, d - b), T((c - a) / 2, (d - b) / 2, 1.4, 1.4, 0, -180), T(0, 0, 1, 1, 0, -360)], 420, { delay: 140 + i * 230, easing: 'ease-in-out' }); const w = x && el(t); if (w) an(w, [{ transform: 'scale(0) rotate(200deg)' }, { transform: 'scale(1.4)', offset: .7 }, { transform: 'none' }], 320, { delay: 300 + i * 230 }); }); await wait(880); return xfStop();
+    }
+    if (l.k === 'res') {   // 認輸：舉白旗，自己的棋從帥開始一顆一顆倒下去
+      const lose = 1 - g.win, mine = [...document.querySelectorAll('#xqp .xz')].filter(e => { const p = g.b[+e.dataset.q]; return p && (xqG() ? p - 1 === lose : p !== 16 && p >> 3 === lose); }), K = mine.reduce((a, e) => !a || (g.b[+e.dataset.q] & 7) < (g.b[+a.dataset.q] & 7) ? e : a, null), [a, b] = K ? P(+K.dataset.q) : [BW / 2, BH / 2]; Snd.xq('womp'); mine.forEach(e => { const [c, d] = P(+e.dataset.q), t = 260 + Math.hypot(c - a, d - b) / u * 62; an(e.firstElementChild, [{ transform: 'none', filter: 'none' }, { transform: 'translateY(-34%) rotate(-24deg)', filter: 'none', offset: .45 }, { transform: 'translateY(8%) rotate(64deg) scale(.96)', filter: 'grayscale(1) brightness(.62)' }], 340, { delay: t, fill: 'backwards' }); });
+      for (const i of [2, 5, 8]) later(260 + i * 80, () => Snd.xq('step')); const f = spr(XSVG.flag, Math.max(u, Math.min(BW - u, a + u * .6)), Math.max(u * 1.2, b - u * 1.1), u * 2.8); an(f, [{ transform: 'translateY(40%) scale(0)' }, { transform: 'translateY(0) scale(1.15)', offset: .14 }, ...range(6).map(i => ({ transform: `rotate(${i % 2 ? 12 : -12}deg)`, offset: .24 + i * .11 })), { transform: 'rotate(0)', opacity: 0 }], 1350); word('投降！', BW / 2, b > BH / 2 ? BH * .3 : BH * .7, 2.2, -8, 1200); await wait(1300); return xfStop();
     }
     const m = el(l.t), k = l.p & 7, [x1, y1] = P(l.t), [x0, y0] = P(l.f ?? l.t), dx = x0 - x1, dy = y0 - y1, L = Math.hypot(dx, dy) || 1, ux = -dx / L, uy = -dy / L, ang = Math.atan2(uy, ux) * 57.296, red = !(l.p >> 3); let w = null; m.classList.add('mv');
     if (l.x) { m.insertAdjacentHTML('beforebegin', qz(l.t, l.x, 'gh')); w = $('#xqp .gh'); m.style.transform = ''; an(m, [T(dx, dy), T(dx, dy)], 1); await panel(); }
@@ -224,11 +230,11 @@ async function xqPlay(g) {
       await an(big, [T(a - cx, b - cy), T(0, 0, z * 1.12, z * 1.12, 0, 360), T(0, 0, z, z, 0, 360)], 430); an(big, range(21).map(i => T((i % 2 ? 1 : -1) * u * (.04 + i * .006), 0, z, z, 0, 360 + (i % 2 ? 3 : -3))), 560, { easing: 'linear' }); const c = spr(XSVG.crack, cx, cy, u * 3.6, 'xtop'); an(c, [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(30% at 50% 50%)', offset: .35 }, { clipPath: 'circle(30% at 50% 50%)', offset: .6 }, { clipPath: 'circle(75% at 50% 50%)' }], 540, { easing: 'linear' }); Snd.xq('step'); later(200, () => Snd.xq('step')); later(400, () => Snd.xq('hit')); await wait(560); c.remove(); K.style.visibility = '';
       Snd.xq('boom'); veil('#fffaf0', [{ opacity: 1 }, { opacity: 0 }], 320); pow(cx, cy, 9, 'pow', 620); shards(big, cx, cy, z, 900); shake(.5, 620); hop(cx, cy, .9); word(t, cx, cy, 2.9, -8, 1150); await wait(1000); cutin(S.R.seats[l.s], t, 'h'); await wait(150);
     }
-    XF.on = false; if (g.hf) { strip(); acts(); } if (g.over) xfStop(); else { clearTimeout(XF.t); XF.t = setTimeout(() => id === XF.id && xfStop(), 750); } dotsXQ();   // 棋已經走完，可以操作了；剩下的煙和字讓它自己散掉
+    over();
   } catch (e) { if (e !== XF) { console.error(e); if (id === XF.id) xfStop(); } }
 }
 function xqFast(g) {
-  const l = g.last; if (l.k === 'fl') { Snd.xq('step'); const e = $(`#xqp [data-q="${l.t}"]`); if (e && !matchMedia('(prefers-reduced-motion:reduce)').matches) XF.an.push(e.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 180 })); return; } if (l.k !== 'mv') return; const [W, H] = xqDim(), e = $(`#xqp [data-q="${l.t}"]`), B = $('#xqb'), [a, b] = xqAt(l.f), [c, d] = xqAt(l.t); if (!e) return; Snd.xq(l.x ? 'hit' : 'step'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; e.classList.add('mv');
+  const l = g.last; if (g.t === 'gm') { Snd.xq(l.ev || l.bk ? 'hit' : 'step'); const e = l.k === 'mv' && $(`#xqp [data-q="${l.q}"]`); if (e && !matchMedia('(prefers-reduced-motion:reduce)').matches) XF.an.push(e.animate([{ transform: 'scale(1.8)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 160 })); return; } if (l.k === 'fl') { Snd.xq('step'); const e = $(`#xqp [data-q="${l.t}"]`); if (e && !matchMedia('(prefers-reduced-motion:reduce)').matches) XF.an.push(e.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 180 })); return; } if (l.k !== 'mv') return; const [W, H] = xqDim(), e = $(`#xqp [data-q="${l.t}"]`), B = $('#xqb'), [a, b] = xqAt(l.f), [c, d] = xqAt(l.t); if (!e) return; Snd.xq(l.x ? 'hit' : 'step'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; e.classList.add('mv');
   const an = e.animate([{ transform: `translate(${(a - c) * B.clientWidth / W}px,${(b - d) * B.clientHeight / H}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); XF.an.push(an);
 }
 /* ---- 語音和提示 ---- */
@@ -238,8 +244,8 @@ function fxXQ(g) {
   S.hintUp = null; const l = g.last, seat = S.R.seats[g.fx?.s ?? l.s], ms = xqMs(g), on = xqOn(), say = (s, k) => Snd.say(S.R.seats[s], k), nm = i => S.R.seats[i].name;
   if (l.k === 'fl' && Snd.waiting < 2) setTimeout(() => S.R?.g === g && say(l.s, [xqWord(l.p)]), on ? ms - (l.first ? 600 : l.md ? l.big ? 1000 : 500 : 0) - (g.over ? 1500 : 0) - 330 : 0);
   if (l.k === 'fl' && l.md && !on) bubble(l.s, l.md === 'bad' ? '慘了…' : '賺到！');
-  if (l.k === 'mv' || (g.hf && g.fx && l.k === 'fl')) { if (l.k === 'mv' && Snd.waiting < 2 && (l.x || !g.hf)) say(l.s, l.x ? [xqWord(l.p), 'mc', xqWord(l.x)] : xqSay(l)); const at = Math.max(0, g.hf ? ms - 1000 : ms - (g.fx ? 1650 : 0) - (g.over ? 300 : 200)); if (g.fx) { if (!on) setTimeout(() => S.R?.g === g && cutin(seat, g.fx.text, 'h'), 260); setTimeout(() => { if (S.R?.g !== g) return; const c = g.over ? quip(seat.id, 'cw') ? 'cw' : 'win' : l.ck && quip(seat.id, 'cx') ? 'cx' : null; if (l.ck) say(l.s, ['qg']); if (c) { say(l.s, [c]); if (quip(seat.id, c)) setTimeout(() => bubble(l.s, quip(seat.id, c)), 500); } }, on ? at : 300); } }
-  else if (l.k === 'ask') { bubble(l.s, l.w === 'u' ? '拜託，讓我悔一步！' : '和棋好不好？'); Snd.fx('turn'); } else if (l.k === 'no') { bubble(l.s, l.w === 'u' ? '起手無回！' : '不要，繼續下！'); Snd.fx('bad'); } else if (l.k === 'undo') bubble(l.s, '謝啦，再想一下'); else if (l.k === 'draw') { toast('雙方同意和棋', 3000); Snd.fx('turn'); } else if (l.k === 'res') { cutin(seat, '我認輸…', 's'); Snd.xq('gong'); }
-  if (g.over) setTimeout(() => { if (S.R?.g !== g) return; if (g.win >= 0) Snd.fx('win'); else if (l.k === 'mv') toast(g.why + '，和棋', 4000); const z = g.rank.at(-1), t = quip(S.R.seats[z]?.id, 'xcl'); if (t && g.win >= 0 && z !== l.s) { say(z, ['cl']); setTimeout(() => bubble(z, t), 900); } }, ms);
+  if (l.k === 'mv' || (g.hf && g.fx && l.k === 'fl')) { if (g.t === 'gm') { const w = gmSay(l); if (w && Snd.waiting < 2 && !g.over) setTimeout(() => S.R?.g === g && say(l.s, w), on ? 260 : 0); } else if (l.k === 'mv' && Snd.waiting < 2 && (l.x || !g.hf)) say(l.s, l.x ? [xqWord(l.p), 'mc', xqWord(l.x)] : xqSay(l)); const at = Math.max(0, g.hf || g.t === 'gm' ? ms - 1000 : ms - (g.fx ? 1650 : 0) - (g.over ? 300 : 200)); if (g.fx) { if (!on) setTimeout(() => S.R?.g === g && cutin(seat, g.fx.text, 'h'), 260); setTimeout(() => { if (S.R?.g !== g) return; const c = g.over ? quip(seat.id, 'cw') ? 'cw' : 'win' : l.ck && quip(seat.id, 'cx') ? 'cx' : null; if (l.ck) say(l.s, ['qg']); if (l.ev === 'five') say(l.s, ['g5']); if (c) { say(l.s, [c]); if (quip(seat.id, c)) setTimeout(() => bubble(l.s, quip(seat.id, c)), 500); } }, on ? at : 300); } }
+  else if (l.k === 'ask') { bubble(l.s, l.w === 'u' ? '拜託，讓我悔一步！' : '和棋好不好？'); Snd.fx('turn'); } else if (l.k === 'no') { bubble(l.s, l.w === 'u' ? '起手無回！' : '不要，繼續下！'); Snd.fx('bad'); } else if (l.k === 'undo') bubble(l.s, '謝啦，再想一下'); else if (l.k === 'draw') { toast('雙方同意和棋', 3000); Snd.fx('turn'); } else if (l.k === 'res') setTimeout(() => S.R?.g === g && cutin(seat, '我認輸…', 's'), on ? 1050 : 0);
+  if (g.over) setTimeout(() => { if (S.R?.g !== g) return; if (g.win >= 0) Snd.fx('win'); else if (l.k === 'mv') toast(g.why + '，和棋', 4000); const z = g.rank.at(-1), t = quip(S.R.seats[z]?.id, 'cl'); if (t && g.win >= 0 && (z !== l.s || l.k === 'res')) { say(z, ['cl']); setTimeout(() => bubble(z, t), 900); } }, ms);
   if (myTurn() && !S.net.local) { if (!S.big) setTimeout(() => S.R?.g === g && Snd.fx('turn'), ms); try { navigator.vibrate?.(60); } catch { } }
 }

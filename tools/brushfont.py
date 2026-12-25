@@ -34,14 +34,16 @@ add('烤', path('炒', {1, 4}), fit(path('考'), 420, 966))
 K = pathops.op(fit(path('口'), 44, 300, 206, 628), fit(path('口'), 70, 326, 224, 646), pathops.PathOp.UNION)   # 疊兩次，讓偏旁跟右半邊一樣粗
 for a, b in zip('咻咚噠唰啊', '休冬達刷阿'): add(a, K, fit(path(b), 336, 966))
 add('砰', path('砲', {1, 2}), fit(path('平'), 430, 966))
+add('擋', path('担', {0}), fit(path('當'), 392, 966))
 add('俥', man, fit(path('車'), 320, 966)); add('傌', man, fit(path('馬'), 330, 966)); add('份', man, fit(path('分'), 340, 966)); add('佬', man, fit(path('老'), 330, 966)); add('你', man, fit(path('称', {1, 2, 3}), 360, 960))
 for t in f['cmap'].tables:                     # 寫法幾乎一樣的異體字，直接借用
     if t.isUnicode():
         for a, b in zip('內產戶晚絕擊數慘', '内産戸晩絶撃数惨'):
             if ord(b) in t.cmap: t.cmap[ord(a)] = t.cmap[ord(b)]
 text = ''
-for n in ['engine', 'mahjong', 'xiangqi', 'banqi', 'drama', 'aidrama']:
+for n in ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'drama', 'aidrama']:
     s = open(f'{ROOT}/src/{n}.js', encoding='utf8').read(); text += ''.join(re.findall(r"(?:title|t|text|real|name): ?[`']([^`']*)[`']", s)) + ''.join(re.findall(r"text: ?[^}]*", s))
+text += '五子棋活三衝四雙四三連線擋住投降認輸黑棋白棋一二五'
 text += '半盤全盤暗棋慘了賺到全滅困斃點數獲勝二三四五六七八九連殺逆襲以小吃大我是紅方黑方叭喝翻現'
 text += '象棋帥仕相俥傌炮兵將士象車馬包卒楚河漢界將軍將死困斃絕殺和棋認輸咻砰轟咚唰斬噠踏衝啊擊過河駕到放肆扁飛躍時光倒流爆破殺納命來踏扁你閃開飛踏轟爆踹走好險和平一二三四五六七八九進退平紅黑方吃我來閃開納命天降壓陣出擊前後中'
 text += '阿米桌遊社跳棋拉密大老二麻將狗血劇場AI短劇內鬼是我又輪到你了同花順葫蘆鐵支對子單張胡自摸碰槓吃聽破冰超級連跳八分音符爽文大結局意猶未盡的虐心等續集全家反擊成功反派得逞平手剪刀石頭布歡迎回來準備好開始時間到贏家冠軍王0123456789%，。！？…「」～・ABCDEFGHIJKLMNOPQRSTUVWXYZ'

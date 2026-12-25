@@ -35,7 +35,7 @@ const BQ = (() => {
   const START = () => [0, 8].flatMap(s => [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7].map(p => p + s));
   function next(g) { g.c = 1 - g.c; g.turn = XQ.seatNow(g); }
   function act(g0, s, a) {
-    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null; const o = XQ.talk(g, s, a, g => { g.run = [0, 0]; return XQ.unplay(g); }); if (o) return o;
+    const g = clone(g0); if (a.res) return XQ.quit(g, a.s ?? s); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null; const o = XQ.talk(g, s, a, g => { g.run = [0, 0]; return XQ.unplay(g); }); if (o) return o;
     if (a.up != null) {   // 翻棋
       const q = a.up; need(g.b[q] === UP, '這顆已經翻開了'); const p = g.pool.splice(Math.random() * g.pool.length | 0, 1)[0], first = !g.set; g.b[q] = p; g.n++; g.h = []; g.ix[g.c]++; g.run[g.c] = 0;
       if (first) { g.set = 1; if (p >> 3 !== g.c) { g.team.reverse(); g.ix.reverse(); g.run.reverse(); g.c = 1 - g.c; } }   // 第一顆翻到什麼色，就是什麼色

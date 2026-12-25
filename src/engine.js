@@ -69,30 +69,36 @@ const CC = (() => {
   }
   function init(n, opt) {
     const home = SEATS[n];
-    return { t: 'cc', n: 0, home, far: !!opt.far, p: home.map(h => [...homes[h]]), prev: home.map(() => null), turn: Math.random() * n | 0, rank: [], over: false, last: null, fx: null };
+    return { t: 'cc', n: 0, home, far: !!opt.far, p: home.map(h => [...homes[h]]), prev: home.map(() => null), turn: Math.random() * n | 0, rank: [], out: [], over: false, last: null, fx: null };
+  }
+  // 只剩一個人還在走就結束。認輸的排最後，越早認輸越後面；all 是不等了，照目前進度排
+  function settle(g, all) {
+    const n = g.p.length, far = s => sum(g.p[s].map(c => dist(c, tips[(g.home[s] + 3) % 6]))), on = range(n).filter(s => !g.rank.includes(s) && !g.out.includes(s)); if (on.length > 1 && !all) return false;
+    g.rank.push(...on.sort((a, b) => far(a) - far(b)), ...[...g.out].reverse()); g.over = true; g.pts = range(n).map(s => n - 1 - g.rank.indexOf(s)); return true;
+  }
+  // 認輸：隨時都可以。棋子全部收走，免得擋到別人的路
+  function quit(g, s, all) {
+    need(!g.over, '這一盤已經結束了'); need(!g.rank.includes(s) && !g.out.includes(s), '你已經下完了'); g.n++; g.out.push(s); g.p[s] = []; g.last = { k: 'res', s }; g.fx = null;
+    if (settle(g, all)) { g.why = g.p.length === 2 ? '認輸' : all ? '真人都認輸了，剩下的照進度排名' : '有人認輸，提早結束'; return g; } return g.turn === s ? next(g) : g;
   }
   function next(g) {
-    const n = g.p.length;
-    if (g.rank.length >= n - 1) {
-      range(n).forEach(s => g.rank.includes(s) || g.rank.push(s));
-      g.over = true; g.pts = range(n).map(s => n - 1 - g.rank.indexOf(s)); return g;
-    }
+    const n = g.p.length; if (settle(g)) return g;
     for (let k = 1; k <= n; k++) {
       const s = (g.turn + k) % n;
-      if (g.rank.includes(s)) continue;
+      if (g.rank.includes(s) || g.out.includes(s)) continue;
       if (g.p[s].some(c => moves(g, s, c).size)) { g.turn = s; break; }
     }
     return g;
   }
   function act(g0, s, a) {
-    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你');
+    const g = clone(g0); g.out ||= []; if (a.res) return quit(g, a.s ?? s, a.end); need(!g.over && g.turn === s, '還沒輪到你');
     const i = g.p[s].indexOf(a.from); need(i >= 0, '這不是你的棋子');
     const path = moves(g, s, a.from).get(a.to); need(path, '跳不到那裡');
     g.p[s][i] = a.to; g.prev[s] = [a.from, a.to]; g.n++; g.last = { s, i, path }; g.fx = null;
     const hops = path.length - 1;
     if (hops >= 4) g.fx = { s, text: hops + ' 連跳！' };
     if (!g.rank.includes(s) && finished(g, s)) { g.rank.push(s); g.fx = { s, text: g.rank.length === 1 ? '全員抵達！' : '第 ' + g.rank.length + ' 名！', big: 1 }; }
-    for (const r of [...g.rank]) if (g.rank.length < g.p.length - 1) for (const o of new Set(swapOut(g, r))) {
+    for (const r of [...g.rank]) if (g.rank.length + g.out.length < g.p.length - 1) for (const o of new Set(swapOut(g, r))) {
       (g.last.sw ||= []).push([r, o]); if (!g.rank.includes(o) && finished(g, o)) g.rank.push(o);
     }
     return next(g);

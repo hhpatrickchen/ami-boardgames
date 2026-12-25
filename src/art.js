@@ -99,3 +99,4 @@ const FAM = [
 const face = (i, m) => { inkSeed = 11 + i * 101; const x = FAM[i](m); return i === 6 ? `<g transform="translate(3 5.500) scale(.95 .955)">${x}</g>` : x; };   // 月奶奶的髮髻比較高，縮一點才不會被切到
 const SPRITE = INKDEF + CASTBG.map((s, i) => `<symbol id="bg${i}" viewBox="0 0 120 120"><rect width="120" height="120" fill="${CAST[i].bg}"/>${s}</symbol>`).join('') + CAST.map((_, i) => ['', 'h', 's'].map(m => `<symbol id="av${i}${m}" viewBox="0 0 120 120" overflow="hidden">${face(i, m)}</symbol>`).join('')).join('');
 const av = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:${CAST[i].bg}" viewBox="0 0 120 120" aria-hidden="true"><use class="abg" href="#bg${i}"/><use href="#av${i}${m}"/></svg>`;
+const $defs = [];   // 其他檔案要加的共用圖形，畫面載入時一起放進去

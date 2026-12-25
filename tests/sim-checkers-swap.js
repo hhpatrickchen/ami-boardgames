@@ -21,3 +21,10 @@ for (const [n, far, k] of [[6, true, 60], [6, false, 15], [5, true, 20], [4, tru
   for (let i = 0; i < k; i++) { let g = CC.init(n, { far }), t = 0, w = 0; while (!g.over) { assert(++t < 1500, '卡住了'); g = CC.act(g, g.turn, CC.ai(g, g.turn, 0)); w ||= g.last.sw ? 1 : 0; assert.equal(new Set(g.p.flat()).size, n * 10); } assert.equal(new Set(g.rank).size, n); sw += w; long = Math.max(long, t); }
   console.log(`${n} 人${far ? '超級跳' : ''} ${k} 盤都走完，${sw} 盤有換位，最長 ${long} 步`);
 }
+{ // 認輸：棋子收走、不擋路、排最後；不用等輪到自己；輪到的人不變；越早認輸越後面
+  let g = CC.init(4, {}); g.turn = 1; g = CC.act(g, 1, { res: 1, s: 3 }); assert(!g.over && g.turn === 1 && !g.p[3].length && g.out.join() === '3' && g.last.k === 'res'); assert.throws(() => CC.act(g, 1, { res: 1, s: 3 }), /已經下完/);
+  g = CC.act(g, 1, { res: 1, s: 1 }); assert(!g.over && g.turn === 2, '認輸的人正好輪到，要換下一位'); for (let i = 0; i < 40; i++) { assert([0, 2].includes(g.turn)); g = CC.act(g, g.turn, CC.ai(g, g.turn, 1)); } g = CC.act(g, g.turn, { res: 1, s: 0 }); assert(g.over); assert.deepEqual(g.rank, [2, 0, 1, 3]); assert.deepEqual(g.pts, [2, 1, 3, 0]);
+  g = CC.act(CC.init(2, {}), 0, { res: 1, s: 1 }); assert(g.over && g.why === '認輸' && g.pts.join() === '1,0'); g = CC.act(CC.init(3, {}), 0, { res: 1, s: 0, end: 1 }); assert(g.over && g.rank.at(-1) === 0 && g.rank.length === 3, '只剩電腦就直接結束');
+  const old = CC.init(3, {}); delete old.out; assert(CC.act(old, old.turn, CC.ai(old, old.turn, 1)).out, '更新前的牌局還能繼續');
+  for (let i = 0; i < 20; i++) { let g = CC.init(6, { far: i % 2 }), t = 0; while (!g.over) { assert(++t < 1500, '有人認輸後卡住'); g = t % 40 === 20 && g.out.length < 4 ? CC.act(g, g.turn, { res: 1, s: g.turn }) : CC.act(g, g.turn, CC.ai(g, g.turn, 0)); } assert.equal(new Set(g.rank).size, 6); } console.log('認輸都正常');
+}

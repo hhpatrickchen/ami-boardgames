@@ -5,7 +5,7 @@ const L = require('./lib');
   for (const [w, h, big] of [[390, 760, false], [340, 640, true], [1100, 760, false]]) {
     const p = await L.page(b, { viewport: { width: w, height: h } }); await p.goto('http://localhost:8099/');
     await p.evaluate(big => { S.profs[0].name = '小寶'; saveProfs(); Snd.voxOn = Snd.sfxOn = false; S.big = big; document.body.classList.toggle('big', big); }, big);
-    for (const g of ['rk', 'b2', 'mj', 'cc', 'xq', 'hf']) {
+    for (const g of ['rk', 'b2', 'mj', 'cc', 'xq', 'hf', 'gm']) {
       await p.evaluate(g => { S.game = g === 'hf' ? 'xq' : g; disk.set('hf', g === 'hf' ? 1 : 0); S.R = null; vHome(); document.querySelector('[data-a="solo"]').click(); }, g); await p.waitForTimeout(250);
       if (g === 'cc' || g === 'hf') { const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) no('準備室超出畫面', o); }
       await p.evaluate(() => [...document.querySelectorAll('button')].find(x => /開始/.test(x.textContent)).click()); await p.waitForTimeout(500);
@@ -17,6 +17,8 @@ const L = require('./lib');
         if (g === 'cc') { const G = clone(S.R.g), me = S.R.seats.findIndex(s => !s.ai); G.turn = me; clearTimeout(S.aiT); S.R = { ...S.R, g: G }; S.sel.clear(); vGame(); const from = G.p[me].find(c => CC.moves(G, me, c).size), n = CC.moves(G, me, from).size, [x, y] = XY(from, S.ccView), q = new DOMPoint(x, y).matrixTransform($('#cc').getScreenCTM()); tapCC({ clientX: q.x, clientY: q.y }); const d = document.querySelectorAll('#ccd circle').length; if (d !== n + 1) out.push(`跳棋點了棋子，應該亮 ${n} 個落點，實際 ${d - 1}`); }
         if (g === 'xq') { const q = R(document.querySelector('#xqb')); if (q.left < 0 || q.right > innerWidth || q.bottom > innerHeight || Math.abs(q.width / q.height - .9) > .02) out.push('棋盤超出畫面或變形'); if (q.width < Math.min(innerWidth, innerHeight * .9) * .62) out.push('棋盤太小 ' + (q.width | 0)); if (document.querySelectorAll('#xqp .xz').length !== 32) out.push('棋子不是 32 顆'); const s = R(document.querySelector('.say')), a = R(document.querySelector('.acts')); if (a.bottom > innerHeight + 1 || q.bottom > s.top + 1) out.push('棋盤蓋到按鈕'); }
         if (g === 'hf') { const q = R(document.querySelector('#xqb')), z = document.querySelectorAll('#xqp .xz'), c = R(z[0]); if (q.left < 0 || q.right > innerWidth || q.bottom > innerHeight || Math.abs(c.width / c.height - 1) > .03) out.push('半盤超出畫面或變形'); if (c.width < 42) out.push('格子太小，不好點 ' + c.width); if (z.length !== 32) out.push('棋子不是 32 顆'); if (q.bottom > R(document.querySelector('.say')).top + 1 || R(document.querySelector('.acts')).bottom > innerHeight + 1) out.push('棋盤蓋到按鈕'); }
+        if (g === 'gm') { const q = R(document.querySelector('#xqb')); if (q.left < 0 || q.right > innerWidth || q.bottom > innerHeight || Math.abs(q.width / q.height - 1) > .02) out.push('五子棋棋盤超出畫面或變形'); if (q.width / 13 < 24) out.push('五子棋格子太小 ' + (q.width / 13)); if (R(document.querySelector('.acts')).bottom > innerHeight + 1) out.push('按鈕超出畫面'); }
+        if (['cc', 'xq', 'hf', 'gm'].includes(g)) { if (!document.querySelector('[data-a=resign]')) out.push('沒有認輸按鈕'); document.querySelectorAll('.acts .btn').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || R(e).right > innerWidth + 1) out.push('按鈕字被切掉 ' + e.textContent); }); }
         if (document.documentElement.scrollWidth > innerWidth) out.push('整頁超出寬度'); return out;
       }, g); r.forEach(x => no(`${w}px ${g}`, x));
     }
