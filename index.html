@@ -2976,7 +2976,7 @@ function bCC() {
   S.ccN = g.n; S.ccP = g.p; dots();
 }
 function dots() {
-  const g = S.R.g, k = S.ccView, from = S.sel.size ? [...S.sel][0] : null, d = $('#d4cec1'); if (!d) return; let h = '';
+  const g = S.R.g, k = S.ccView, from = S.sel.size ? [...S.sel][0] : null, d = $('#ccd'); if (!d) return; let h = '';
   if (from == null) for (const c of tips() || []) { const [x, y] = XY(c, k); h += `<circle class="hint" cx="${x}" cy="${y}" r="14.5" fill="var(--yel)" stroke="${LINE}" stroke-width="1.500"/>`; }
   if (g.last) h += `<path d="M${g.last.path.map(c => XY(c, k)).join('L')}" fill="none" stroke="${PC[g.last.s]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>`;
   if (from != null) { const [x, y] = XY(from, k); h += `<circle cx="${x}" cy="${y}" r="15" fill="var(--yel)" stroke="${LINE}" stroke-width="2.500"/>` + [...CC.moves(g, g.turn, from).keys()].map(c => { const [a, b] = XY(c, k), t = S.hintTo === c; return `<circle class="${t ? 'hint' : ''}" cx="${a}" cy="${b}" r="${t ? 11 : 8.5}" fill="${t ? 'var(--red)' : 'var(--yel)'}" stroke="${LINE}" stroke-width="2.200"/>`; }).join(''); }

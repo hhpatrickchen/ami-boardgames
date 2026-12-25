@@ -16,6 +16,8 @@ new Function(FILES.map(f => read(f + '.js')).join('\n;\n'));   // 合起來再�
 const css = read('head.html').replace(/\/\*[^]*?\*\//g, '').replace(/@media[^{]*\{((?:[^{}]*\{[^}]*\})*)\s*\}/g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, ''), own = {};
 for (const [, sel, body] of css.slice(css.indexOf('<style>') + 7).matchAll(/([^{}]+)\{([^{}]*)\}/g)) for (const one of sel.split(',')) { const m = /^\s*\.([\w-]+)\s*$/.exec(one); if (m) (own[m[1]] ||= []).push(body); }
 const dup = Object.keys(own).filter(k => own[k].length > 1 && !['zt', 'zb'].includes(k)); if (dup.length) throw new Error('head.html 有樣式撞名：' + dup.join('、'));
+// 程式要找的 id 一定要真的存在（以前換顏色時把 '#ccd' 當成色碼改掉，跳棋的落點就不見了）
+const all = read('head.html') + FILES.map(f => read(f + '.js')).join('\n'), ids = new Set([...all.matchAll(/id="([\w-]+)/g)].map(m => m[1])), lost = [...new Set([...all.matchAll(/(?:\$|closest|querySelector)\('#([\w-]+)/g)].map(m => m[1]))].filter(x => !ids.has(x)); if (lost.length) throw new Error('找不到這些 id：' + lost.join('、'));
 fs.mkdirSync(at('dist'), { recursive: true });
 fs.writeFileSync(at('index.html'), html.replace('<!--PWA-->', () => PWA));
 fs.writeFileSync(at('dist', 'claude.html'), html.replace('<!--PWA-->\n', ''));
