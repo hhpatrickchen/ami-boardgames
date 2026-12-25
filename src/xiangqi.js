@@ -86,20 +86,22 @@ const XQ = (() => {
     const n = g.team[0].length + g.team[1].length; g.over = true; g.why = why; g.ph = 'play'; g.q = null;
     g.pts = range(n).map(i => win < 0 ? 0 : seatSide(g, i) === win ? 1 : -1); g.rank = range(n).sort((a, b) => g.pts[b] - g.pts[a] || a - b); g.win = win; return g;
   }
-  function act(g0, s, a) {
-    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null;
+  /* 悔棋、和棋、認輸：全盤和半盤共用。undo 負責把棋退回去；不是這幾種動作就回傳 null。時間用總手數 n 算 */
+  function talk(g, s, a, undo) {
     if (g.ph === 'ask') {
       const { k, s: w } = g.q; g.n++; g.ph = 'play'; g.q = null; g.turn = w;
-      if (!a.yes) { g.no = g.h.length; g.last = { k: 'no', s, w: k }; return g; }
+      if (!a.yes) { g.no = g.n; g.last = { k: 'no', s, w: k }; return g; }
       if (k === 'd') { g.last = { k: 'draw', s }; return finish(g, -1, '雙方同意和棋'); }
-      const un = []; for (let i = 0; i < 2 && g.h.length; i++) { const x = g.h.pop(), o = open(x); back(g.b, x); g.c = 1 - g.c; g.ix[g.c]--; un.push([o.f, o.t, o.x]); if (o.x) g.lost.splice(g.lost.lastIndexOf(o.x), 1); }
-      g.turn = seatNow(g); g.ch = checked(g.b, g.c); g.last = { k: 'undo', s: w, un }; return g;
+      g.last = { k: 'undo', s: w, un: undo(g) }; g.turn = seatNow(g); return g;
     }
     if (a.res) { g.n++; g.last = { k: 'res', s }; g.fx = { s, text: '認輸', res: 1 }; return finish(g, 1 - g.c, '認輸'); }
-    if (a.ask) {
-      need(a.ask === 'd' || a.ask === 'u', '沒有這個動作'); need(g.h.length >= g.no + 6, '剛剛被拒絕，過幾手再問'); if (a.ask === 'u') need(g.h.length >= 2, '還沒有棋可以悔'); else need(g.h.length >= 10, '才剛開始，再下一下');
-      g.n++; g.ph = 'ask'; g.q = { k: a.ask, s }; g.last = { k: 'ask', s, w: a.ask }; const T = g.team[1 - g.c]; g.turn = T[(g.ix[1 - g.c]) % T.length]; return g;
-    }
+    if (!a.ask) return null;
+    need(a.ask === 'd' || a.ask === 'u', '沒有這個動作'); need(g.n >= g.no + 6, '剛剛被拒絕，過幾手再問'); if (a.ask === 'u') need(g.h.length >= 2, g.hf ? '剛翻過棋，翻開就不能蓋回去了' : '還沒有棋可以悔'); else need(g.n >= 10, '才剛開始，再下一下');
+    g.n++; g.ph = 'ask'; g.q = { k: a.ask, s }; g.last = { k: 'ask', s, w: a.ask }; const T = g.team[1 - g.c]; g.turn = T[g.ix[1 - g.c] % T.length]; return g;
+  }
+  const unplay = g => { const un = []; for (let i = 0; i < 2 && g.h.length; i++) { const x = g.h.pop(), o = open(x); back(g.b, x); g.c = 1 - g.c; g.ix[g.c]--; un.push([o.f, o.t, o.x]); if (o.x) g.lost.splice(g.lost.lastIndexOf(o.x), 1); } return un; };
+  function act(g0, s, a) {
+    const g = clone(g0); need(!g.over && g.turn === s, '還沒輪到你'); g.fx = null; const o = talk(g, s, a, g => { const un = unplay(g); g.ch = checked(g.b, g.c); return un; }); if (o) return o;
     const { f, t } = a, p = g.b[f]; need(p && sideOf(p) === g.c, '這不是你的棋子'); const L = legal(g.b, g.c); need(L.includes(f * 90 + t), checked(g.b, g.c) ? '被將軍了，這樣走擋不住' : '這樣走不行'); need(!banned(g, f, t), '一直將軍算長將，要換一手');
     const x = g.b[t], c = g.c, over = !!(R(f) >= 5) !== !!(R(t) >= 5), text = note(g.b, f, t), via = (p & 7) === 6 && x ? (() => { for (const L of RAY[f]) if (L.includes(t)) return L.find(q => g.b[q]); })() : null;
     g.b[t] = p; g.b[f] = 0; const ck = checked(g.b, 1 - c); g.h.push(pack(f, t, x, ck ? 1 : 0)); if (g.h.length > 130) g.h.shift(); if (x) g.lost.push(x);
@@ -171,6 +173,5 @@ const XQ = (() => {
     return mv(r.m);
   }
   const hangs = (g, m) => { const b = [...g.b], t = m % 90; b[t] = b[m / 90 | 0]; b[m / 90 | 0] = 0; return legal(b, 1 - g.c).some(x => x % 90 === t) && !legal(b, g.c).some(x => x % 90 === t); };
-  return { name: '象棋', min: 2, max: 4, solo: 2, nm, sideOf, seatSide, START, R, C, RAY, gen, legal, all, moves, checked, hitters, repeat, note, open, quiet, score, think, init, act, ai, HAN };
+  return { name: '象棋', min: 2, max: 4, solo: 2, nm, sideOf, seatSide, seatNow, finish, talk, unplay, pack, START, R, C, RAY, gen, legal, all, moves, checked, hitters, repeat, note, open, quiet, score, think, init, act, ai, HAN };
 })();
-GAMES.xq = XQ;
