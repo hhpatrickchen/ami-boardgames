@@ -16,8 +16,9 @@ const WORDS = [
   ['mc', '吃', '麻將'], ['mp', '碰', '麻將'], ['mk', '槓', '麻將'], ['mh', '胡了', '麻將'], ['mz', '自摸', '麻將'], ['mf', '補花', '麻將'],
   ['m1', '一', '麻將'], ['m2', '二', '麻將'], ['mw', '萬', '麻將'], ['mt', '筒', '麻將'], ['ms', '條', '麻將'],
   ...['東風', '南風', '西風', '北風', '紅中', '發財', '白板'].map((w, i) => ['z' + i, w, '麻將']),
+  ...['帥', '士', '象', '車（唸ㄐㄩ）', '馬', '炮', '兵'].map((w, i) => ['q' + (i + 1), w, '象棋']), ['qj', '進', '象棋'], ['qt', '退', '象棋'], ['qp', '平', '象棋'], ['qg', '將軍', '象棋'],   // 新的詞一律加在最後面，匯入錄音是照順序切的
 ];
-const WTXT = Object.fromEntries(WORDS.map(w => [w[0], w[1]])), EMO = WORDS.filter(w => w[0][0] === 'e' && w[0].length === 2).map(w => w[1]);
+const WTXT = Object.fromEntries(WORDS.map(w => [w[0], w[1]])), SAYAS = { q4: '居' }, EMO = WORDS.filter(w => w[0][0] === 'e' && w[0].length === 2).map(w => w[1]);
 // 口頭禪：文字自己打，聲音自己錄；文字存在語音包的 _q 裡，跟錄音一起傳給同房的人
 const QUIPS = [['cw', '贏牌時', '承讓承讓～'], ['cx', '出大招時', '看我的厲害！'], ['cl', '墊底時', '下一局再來'], ['c1', '喊話一', '還在想喔？'], ['c2', '喊話二', '這樣也行？'], ['c3', '喊話三', '先去喝口水']];
 const quip = (id, k) => String(Snd.packs[id]?._q?.[k] || '');
@@ -93,7 +94,7 @@ const Snd = {
   say(seat, keys) {
     keys = keys.filter(k => WTXT[k] || quip(seat.id, k)); if (!this.voxOn || !keys.length || !this.ac() || this.waiting > 3) return;
     this.waiting++;
-    this.tail = this.tail.then(() => { const b = keys.map(k => this.buf(seat.id, k)); return b.every(Boolean) ? this.play(b) : this.tts(keys.map(k => WTXT[k] || quip(seat.id, k)).join(''), seat.av); }).catch(() => { }).finally(() => this.waiting--);
+    this.tail = this.tail.then(() => { const b = keys.map(k => this.buf(seat.id, k)); return b.every(Boolean) ? this.play(b) : this.tts(keys.map(k => SAYAS[k] || WTXT[k] || quip(seat.id, k)).join(''), seat.av); }).catch(() => { }).finally(() => this.waiting--);
     return this.tail;
   },
   // ---- 麥克風：聽到講完就自動切下來
