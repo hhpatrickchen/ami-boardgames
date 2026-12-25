@@ -1,6 +1,6 @@
 // 把 src/ 合成單一網頁。index.html 是 GitHub Pages 用的；dist/claude.html 是 Claude artifact 用的（沒有加到主畫面的標籤）
 const fs = require('fs'), path = require('path'), at = (...p) => path.join(__dirname, ...p);
-const FILES = ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'drama', 'aidrama', 'ladder', 'ink', 'art', 'foes', 'xqart', 'scenes', 'voice', 'net', 'dramaui', 'arcade', 'minis2', 'aiui', 'mjui', 'xqui', 'gmui', 'app'];   // 順序有關係，app 最後
+const FILES = ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'drama', 'aidrama', 'ladder', 'ink', 'art', 'foes', 'xqart', 'scenes', 'voice', 'net', 'dramaui', 'arcade', 'minis2', 'aiui', 'mjui', 'xqui', 'gmui', 'rkui', 'app'];   // 順序有關係，app 最後
 const read = f => fs.readFileSync(at('src', f), 'utf8');
 const brush = fs.readFileSync(at('src', 'brush.woff2')).toString('base64');
 const html = read('head.html').replace('/*BRUSH*/', 'data:font/woff2;base64,' + brush) + FILES.map(f => `<script>\n${read(f + '.js')}</script>\n`).join('').replace("/*BRUSHTXT*/''", () => JSON.stringify(read('brush.txt'))) + '</body>\n</html>\n';

@@ -15,7 +15,7 @@ console.log('Claude 版連線同步',await h.evaluate(()=>S.R.seats.map(s=>s.nam
 const p=await L.page(b);await p.goto('http://localhost:8099/');await p.click('[data-a=pick][data-v=rk]');await p.click('[data-a=hot]');await p.fill('#pname','阿明');await p.click('#pok');await p.waitForTimeout(200);await p.evaluate(()=>Snd.voxOn=false);await p.click('[data-a=start]');await p.waitForTimeout(200);
 await p.screenshot({path:'h1.png'});await p.click('[data-a=reveal]');
 await p.evaluate(()=>{const R=clone(S.R),g=R.g,s=g.turn;const all=[...g.hands.flat(),...g.pool];const take=[9,10,11,12,35,61,0,1,2,40,41,70,80,104];g.hands[s]=take;const rest=all.filter(x=>!take.includes(x));g.hands[1-s]=rest.splice(0,14);g.pool=rest;commit(R)});await p.waitForTimeout(100);
-const tap=async id=>p.click(`.rack [data-id="${id}"]`);for(const i of [9,10,11])await tap(i);await p.screenshot({path:'h2.png'});await p.click('[data-a=put][data-v=new]');
+const tap=async id=>p.click(`.rack [data-id="${id}"]`);for(const i of [9,10,11])await tap(i);await p.screenshot({path:'h2.png'});await p.click('[data-a=put][data-v=new]');await p.waitForTimeout(250);
 // 拖曳 13 接上去
 const from=await (await p.$('.rack [data-id="12"]')).boundingBox(),to=await (await p.$('#board .set')).boundingBox();await p.mouse.move(from.x+15,from.y+20);await p.mouse.down();await p.mouse.move(from.x,from.y-60,{steps:4});await p.mouse.move(to.x+30,to.y+20,{steps:6});await p.mouse.up();await p.waitForTimeout(120);
 console.log('點按＋拖曳後桌面',await p.evaluate(()=>JSON.stringify(draft().sets)),await p.textContent('.say'));await p.click('[data-a=done]');await p.waitForTimeout(1900);console.log('換人遮幕',await p.textContent('#dlg h2'));
