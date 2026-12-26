@@ -1,5 +1,5 @@
 /* ===== 象棋：棋盤、操作、出棋動畫 ===== */
-const OPEN = t => t === 'cc' || t === 'xq' || t === 'gm';   // 沒有暗牌的遊戲，同一台輪流玩時不用遮
+const OPEN = t => t === 'cc' || t === 'xq' || t === 'gm' || t === 'du';   // 沒有暗牌的遊戲，同一台輪流玩時不用遮
 const XSIDE = ['紅方', '黑方'];
 POSTER.xq = () => `<svg viewBox="0 0 380 110" preserveAspectRatio="xMidYMid slice"><rect width="380" height="110" fill="#d9772f"/>${inkRays('#e58d45', 30, 262, 58, 60, 330, .045)}<g transform="translate(214 -8) rotate(-7)" style="color:${INK.red}"><use href="#xa6" x="-6" y="4" width="122" height="119"/></g><g style="color:${INK.blue}"><use href="#xa5" x="284" y="10" width="102" height="99"/></g>${[[196, 82, 40, 1, -12], [332, 12, 30, 12, 16], [186, 16, 26, 15, -22]].map(([x, y, w, p, r]) => `<g transform="rotate(${r} ${x} ${y})"><use href="#qp${p}" x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}"/></g>`).join('')}</svg>`;
 
