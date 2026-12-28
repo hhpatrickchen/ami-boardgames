@@ -117,7 +117,8 @@ const DU = (() => {
   };
 
   /* ---- 擂台 ---- */
-  function init(n, o) { const q = shuffle(range(n)), g = { t: 'du', n: 0, ph: 'intro', k: '', d: [q.shift(), q.shift()].sort((a, b) => a - b), q, m: null, sc: Array(n).fill(0), rd: 0, fin: o?.dn || 3, fix: DUK[o?.dk] ? o.dk : '', tb: o?.tb ? 1 : 0, bag: [], f: Math.random() * 2 | 0, w: -1, why: '', turn: 0, over: false, rank: null, last: null, fx: null }; return fresh(g); }
+  const ITG = ['tk', 'er', 'hk', 'pz'];   // 道具賽能帶道具的小對決；靠動腦的不賣道具
+  function init(n, o) { const q = shuffle(range(n)), g = { t: 'du', n: 0, ph: 'intro', k: '', d: [q.shift(), q.shift()].sort((a, b) => a - b), q, m: null, sc: Array(n).fill(0), rd: 0, fin: o?.dn || 3, fix: DUK[o?.dk] ? o.dk : '', tb: o?.tb ? 1 : 0, itm: o?.it && !o?.tb ? 1 : 0, bag: [], f: Math.random() * 2 | 0, w: -1, why: '', turn: 0, over: false, rank: null, last: null, fx: null }; return fresh(g); }
   function fresh(g) {
     g.rd++; g.ph = 'intro'; g.m = null; g.w = -1; g.why = ''; const ok = KS.filter(k => !g.tb || DUK[k].tb);
     if (g.fix && ok.includes(g.fix)) g.k = g.fix; else { if (!g.bag.length) { g.bag = shuffle([...ok]); if (g.bag[0] === g.k) g.bag.push(g.bag.shift()); } g.k = g.bag.shift(); } g.f = 1 - g.f; g.turn = g.d[g.f]; return g;
@@ -127,7 +128,7 @@ const DU = (() => {
   }
   function act(g0, s, a) {
     const g = clone(g0); need(!g.over, '這場已經結束了'); g.fx = null; g.n++;
-    if (g.ph === 'intro') { need(a.go, '還沒開始'); g.m = SUB[g.k].init(); if (DUK[g.k].tb) g.m.c = g.f; g.ph = 'play'; g.last = { k: 'go' }; return g; }
+    if (g.ph === 'intro') { need(a.go, '還沒開始'); g.m = SUB[g.k].init(); if (DUK[g.k].tb) g.m.c = g.f; if (g.itm && ITG.includes(g.k)) { g.m.it = [0, 1].map(i => a.it?.[i] ? 1 : 0); if (g.k === 'er') g.m.it.forEach((x, i) => { if (x) g.m.p[4 + i * 5][3] = 27; }); } g.ph = 'play'; g.last = { k: 'go' }; return g; }
     if (g.ph === 'show') { need(a.next, '等下一場'); if (g.sc.length > 2) { const w = g.w >= 0 ? g.w : g.sc[g.d[1]] > g.sc[g.d[0]] ? 1 : 0; g.q.push(g.d[1 - w]); g.d = [g.d[w], g.q.shift()]; } g.last = { k: 'next' }; return fresh(g); }
     const i = g.d.indexOf(a.s ?? s); if (a.gu) { need(i >= 0, '你沒有上場'); g.last = { k: 'gu', i }; end(g, 1 - i, '對方認輸'); return g; }
     if (DUK[g.k].tb) need(i === g.m.c, '還沒輪到你'); if (!SUB[g.k].act(g, g.m, a) && DUK[g.k].tb) g.turn = g.d[g.m.c]; return g;

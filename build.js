@@ -1,6 +1,6 @@
 // 把 src/ 合成單一網頁。index.html 是 GitHub Pages 用的；dist/claude.html 是 Claude artifact 用的（沒有加到主畫面的標籤）
 const fs = require('fs'), path = require('path'), at = (...p) => path.join(__dirname, ...p);
-const FILES = ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'duel', 'drama', 'aidrama', 'ladder', 'ink', 'art', 'foes', 'xqart', 'scenes', 'voice', 'net', 'dramaui', 'arcade', 'minis2', 'aiui', 'mjui', 'xqui', 'gmui', 'rkui', 'duelui', 'app'];   // 順序有關係，app 最後
+const FILES = ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'duel', 'drama', 'aidrama', 'ladder', 'ink', 'art', 'foes', 'xqart', 'scenes', 'voice', 'net', 'dramaui', 'arcade', 'minis2', 'aiui', 'mjui', 'xqui', 'gmui', 'rkui', 'duelui', 'wearpics', 'shop', 'app'];   // 順序有關係，app 最後
 const read = f => fs.readFileSync(at('src', f), 'utf8');
 const brush = fs.readFileSync(at('src', 'brush.woff2')).toString('base64');
 const html = read('head.html').replace('/*BRUSH*/', 'data:font/woff2;base64,' + brush) + FILES.map(f => `<script>\n${read(f + '.js')}</script>\n`).join('').replace("/*BRUSHTXT*/''", () => JSON.stringify(read('brush.txt'))) + '</body>\n</html>\n';
@@ -21,4 +21,5 @@ const all = read('head.html') + FILES.map(f => read(f + '.js')).join('\n'), ids 
 fs.mkdirSync(at('dist'), { recursive: true });
 fs.writeFileSync(at('index.html'), html.replace('<!--PWA-->', () => PWA));
 fs.writeFileSync(at('dist', 'claude.html'), html.replace('<!--PWA-->\n', ''));
+fs.writeFileSync(at('dist', 'try.html'), html.replace('<!--PWA-->\n', '<script>window.TRY = 1</script>\n').replace('<title>阿米桌遊社</title>', '<title>阿米桌遊社 商店試玩版</title>'));   // 試玩版：商店裡多一顆領金幣的按鈕
 console.log('index.html', (html.length / 1024 | 0) + ' KB');
