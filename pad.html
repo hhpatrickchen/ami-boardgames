@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>手把測試</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<!--
+  Switch 2 手把（Joy-Con 2 左／右、Pro）連網頁的測試頁。單一檔案，不需要別的程式。
+  手把的通訊格式參考這幾份公開資料，感謝作者：
+  - rainbowsazaki/joycon2-webble（MIT License, Copyright (c) 2026 rainbowsazaki）
+  - mascii/joy-con-2-web-bluetooth-api-demo（MIT License）
+  - ndeadly/switch2_controller_research
+  本頁和任天堂沒有關係，產品名稱只用來說明支援哪些手把。
+-->
+<style>
+:root{color-scheme:light;--ink:#1d1816;--news:#e9d8b4;--card:#fffaf0;--red:#d6402b;--yel:#f0b32e;--blu:#1f5078;--teal:#3f7a63;--soft:#6a5a4c;--ln:2.5px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--news);color:var(--ink);font:500 17px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;gap:14px;padding:16px max(16px,calc(50vw - 780px)) 20px}
+h1,h2,p{margin:0}h1{font-size:30px;font-weight:900;line-height:1.2}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}header p{flex:1 1 320px;color:var(--soft)}
+button{font:inherit;font-weight:900;font-size:19px;min-height:52px;padding:8px 20px;border:var(--ln);border-radius:9px;background:var(--card);color:var(--ink);box-shadow:3px 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:none}button:focus-visible{outline:4px solid var(--blu);outline-offset:3px}
+button.p{background:var(--red);color:#fffaf0}button.y{background:var(--yel)}button[disabled]{background:#e7e4da;color:#6f675c;border-color:#a59c8c;box-shadow:none;cursor:default}
+#say{border:var(--ln);border-radius:9px;background:var(--card);padding:10px 16px;font-size:19px;font-weight:700}#say.bad{background:#ffe0d6}#say.good{background:#dcefdc}#say p+p{font-weight:500;font-size:17px}
+#pads{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}@media(max-width:1000px){#pads{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){#pads{grid-template-columns:repeat(2,1fr)}}
+.c{border:var(--ln);border-radius:9px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:236px}
+.c.e{background:transparent;border-style:dashed;border-color:#a28f70;color:#6a5a4c;align-items:center;justify-content:center;text-align:center}
+.c h2{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900;line-height:1.2}.c h2 b{flex:none;width:34px;height:34px;border-radius:50%;border:var(--ln);background:var(--k);display:grid;place-items:center;font-size:19px}
+.c svg{width:100%;height:auto;display:block}.c .n{font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}.c .n strong{font-size:18px}
+.lt{display:inline-block;padding:1px 9px;border-radius:99px;border:2px solid var(--ink);font-weight:900;font-size:15px}.lt.g{background:#bfe3c0}.lt.m{background:#ffdf8f}.lt.b{background:#ffb8a6}.lt.w{background:#e7e4da}
+.c button{min-height:44px;font-size:16px;padding:4px 10px}
+#st{width:100%;height:clamp(190px,34vh,380px);border:var(--ln);border-radius:9px;background:#bfe0ea;display:block}
+.how{display:grid;gap:6px;padding-left:1.5em;margin:0;font-size:17px}
+#res table{border-collapse:collapse;font-variant-numeric:tabular-nums}#res td,#res th{border-bottom:2px solid #d8c8a4;padding:5px 16px 5px 0;text-align:left}
+section.b{border:var(--ln);border-radius:9px;background:var(--card);padding:14px 18px;display:grid;gap:10px}
+footer{color:var(--soft);font-size:14px}a{color:var(--blu)}
+</style>
+</head>
+<body>
+<header><h1>Switch 2 手把測試</h1><p>看看這台電腦能不能同時連六支手把、會不會慢。</p>
+<button class="p" id="add">連接手把</button><button class="y" id="run" disabled>開始 30 秒測試</button><button id="demo">先看示範</button></header>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="pads"></div>
+<canvas id="st" role="img" aria-label="每支手把控制一個小人，可以移動、跳躍、出拳"></canvas>
+<section class="b" id="res" hidden></section>
+<section class="b" id="how"><h2>怎麼連</h2><ol class="how">
+<li>先把 Switch 2 主機關機，或拿到遠一點的地方，手把才不會連回主機。</li>
+<li>按上面的「連接手把」，會跳出一個選單。</li>
+<li>按住手把側邊那顆小小的配對鈕，直到燈開始跑，再從選單點選它。名字可能是「Joy-Con 2」或「DeviceName」。</li>
+<li>一次連一支，六支要做六次。Joy-Con 橫著拿，SL、SR 朝上。</li>
+<li>都連好後按「開始 30 秒測試」，大家一起亂動亂按，最後按「複製結果」。</li></ol></section>
+<footer>資料只在這台電腦上，不會傳出去。重新整理網頁，手把就會全部斷線。</footer>
+<script>
+'use strict';
+const $ = i => document.getElementById(i), MAX = 6, COL = ['#ff8372', '#5fb9f0', '#6ccb84', '#ffc24f', '#c79bf2', '#ff9ccb'], LED = [1, 3, 7, 15, 9, 5];
+const SVC = 'ab7de9be-89fe-49ad-828f-118f09df7fd0', IN = 'ab7de9be-89fe-49ad-828f-118f09df7fd2', CMD = '649d4ac9-8eb7-4e6c-af44-1ea54fe5f005';
+const KIND = { 'cc1bbbb5-7354-4d32-a716-a81cb241a32a': 'L', 'd5a9e01e-2ffc-4cca-b20c-8b67142bf442': 'R', '7492866c-ec3e-4619-8258-32755ffcc0f8': 'P' }, KN = { L: 'Joy-Con 左', R: 'Joy-Con 右', P: 'Pro 手把', G: '一般手把' };
+const pads = Array(MAX).fill(null), wait = ms => new Promise(r => setTimeout(r, ms));
+let demo = false, test = null, busy = false, peak = 0, failAt = 0;
+
+// ---------- 讀手把 ----------
+// 回傳 {x,y,b:[下,右,左,上],sl,sr,sh}，已經轉成「橫著拿」的方向，y 往上是正
+function parse(v, kind, cal) {
+  if (v.byteLength < 16) return null;
+  const a = v.getUint8(4), m = v.getUint8(5), l = v.getUint8(6), o = kind === 'R' ? 13 : 10, rx = v.getUint8(o) | (v.getUint8(o + 1) & 15) << 8, ry = v.getUint8(o + 1) >> 4 | v.getUint8(o + 2) << 4;
+  if (!cal.n) { const ok = Math.abs(rx - 2048) < 500 && Math.abs(ry - 2048) < 500; cal.x = ok ? rx : 2048; cal.y = ok ? ry : 2048; cal.n = 1; }   // 連上的第一筆當作搖桿中心
+  let x = (rx - cal.x) / 1300, y = (ry - cal.y) / 1300; const q = Math.hypot(x, y); if (q < .12) x = y = 0; else { const k = Math.min(1, (q - .12) / .88) / q; x *= k; y *= k; }
+  const f = (n, k) => !!(n & k);
+  if (kind === 'R') return { x: y, y: -x, b: [f(a, 8), f(a, 2), f(a, 4), f(a, 1)], sl: f(a, 32), sr: f(a, 16), sh: f(a, 192), s: f(m, 2) };   // 右：A 在下、X 在右、B 在左、Y 在上
+  if (kind === 'L') return { x: -y, y: x, b: [f(l, 8), f(l, 1), f(l, 2), f(l, 4)], sl: f(l, 32), sr: f(l, 16), sh: f(l, 192), s: f(m, 1) };   // 左：← 在下、↓ 在右、↑ 在左、→ 在上
+  return { x, y, b: [f(a, 4), f(a, 8), f(a, 1), f(a, 2)], sl: f(l, 64), sr: f(a, 64), sh: f(l, 128) || f(a, 128), s: f(m, 2) };
+}
+const cmd = (c, s, d) => new Uint8Array([c, 0x91, 1, s, 0, d.length, 0, 0, ...d]);
+const got = (p, st, t = performance.now()) => { p.st = st; const h = p.h; if (h.length && t - h[h.length - 1] > 1e4) h.length = 0; h.push(t); while (h[0] < t - 1e4) h.shift(); if (test && test.on && p.T) { const g = t - p.T.last; if (g > p.T.gap) p.T.gap = g; if (g > 60) p.T.slow++; p.T.n++; p.T.last = t; } };
+function write(p, d) { const q = p.q.then(() => p.w.writeValueWithoutResponse(d)); p.q = q.catch(() => { }); p.pend++; q.finally(() => p.pend--).catch(() => { }); return q; }
+
+async function link(p) {   // 連線＋設定；第一次失敗會再試一次
+  for (let k = 0; ; k++) try {
+    const s = await (await p.dev.gatt.connect()).getPrimaryService(SVC); p.q = Promise.resolve(); p.pend = 0; p.w = await s.getCharacteristic(CMD);
+    for (const c of await s.getCharacteristics()) if (KIND[c.uuid]) p.kind = KIND[c.uuid];
+    p.kind ||= /\(L\)/.test(p.dev.name || '') ? 'L' : /pro/i.test(p.dev.name || '') ? 'P' : 'R';
+    await write(p, cmd(9, 7, [LED[p.i], 0, 0, 0, 0, 0, 0, 0])); await wait(250);
+    await write(p, cmd(12, 2, [0xff, 0, 0, 0])); await wait(350); await write(p, cmd(12, 4, [0xff, 0, 0, 0]));   // 0xff：別人在真的手把上試過可以用的設定
+    const c = p.c = await s.getCharacteristic(IN); p.cal = {}; p.h = []; c.oncharacteristicvaluechanged = e => { const r = parse(e.target.value, p.kind, p.cal); if (r) got(p, r); };
+    await c.startNotifications(); if (!p.dev.gatt.connected) throw new Error('斷線'); p.on = true; p.t0 = performance.now(); return;
+  } catch (e) { try { p.dev.gatt.disconnect(); } catch { } if (k) throw e; await wait(900); }
+}
+const live = () => pads.filter(p => p && p.on), say = (a, b = '', k = '') => { const s = $('say'); s.className = k; s.textContent = ''; for (const t of [a, b]) if (t) { const p = document.createElement('p'); p.textContent = t; s.append(p); } };
+const pid = lo => ({ manufacturerData: [{ companyIdentifier: 0x0553, dataPrefix: new Uint8Array([0, 0, 0, 0, 0, lo, 0x20]), mask: new Uint8Array([0, 0, 0, 0, 0, 255, 255]) }] });
+
+async function add() {
+  if (busy) return; stopDemo(); const i = pads.findIndex(p => !p); if (i < 0) return say('六個位子都滿了。', '要換手把的話，先按那一格的「移除」。');
+  busy = true; ui(); let p = null;
+  try {
+    say('請按住手把側邊的配對鈕，等燈開始跑，再從選單點選它。');
+    const dev = await navigator.bluetooth.requestDevice({ filters: /Bluefy/.test(navigator.userAgent) ? [{ namePrefix: 'Joy-Con 2' }, { namePrefix: 'Pro Controller' }] : [pid(0x66), pid(0x67), pid(0x69)], optionalServices: [SVC] });
+    if (pads.some(q => q && q.dev === dev && q.on)) return say('這支已經連上了，換另一支試試。');
+    const old = pads.find(q => q && q.dev === dev); p = old || { i, dev, h: [] }; pads[p.i] = p; p.link = 1; draw(); say('連線中，先不要按手把…');
+    if (!old) dev.addEventListener('gattserverdisconnected', () => { if (p.on) { p.on = false; p.st = null; if (pads[p.i] === p) say(p.i + 1 + ' 號手把斷線了。', '按它那一格的「重新連線」。', 'bad'); if (p.T) p.T.off++; draw(); ui(); } });
+    await link(p); p.link = 0; const n = live().length; peak = Math.max(peak, n);
+    say(n < MAX ? `連上 ${n} 支了！再按「連接手把」連下一支。` : '六支全部連上了！', n < MAX ? '' : '按「開始 30 秒測試」，大家一起亂動亂按。', 'good');
+  } catch (e) {
+    const n = live().length; if (p) { p.link = 0; if (!p.on) pads[p.i] = null; }
+    if (e && e.name === 'NotFoundError') say('沒有選到手把。', '選單裡沒出現的話：Switch 2 主機要先關機，再按住配對鈕直到燈跑起來。');
+    else if (e && e.name === 'SecurityError') say('這個網頁沒有藍芽的使用權限。', '請用電腦的 Chrome 直接打開這一頁。', 'bad');
+    else { if (n) failAt = Math.max(failAt, n); say(n >= 3 ? `第 ${n + 1} 支連不上，這台電腦可能最多只能連 ${n} 支。` : '這支連不上。', n >= 3 ? '先關掉藍芽滑鼠、鍵盤和耳機，再試一次。' : '再按一次配對鈕，等燈跑起來，重新連一次。', 'bad'); console.warn(e); }
+  } finally { busy = false; draw(); ui(); }
+}
+async function again(p) { if (busy) return; busy = true; p.link = 1; draw(); ui(); try { await link(p); say(p.i + 1 + ' 號接回來了。', '', 'good'); } catch { say('還是連不上。', '按一下手把任何一顆鍵叫醒它，或按配對鈕再試。', 'bad'); } p.link = 0; busy = false; draw(); ui(); }
+function drop(p) { p.on = false; pads[p.i] = null; try { p.dev && p.dev.gatt.disconnect(); } catch { } draw(); ui(); }
+setInterval(() => { for (const p of live()) if (p.w && !p.pend) write(p, cmd(9, 7, [LED[p.i], 0, 0, 0, 0, 0, 0, 0])).catch(() => { }); }, 2000);   // 定時打招呼，手把才不會睡著
+
+// 一般手把（Xbox、PS…）：在藍芽設定配對好，按任何一鍵就會加入
+const seen = new Set();
+function poll(t) {
+  for (const g of navigator.getGamepads ? navigator.getGamepads() : []) {
+    if (!g) continue; let p = pads.find(q => q && q.g === g.index);
+    if (!p) { if (demo || seen.has(g.index) || !g.buttons.some(b => b.pressed)) continue; const i = pads.findIndex(q => !q); if (i < 0) continue; p = pads[i] = { i, g: g.index, kind: 'G', h: [], on: true, t0: t }; seen.add(g.index); say(i + 1 + ' 號加入（一般手把）。', '', 'good'); draw(); ui(); }
+    const B = k => !!(g.buttons[k] && g.buttons[k].pressed), z = v => Math.abs(v) < .15 ? 0 : v;
+    p.st = { x: z(g.axes[0] || 0) + (B(15) - B(14)), y: -z(g.axes[1] || 0) + (B(12) - B(13)), b: [B(0), B(1), B(2), B(3)], sl: B(4), sr: B(5), sh: B(6) || B(7), s: B(9) };
+  }
+}
+addEventListener('gamepaddisconnected', e => { const p = pads.find(q => q && q.g === e.gamepad.index); seen.delete(e.gamepad.index); if (p) { pads[p.i] = null; draw(); ui(); } });
+
+// ---------- 判斷順不順 ----------
+const stat = p => { const h = p.h, n = h.length; if (n < 5) return null; let g = 0; for (let i = 1; i < n; i++) g = Math.max(g, h[i] - h[i - 1]); return { hz: (n - 1) / (h[n - 1] - h[0]) * 1e3, gap: Math.max(g, performance.now() - h[n - 1]) }; };
+const grade = (hz, gap) => hz >= 40 && gap < 90 ? ['g', '順'] : hz >= 22 && gap < 200 ? ['m', '有點頓'] : ['b', '會卡'];
+
+function draw() {   // 六張卡片的外框；裡面的動態部分在 tick 更新
+  const w = $('pads'); w.textContent = '';
+  for (let i = 0; i < MAX; i++) {
+    const p = pads[i], c = document.createElement('div'); w.append(c); c.style.setProperty('--k', COL[i]);
+    if (!p) { c.className = 'c e'; c.innerHTML = `<h2><b style="opacity:.55">${i + 1}</b></h2><span>還沒連</span>`; continue; }
+    c.className = 'c'; c.innerHTML = `<h2><b>${i + 1}</b><span>${p.link ? '連線中…' : KN[p.kind] || ''}</span></h2>`;
+    if (p.on) {
+      const up = p.kind !== 'P' && p.kind !== 'G', O = (x, y, k, r = 11) => `<circle data-b="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+      c.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 200 104" fill="#fff" stroke="#1d1816" stroke-width="2.5" aria-hidden="true"><rect x="3" y="18" width="194" height="82" rx="38" fill="${COL[i]}" fill-opacity=".35"/><rect data-b="sl" x="38" y="5" width="50" height="14" rx="6"/><rect data-b="sr" x="112" y="5" width="50" height="14" rx="6"/><circle cx="56" cy="60" r="27"/><circle class="k" cx="56" cy="60" r="13" fill="#1d1816"/>${O(145, 80, 0)}${O(166, 60, 1)}${O(124, 60, 2)}${O(145, 40, 3)}${O(100, 88, 'sh', 6)}</svg><div class="n"></div>`);
+      if (up) c.querySelector('svg').setAttribute('data-side', p.kind);
+    } else if (!p.link) { const b = document.createElement('button'); b.textContent = '重新連線'; b.onclick = () => again(p); c.append(b); }
+    if (!p.link && !p.demo) { const b = document.createElement('button'); b.textContent = '移除'; b.style.marginTop = 'auto'; b.onclick = () => drop(p); c.append(b); } p.el = c;
+  }
+}
+function ui() { const n = live().length; $('add').disabled = busy || !navigator.bluetooth || !!test; $('run').disabled = busy || !n || !!test; $('demo').hidden = n > 0 && !demo; $('demo').textContent = demo ? '關掉示範' : '先看示範'; $('how').hidden = n >= MAX && !demo; }
+
+// ---------- 小人舞台：用眼睛看手和畫面有沒有黏在一起 ----------
+const cv = $('st'), g = cv.getContext('2d'), men = COL.map((c, i) => ({ x: (i + .5) / 6, y: 0, vy: 0, f: 1, a: 0, s: 0, o: [] }));
+let W = 0, H = 0; const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }; new ResizeObserver(fit).observe(cv);
+function stage(dt) {
+  const gy = H - 34, R = Math.min(30, H * .11); g.fillStyle = '#bfe0ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#8fbf86'; g.fillRect(0, gy, W, 40); g.fillStyle = '#1d1816'; g.fillRect(0, gy, W, 2.5);
+  pads.forEach((p, i) => {
+    const m = men[i]; if (!p || !p.on || !p.st) return; const s = p.st, old = m.o; m.x = Math.min(1 - R / W, Math.max(R / W, m.x + s.x * dt * 420 / Math.max(420, W))); if (Math.abs(s.x) > .2) m.f = Math.sign(s.x);
+    if (s.b[0] && !old[0] && m.y <= 0) { m.vy = Math.sqrt(H * .42 * 2 * 1500); m.s = .3; } m.y += m.vy * dt; m.vy -= 1500 * dt; if (m.y <= 0) { if (m.vy < -200) m.s = -.3; m.y = 0; m.vy = 0; } m.s *= Math.exp(-dt * 12);
+    if ([1, 2, 3].some(k => s.b[k] && !old[k]) || s.sl && !m.l || s.sr && !m.r) m.a = .18; m.l = s.sl; m.r = s.sr; m.a = Math.max(0, m.a - dt); m.o = s.b.slice();
+    const x = m.x * W, y = gy - R - m.y; g.lineWidth = 2.5; g.strokeStyle = '#1d1816'; g.fillStyle = 'rgba(29,24,22,.18)'; g.beginPath(); g.ellipse(x, gy + 6, R * .9, 5, 0, 0, 7); g.fill();
+    const k = m.a > 0 ? 1.75 : 1.02; g.fillStyle = COL[i]; for (const q of [-1, 1]) { g.beginPath(); g.arc(x + (q === m.f ? m.f * R * k : q * R * 1.02), y + R * .25, m.a > 0 && q === m.f ? R * .42 : R * .28, 0, 7); g.fill(); g.stroke(); }
+    g.beginPath(); g.ellipse(x, y - m.s * R * .3, R * (1 - m.s * .4), R * (1 + m.s * .5), 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#1d1816'; for (const q of [-.32, .32]) { g.beginPath(); g.arc(x + q * R + m.f * R * .18 + s.x * 3, y - R * .22 - s.y * 3, R * .11, 0, 7); g.fill(); } g.font = `900 ${R * .8}px sans-serif`; g.textAlign = 'center'; g.fillText(i + 1, x, y + R * .7);
+  });
+  if (test) { const n = Math.ceil(test.t); g.fillStyle = '#1d1816'; g.textAlign = 'center'; g.font = `900 ${H * .3}px sans-serif`; g.globalAlpha = .85; g.fillText(test.on ? n : '預備', W / 2, H * .36); g.globalAlpha = 1; }
+}
+
+// ---------- 30 秒測試 ----------
+function run() { if (test || !live().length) return; $('res').hidden = true; test = { t: 3, on: false }; say('預備…大家拿好手把，等一下一起亂動亂按！'); ui(); if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => { }); }
+function step(dt) {
+  if (!test) return; test.t -= dt; if (test.t > 0) return;
+  if (!test.on) { test.on = true; test.t = 30; const t = performance.now(); test.t0 = t; for (const p of live()) p.T = { n: 0, gap: 0, slow: 0, off: 0, last: t }; say('開始！搖桿轉一轉、每顆鍵都按按看。'); return; }
+  const now = performance.now(), sec = (now - test.t0) / 1e3, L = pads.filter(p => p && p.T); test = null;
+  const rows = L.map(p => { const T = p.T; p.T = null; if (p.kind === 'G') return { p, t: '一般手把（不量數字）', k: 'w', w: '—' }; const hz = T.n / sec, gap = Math.max(T.gap, now - T.last), [k, w] = T.off ? ['b', '有斷線'] : grade(hz, gap); return { p, k, w, t: `每秒 ${hz.toFixed(0)} 次`, u: `最久停 ${gap.toFixed(0)} 毫秒`, s: `停頓 ${T.slow} 次` }; });
+  const n = rows.length, bad = rows.filter(r => r.k === 'b').length, mid = rows.filter(r => r.k === 'm').length;
+  const head = bad ? `${n} 支裡有 ${bad} 支會卡` : mid ? `${n} 支都能玩，${mid} 支有點頓` : `${n} 支都很順`, next = n < MAX ? (failAt ? `這台電腦連到第 ${failAt + 1} 支就連不上。` : `還沒測到六支，有手把的話再多連幾支。`) : bad ? '先關掉其他藍芽裝置、把電腦拿近一點，再測一次。' : '可以做六人版了！';
+  const ver = (/(Chrome|Edg)\/(\d+)/.exec(navigator.userAgent) || []).slice(1).join(' '), os = /Windows/.test(navigator.userAgent) ? 'Windows' : /Android/.test(navigator.userAgent) ? 'Android' : /Mac/.test(navigator.userAgent) ? 'Mac' : /CrOS/.test(navigator.userAgent) ? 'Chromebook' : '其他';
+  const txt = [(demo ? '（示範，不是真的）' : '') + '手把測試結果：' + head, next, ...rows.map(r => `${r.p.i + 1}號 ${KN[r.p.kind]}：${[r.w, r.t, r.u, r.s].filter(Boolean).join('，')}`), `最多同時連上 ${Math.max(peak, n)} 支；${os} ${ver}`].join('\n');
+  const S = $('res'); S.hidden = false; S.innerHTML = `<h2></h2><p></p><table><thead><tr><th>手把</th><th>結果</th><th>更新速度</th><th>最久停多久</th><th>停頓次數</th></tr></thead><tbody></tbody></table><div><button class="y">複製結果</button></div>`;
+  S.querySelector('h2').textContent = (demo ? '示範：' : '') + head; S.querySelector('p').textContent = next; const tb = S.querySelector('tbody'); for (const r of rows) { const tr = tb.insertRow(); tr.insertCell().textContent = `${r.p.i + 1} 號 ${KN[r.p.kind]}`; tr.insertCell().innerHTML = `<span class="lt ${r.k}">${r.w}</span>`; for (const v of [r.t, r.u || '', r.s || '']) tr.insertCell().textContent = v; }
+  const b = S.querySelector('button'); b.onclick = async () => { try { await navigator.clipboard.writeText(txt); b.textContent = '已複製，貼給 Claude 就好'; } catch { const a = document.createElement('textarea'); a.value = txt; a.rows = 9; a.style.width = '100%'; a.readOnly = true; S.append(a); a.select(); b.textContent = '請手動複製下面的文字'; } };
+  say('測試完成！結果在下面。', '', bad ? 'bad' : 'good'); ui(); S.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ---------- 示範 ----------
+function startDemo() { demo = true; const t = performance.now(); for (let i = 0; i < MAX; i++) pads[i] = { i, demo: 1, kind: i % 2 ? 'R' : 'L', h: [], on: true, t0: t, nx: t, ph: i * 1.7 }; say('示範中：這六支是假的手把。', '接上真的手把後，畫面會長這樣。'); draw(); ui(); }
+function stopDemo() { if (!demo) return; demo = false; test = null; pads.fill(null); $('res').hidden = true; draw(); ui(); }
+function fake(t) { for (const p of pads) if (p && p.demo) while (p.nx <= t) { const q = p.nx / 1e3 + p.ph, B = k => Math.sin(q * (2.1 + k * .7) + k * 2 + p.i) > .93; got(p, { x: Math.sin(q * 1.3) * Math.cos(q * .37), y: Math.sin(q * .9), b: [B(0), B(1), B(2), B(3)], sl: B(4), sr: B(5), sh: B(6) }, p.nx); p.nx += 15; } }
+
+// ---------- 每一格畫面 ----------
+let last = performance.now(), tx = 0;
+function tick(t) {
+  requestAnimationFrame(tick); const dt = Math.min(.05, (t - last) / 1e3); last = t; if (demo) fake(t); poll(t); step(dt); stage(dt);
+  const slow = t - tx > 250; if (slow) tx = t;
+  for (const p of pads) {
+    if (!p || !p.on || !p.el || !p.st) continue; const s = p.st, sv = p.sv && p.sv.isConnected ? p.sv : p.sv = p.el.querySelector('svg'); if (!sv) continue;
+    const k = sv.querySelector('.k'); k.setAttribute('cx', 56 + s.x * 13); k.setAttribute('cy', 60 - s.y * 13);
+    for (const e of sv.querySelectorAll('[data-b]')) { const b = e.dataset.b, on = b === 'sl' || b === 'sr' || b === 'sh' ? s[b] : s.b[+b]; e.setAttribute('fill', on ? '#d6402b' : '#fff'); }
+    if (slow) { const n = p.el.querySelector('.n'); if (p.kind === 'G') { n.textContent = '一般手把，不量數字'; continue; } const q = stat(p); if (!q || t - p.t0 < 1500) { n.innerHTML = '<span class="lt w">量測中</span>'; continue; } const [c, w] = grade(q.hz, q.gap); n.innerHTML = `<span class="lt ${c}">${w}</span><br>每秒 <strong>${q.hz.toFixed(0)}</strong> 次<br>最久停 <strong>${q.gap.toFixed(0)}</strong> 毫秒`; }
+  }
+}
+$('add').onclick = add; $('run').onclick = run; $('demo').onclick = () => demo ? stopDemo() : startDemo();
+addEventListener('beforeunload', () => { for (const p of pads) try { p && p.dev && p.dev.gatt.disconnect(); } catch { } });
+draw(); fit();
+if (!navigator.bluetooth) { const ph = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; say(ph ? 'iPhone 和 iPad 的瀏覽器不能連 Switch 2 手把。' : '這個瀏覽器不能連 Switch 2 手把。', '請用 Windows、Mac 電腦或安卓平板的 Chrome 打開這一頁。可以先按「先看示範」看看畫面。', 'bad'); }
+else { say('準備好了，按「連接手把」開始。'); navigator.bluetooth.getAvailability && navigator.bluetooth.getAvailability().then(ok => { if (!ok) say('找不到藍芽。', '請先打開電腦的藍芽，再重新整理這一頁。', 'bad'); }).catch(() => { }); }
+ui(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
