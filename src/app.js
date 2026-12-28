@@ -48,7 +48,7 @@ const hasPack = id => Object.entries(Snd.packs[id] || {}).some(([k, v]) => k[0] 
 const photo = (p, k = 'f') => { const own = Snd.packs[p?.id]?._p, q = own?.f || own?.x ? own : Snd.packs[S.profs.find(x => x.name && x.name === p?.name)?.id]?._p; return q?.[k] || (k === 'x' ? q?.f : '') || ''; };
 const pav = (p, m = '', cls = '') => { cls = [cls, p.fr ?? eqOf(p).f].filter(Boolean).join(' '); const f = p.ai ? '' : photo(p); return f ? `<img class="av ${cls}" alt="" src="data:image/jpeg;base64,${f}">` : av(p.av, m, cls); };
 function vHome() {
-  fogPay();
+  fogPay(); ydPay();
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
   app.innerHTML = `<header class="hero">${isHero()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo" aria-label="阿米桌遊社">${[...'阿米桌遊社'].map(c => `<span>${c}</span>`).join('')}</h1></header>
   <main class="home">${shelfHTML()}
@@ -563,7 +563,7 @@ const A = {
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
-Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, SHA);
+Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, YDA, SHA);
 document.addEventListener('click', e => {
   if (Date.now() < dragged) { dragged = 0; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw' && b.dataset.a !== 'mjd') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
   if (e.target.closest('#cc')) return tapCC(e); if (e.target.closest('#xqb')) return tapXQ(e); const t = e.target.closest('.rack .tile, #board .tile'); if (S.R?.g?.t === 'rk' && S.view === 'game') { if (t) return tapTile(+t.dataset.id); if (e.target.closest('#board, .rack')) return tapRK(e); }

@@ -18,7 +18,7 @@ const shelfCard = (g, a, wide) => `<button class="game g-${g}" style="--c:${GINF
 function shelfHTML() {
   const top = shelfTop();
   return `<h2 class="shh">常玩的</h2><div class="favs">${top.map(g => shelfCard(g, 'pick')).join('')}</div>
-  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${ISP[g]()}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${fogCard()}`;
+  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${ISP[g]()}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${advHTML()}`;
 }
 const SHA = {
   box(v) { const [n, l] = SHELF[v]; dlg(`${head(n)}<div class="favs">${l.map((g, i) => shelfCard(g, 'boxpick', l.length % 2 && i === l.length - 1)).join('')}</div>`); },
