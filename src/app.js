@@ -60,7 +60,7 @@ const pav = (p, m = '', cls = '') => { cls = [cls, p.fr ?? eqOf(p).f].filter(Boo
 function vHome() {
   fogPay();
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
-  app.innerHTML = `<header class="hero">${heroSVG()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo">阿米桌遊社</h1></header>
+  app.innerHTML = `<header class="hero">${isHero()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo" aria-label="阿米桌遊社">${[...'阿米桌遊社'].map(c => `<span>${c}</span>`).join('')}</h1></header>
   <main class="home">${shelfHTML()}
   <div class="modes">${can ? `<button class="btn y wide" data-a="resume">回到剛剛的${GAMES[last.game]?.name || '牌局'}${last.code ? '（房號 ' + esc(last.code) + '）' : ''}</button>` : ''}
   <button class="btn p wide" data-a="host">開房玩${GAMES[S.game].name}</button><button class="btn wide" data-a="join">輸入房號加入</button><button class="btn" data-a="hot">同一台輪流玩</button><button class="btn" data-a="solo">跟電腦練習</button></div>

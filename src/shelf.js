@@ -14,11 +14,11 @@ function shelfTop() {
 // 橫幅海報放進方格時，只取有主角的那一段
 const CROP = { xq: '188 0 124 110', gm: '236 0 124 110', du: '238 0 124 110', dr: '208 0 150 132', ai: '232 0 150 132' }, sqPoster = g => POSTER[g]().replace(/viewBox="[^"]+"/, m => CROP[g] ? `viewBox="${CROP[g]}"` : m);
 const SUBS = { xq: '2～4 人', gm: '2～4 人', du: '2～6 人', dr: '3～6 人', ai: '3～6 人' };   // 方格比較窄，只寫人數
-const shelfCard = (g, a, wide) => `<button class="game g-${g}" style="--c:${GINFO[g].c};color:${GINFO[g].t}" data-a="${a}" data-v="${g}" aria-pressed="${S.game === g}">${inkify(wide ? POSTER[g]() : sqPoster(g), 5, 5)}<span class="br">${GAMES[g].name}<small>${wide ? GINFO[g].sub : SUBS[g] || GINFO[g].sub}</small></span></button>`;
+const shelfCard = (g, a, wide) => `<button class="game g-${g}" style="--c:${GINFO[g].c};color:${GINFO[g].t}" data-a="${a}" data-v="${g}" aria-pressed="${S.game === g}">${ISP[g]()}<span class="br">${GAMES[g].name}<small>${wide ? GINFO[g].sub : SUBS[g] || GINFO[g].sub}</small></span></button>`;
 function shelfHTML() {
   const top = shelfTop();
   return `<h2 class="shh">常玩的</h2><div class="favs">${top.map(g => shelfCard(g, 'pick')).join('')}</div>
-  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${inkify(sqPoster(g), 5, 5)}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${fogCard()}`;
+  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${ISP[g]()}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${fogCard()}`;
 }
 const SHA = {
   box(v) { const [n, l] = SHELF[v]; dlg(`${head(n)}<div class="favs">${l.map((g, i) => shelfCard(g, 'boxpick', l.length % 2 && i === l.length - 1)).join('')}</div>`); },

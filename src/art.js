@@ -97,6 +97,6 @@ const FAM = [
     + ink('M22 122C24 110 40 103 52 101M102 122C100 110 88 103 74 101', 3) + ink('M52 101C57 109 68 109 74 101', 2.2) + fl('M23 116C40 111 84 111 101 115L102 121C84 117 40 117 22 122Z', INK.red); },
 ];
 const face = (i, m) => { inkSeed = 11 + i * 101; const x = FAM[i](m); return i === 6 ? `<g transform="translate(3 5.500) scale(.95 .955)">${x}</g>` : x; };   // 月奶奶的髮髻比較高，縮一點才不會被切到
-const SPRITE = INKDEF + CASTBG.map((s, i) => `<symbol id="bg${i}" viewBox="0 0 120 120"><rect width="120" height="120" fill="${CAST[i].bg}"/>${s}</symbol>`).join('') + CAST.map((_, i) => ['', 'h', 's'].map(m => `<symbol id="av${i}${m}" viewBox="0 0 120 120" overflow="hidden">${face(i, m)}</symbol>`).join('')).join('');
-const av = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:${CAST[i].bg}" viewBox="0 0 120 120" aria-hidden="true"><use class="abg" href="#bg${i}"/><use href="#av${i}${m}"/></svg>`;
+const SPRITE = INKDEF + ISDEF + CASTBG.map((s, i) => `<symbol id="bg${i}" viewBox="0 0 120 120"><rect width="120" height="120" fill="${ANIBG[i]}"/></symbol>`).join('') + CAST.map((_, i) => ['', 'h', 's'].map(m => `<symbol id="av${i}${m}" viewBox="0 0 120 120" overflow="hidden">${ANI[i](m)}</symbol>`).join('')).join('');
+const av = (i, m = '', cls = '') => `<svg class="av ${cls}" style="--avb:${ANIBG[i]}" viewBox="0 0 120 120" aria-hidden="true"><use class="abg" href="#bg${i}"/><use href="#av${i}${m}"/></svg>`;
 const $defs = [];   // 其他檔案要加的共用圖形，畫面載入時一起放進去

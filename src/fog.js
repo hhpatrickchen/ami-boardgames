@@ -14,7 +14,7 @@ const fogPoster = () => `<svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMi
 <path d="M0 104Q60 92 120 104T240 104T400 100V180H0Z" fill="#2c6a78"/><path d="M14 116h34M92 122h40M196 114h26M376 116h30" stroke="#9cc9d2" stroke-width="3" stroke-linecap="round"/><path d="M244 124Q256 98 300 98T360 124Q300 140 244 124Z" fill="#8a6a4c" stroke="${LINE}" stroke-width="2.600"/>
 <path d="M289 44H311L317 102H283Z" fill="#fffaf0" stroke="${LINE}" stroke-width="3"/><path d="M287.600 58H312.400L314 73H286ZM284.500 87H315.500L317 102H283Z" fill="#d6402b" stroke="${LINE}" stroke-width="2"/><rect x="291" y="24" width="18" height="18" fill="#f0b32e" stroke="${LINE}" stroke-width="2.600"/><path d="M283 43H317" stroke="${LINE}" stroke-width="5"/><path d="M286 24L300 9L314 24Z" fill="#d6402b" stroke="${LINE}" stroke-width="2.600"/>
 <path d="M338 104h34l-6 13h-22Z" fill="#d6402b" stroke="${LINE}" stroke-width="2.600"/><path d="M346 94h16v10h-16Z" fill="#fffaf0" stroke="${LINE}" stroke-width="2.400"/></svg>`;
-const fogCard = () => inClaude ? '' : `<button class="game g-fog banner" style="--c:#1f5078" data-a="fog">${inkify(fogPoster(), 5, 5)}<span class="${brush('霧島守燈人')}">霧島守燈人<small>1 人，數學冒險</small></span></button>`;
+const fogCard = () => inClaude ? '' : `<button class="game g-fog banner" style="--c:#1f5078" data-a="fog">${isFog()}<span class="${brush('霧島守燈人')}">霧島守燈人<small>1 人，數學冒險</small></span></button>`;
 const fogGo = p => { location.href = 'fog/?p=' + encodeURIComponent(p.id); };
 // 一支手機有好幾個人玩的時候，先問是誰，進度和金幣才不會混在一起
 const FOGA = {
