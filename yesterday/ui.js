@@ -20,11 +20,13 @@ const UI = {
   tick(dt) { if (this.talking && !this.d && canMove()) { this.hide(); C.focus = null; C.wantZoom = G.S.zoom || 1; } const d = this.d; if (!d || d.done) return; d.k += dt * d.sp; while (d.n < d.c.length && d.k >= 1) { const c = d.c[d.n++], s = c.textContent; c.style.opacity = 1; d.k -= '，。！？、…'.includes(s) ? 5 : 1; if (d.v && d.n % 2 && !/[，。！？、…「」（）\s]/.test(s)) AU.voice(s, d.v); if (d.e && d.e.talkT !== undefined) d.e.talkT = .22; } if (d.n >= d.c.length) { d.done = true; $('dlg').classList.add('done'); } },
   hide() { $('dlg').hidden = true; $('opts').hidden = true; this.talking = false; this.d = null; },
   shut() { this.hide(); if (!G.cut) { C.focus = null; C.wantZoom = G.S && G.S.zoom || 1; } },
-  clear() { this.hide(); G.modal = false; $('modal').hidden = true; $('modal').innerHTML = ''; $('quest').textContent = ''; $('meter').innerHTML = ''; $('toast').className = ''; $('act2').hidden = true; },
+  clear() { this.hide(); this.pads(); $('quest').className = ''; $('labels').className = ''; G.modal = false; $('modal').hidden = true; $('modal').innerHTML = ''; $('quest').textContent = ''; $('meter').innerHTML = ''; $('toast').className = ''; $('act2').hidden = true; },
   choose(opts) { return new Promise(r => { const O = $('opts'); O.innerHTML = ''; opts.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.style.animationDelay = i * .06 + 's'; b.onclick = () => { O.hidden = true; AU.sfx('pop'); r(i); }; O.append(b); }); O.hidden = false; const dh = $('dlg').hidden ? 40 : $('dlg').offsetHeight + 34; O.style.bottom = `calc(var(--sb) + ${dh}px)`; if (this.auto) { const i = this.auto(opts); setTimeout(() => O.children[i].click(), 0); } }); },
   card(html, wire) {
     return new Promise(r => { const M = $('modal'); G.modal = true; M.innerHTML = `<div class="card">${html}</div>`; M.hidden = false; M.scrollTop = 0; AU.sfx('paper'); const done = v => { M.hidden = true; M.innerHTML = ''; G.modal = false; AU.sfx('pop'); r(v); }; M.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => done(b.dataset.ok)); wire && wire(M.firstChild, done); if (this.auto && !(wire && wire.manual)) setTimeout(() => { const b = M.querySelector('[data-ok]'); b && b.click(); }, 0); });
   },
+  /* 組裝線用的大按鈕；不給參數就收起來 */
+  pads(L, f) { const e = $('pads'); e.hidden = !L; e.innerHTML = ''; this.pf = f; (L || []).forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.t; b.style.setProperty('--c', p.c); b.onpointerdown = v => { v.preventDefault(); f(i); }; e.append(b); }); },
   toast(t, s = 1.5, sm) { const e = $('toast'); e.className = ''; e.textContent = t; if (sm) { const q = document.createElement('small'); q.textContent = sm; e.append(q); } e.offsetWidth; e.className = 'on'; clearTimeout(this.tt); this.tt = setTimeout(() => e.className = '', s * 1000); },
   quest(t) { const q = $('quest'); if (q.textContent !== t) { q.textContent = t || ''; } },
   era(a, b) { $('era').innerHTML = `<b>${esc(a)}</b><span>${esc(b)}</span>`; },
@@ -33,9 +35,10 @@ const UI = {
   async role(kid, h, sub, li) { const id = 'rc'; const p = this.card(`<div class="role"><canvas id="${id}" width="420" height="380"></canvas><p style="margin:0">你現在的身分是</p><h2>${h}</h2><p>${sub}</p></div>${li ? `<div class="quote">${li}</div>` : ''}<button class="go" data-ok="1">走吧！</button>`); portrait($(id), kid); await p; },
   async postcard(id) { const c = CARDS[id], w = bank(id, 3); await this.card(`<div style="text-align:center;font-size:16px;color:var(--soft)">撿到一張時光明信片（${Object.keys(SAVE.cards).length} / ${Object.keys(CARDS).length}）</div><h2 style="text-align:center;margin-top:4px">${c[0]}</h2><div class="letter">${c[1]}</div>${w ? `<p class="coin"><b>＋${w}</b> 金幣</p>` : ''}<button class="go" data-ok="1">收進手冊</button>`); }
 };
+addEventListener('keydown', e => { const n = +e.key; if (n && !$('pads').hidden && !e.repeat && n <= $('pads').children.length) UI.pf(n - 1); });
 $('dlg').addEventListener('click', () => $('opts').hidden && UI.next());
 const say = (...a) => UI.say(...a), choose = o => UI.choose(o), me = (t, o) => UI.say('me', t, o), nar = (t, o) => { if (!o || !o.keep) C.focus = G.cutFocus || null; return UI.say('', t, o); };
-const ask = async (w, t, o) => { say(w, t); const d = UI.d; if (d) { d.keep = 1; } const i = await UI.choose(o); UI.d = null; return i; };
+const ask = async (w, t, o) => { say(w, t, G.cutFocus ? { nocam: 1 } : {}); const d = UI.d; if (d) { d.keep = 1; } const i = await UI.choose(o); UI.d = null; return i; };
 
 /* 把 3D 模型拍成小圖：身分證、郵票都用同一個世界的東西 */
 function snap(can, build, o = {}) {
@@ -65,6 +68,22 @@ const CARDS = {
   e2: ['廣場上的野百合', '1990 年 3 月，許多大學生坐在臺北的廣場上，要求國會全面改選。這場行動叫「野百合學運」。1992 年底，國會真的全面改選了。'],
   e3: ['每四個人就有三個', '1996 年第一次總統直接選舉，投票率是 76.04%，大約每四個可以投票的人，就有三個走進投票所。']
 };
+Object.assign(CARDS, {
+  f1: ['三七五是什麼', '「三七五減租」規定：佃農交給地主的租，最多只能是一年收成的千分之三百七十五，也就是 37.5%。在這之前，常常要交一半。'],
+  f2: ['姊姊們撐起的工廠', '高雄加工出口區 1966 年成立。十年內，每五個員工就有四個是女生。很多人把薪水寄回家，讓弟弟妹妹念書。'],
+  f3: ['麵粉袋內褲', '美援時期的麵粉袋是棉布做的，捨不得丟，就拿來縫成褲子。穿起來，屁股上還看得到「中美合作」和「淨重 20 公斤」。'],
+  g1: ['豆漿店裡的大決定', '1974 年 2 月 7 日，七個人在臺北一家豆漿店吃早餐。吃完，他們決定了一件事：臺灣要發展「積體電路」，也就是晶片。'],
+  g2: ['為什麼選新竹', '1980 年 12 月 15 日，臺灣第一個科學園區在新竹開幕。附近有清華大學、交通大學和工業技術研究院，找人才和技術都方便。'],
+  g3: ['穿得像兔子的人', '在晶片工廠上班，要穿從頭包到腳的無塵衣。不是怕人弄髒，是怕人身上的頭髮和皮屑弄髒晶片。'],
+  h1: ['宜蘭算北部還是東部？', '在四大區域計畫裡，宜蘭縣屬於北部區域。可是很多人平常會說「宜花東」。區域怎麼分，要看是為了什麼事情而分。'],
+  h2: ['穿過一座山', '雪山隧道長約 12.9 公里，2006 年通車。臺北到宜蘭變得很快，生活圈變大了；可是假日塞車、房價變高，也跟著來了。'],
+  h3: ['六大區域', '政府從民國 113 年開始推動「六大區域產業及生活圈」：北北基宜、桃竹苗、中彰投雲、嘉南高屏、宜花東屏南、金馬澎。']
+});
+/* 對照康軒版 115 學年度的單元（只對照主題，內容都是自己寫的） */
+const UNIT = { 1: '五上第四單元', 2: '五下第二單元', 3: '五下第三單元', 4: '六上第一單元・第 1 課', 6: '六上第三單元・第 1 課', 7: '六上第三單元・第 2 課', 5: '六上第一單元・第 1 課', 8: '六上第四單元' };
+const KW = { 1: '大航海時代、荷蘭東印度公司、新港社、鹿皮貿易', 2: '移民開墾、水圳、八堡圳、平埔族群', 3: '製糖會社、原料採取區、蔗農組合、二林蔗農事件', 4: '政權轉移、通貨膨脹、新臺幣、二二八事件、戒嚴、白色恐怖', 5: '解嚴、言論自由、國會全面改選、總統直選、普通選舉、平等選舉、直接選舉、無記名選舉', 6: '三七五減租、公地放領、耕者有其田、美援、民生工業、加工出口區、十大建設', 7: '代工、MIT、科學園區、研發、科技與環境雙贏', 8: '工業化、都市化、生活圈、四大區域計畫、六大區域、均衡發展' };
+const kwHTML = n => `<div class="kw">${KW[n].split('、').map(k => `<i>${k}</i>`).join('')}</div>`;
+const BOOKMAP = [['第一單元　民主政治的發展', [['第 1 課　爭取民主自由的歷程', [4, 5]], ['第 2 課　人民的權利和義務', []], ['第 3 課　政府與人民的關係', []]]], ['第二單元　個人發展與族群文化', [['第 1、2 課', []]]], ['第三單元　戰後經濟發展', [['第 1 課　經濟發展如何影響生活', [6]], ['第 2 課　邁向科技島', [7]]]], ['第四單元　城鄉與區域發展', [['第 1～3 課　都市化、生活圈、區域', [8]]]]];
 
 /* ---------- 郵票 ---------- */
 const STAMPS = {
@@ -72,8 +91,13 @@ const STAMPS = {
   2: ['八堡圳 1719', '#a7e3f2', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#b8e36a', '#6fb344'], [0, -1.5, 0], [2.7, 1.6, 1.7]); b.a(cyl(1, 1, 8), '#4fc0dc', [.1, .02, .5], [.36, 3.2, .16], [1.45, 0, .5]); basketCone(b, .75, .5, .62); basketCone(b, 1.1, -.1, .5); for (let i = 0; i < 9; i++) P3.rice(b, -1 + (i % 3) * .32, .7 - (i / 3 | 0) * .4, 1.1); P3.bamboo(b, -1, -1, .62); })); }],
   3: ['二林 1925', '#f6b98f', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#d9b872', '#b98a45'], [0, -1.5, 0], [2.7, 1.6, 1.7]); P3.cane(b, -.85, -.3, .95); P3.cane(b, -.35, -.8, 1.05); P3.cane(b, -1.2, -1, 1); b.at(.5, .05, .3, -.3, .8, scaleModel); })); }],
   4: ['大稻埕 1949', '#c9b6e4', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#d6c8b4', '#a99a86'], [0, -1.5, 0], [2.7, 1.6, 1.7]); P3.shop(b, 0, -1.2, { s: .62, aw: '#f4694b' }); moneySack(b, -.5, .75, .95); moneySack(b, .15, .95, .75); P3.sack(b, .75, .7, .8); })); }],
-  5: ['第一張選票 1996', '#8fe0c8', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#8fd95d', '#5fae45'], [0, -1.5, 0], [2.7, 1.6, 1.7]); b.at(0, .05, .4, .3, 1.05, ballotBox); P3.flower(b, -.95, .8, '#fff', 1.5); P3.flower(b, .95, .7, '#ff7f92', 1.5); P3.flower(b, -1.2, .2, '#ffcb3d', 1.4); P3.bush(b, 1.2, -.3, .9, '#fff'); })); }]
+  5: ['第一張選票 1996', '#8fe0c8', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#8fd95d', '#5fae45'], [0, -1.5, 0], [2.7, 1.6, 1.7]); b.at(0, .05, .4, .3, 1.05, ballotBox); P3.flower(b, -.95, .8, '#fff', 1.5); P3.flower(b, .95, .7, '#ff7f92', 1.5); P3.flower(b, -1.2, .2, '#ffcb3d', 1.4); P3.bush(b, 1.2, -.3, .9, '#fff'); })); }],
+  6: ['高雄 1966', '#f7c6a3', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#c9ccd2', '#9aa0a8'], [0, -1.5, 0], [2.7, 1.6, 1.7]); b.at(-.15, .1, .7, .25, 1.25, radioModel); P3.sack(b, 1.05, .6, .95); P3.factory(b, -.4, -2.6, 0, .42); })); }],
+  7: ['新竹 1980', '#bfe3f7', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#a9dc7a', '#6fb344'], [0, -1.5, 0], [2.7, 1.6, 1.7]); b.at(.55, .1, .2, -.3, 1, waferModel); P3.tree(b, 1.35, -1.2, .6, 1); })); const e = new Ent(S, { kind: 'rabbit', x: -.75, z: .5, ry: .35, cloth: '#ffffff', trim: '#dfe8ed', pants: '#f2f6f8', hat: 'hood', s: .95 }); e.blink = 3; e.tick(.016); }],
+  8: ['未來島 現在', '#ffe08a', S => { S.root.add(one(b => { b.a(sph(20, 10), ['#8fd95d', '#5fae45'], [0, -1.5, 0], [2.7, 1.6, 1.7]); P3.flat(b, -.7, -.9, { n: 3, s: .38 }); P3.flat(b, .5, -1.2, { n: 5, s: .36, wall: ['#f7d9c4', '#cfa98d'] }); P3.brick(b, 1.2, .5, -.3, .3); P3.thatch(b, -1.25, .6, .4, .28); b.a(tor(.1, 6.2832, 30), '#f4f1e6', [.0, .1, .3], [1.15, .62, .5], [1.571, 0, 0]); P3.tree(b, .1, .35, .42, 3); })); }]
 };
+const radioModel = (b, miss) => { b.a(box(1.05, .68, .38, .09), ['#f4694b', '#d24a30'], [0, .36, 0]); b.a(box(.95, .1, .4, .03), '#fff3d6', [0, .62, 0]); b.a(box(.36, .16, .02, .01), '#fff8e4', [.24, .42, .195]); if (miss !== 1) b.a(cyl(1, 1, 18), '#ffcb3d', [-.24, .33, .195], [.2, .05, .2], [1.571, 0, 0]); if (miss !== 0) for (const x of [.14, .36]) b.a(cyl(1, 1, 12), '#7c2f28', [x, .2, .21], [.075, .08, .075], [1.571, 0, 0]); if (miss !== 2) { b.a(cyl(1, 1, 6), '#4d8fd6', [.4, .98, -.06], [.022, .72, .022], [0, 0, -.35]); b.a(sph(8, 6), '#4d8fd6', [.52, 1.32, -.06], .05); } };
+const waferModel = b => { b.a(cyl(.8, 1, 14), ['#c9d3da', '#93a2ad'], [0, .4, 0], [.3, .8, .3]); b.a(cyl(1, 1, 30), '#5b6f8f', [0, .86, 0], [.95, .07, .95], [.35, 0, 0]); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (i * i + j * j < 11) b.a(box(.2, .03, .2, .01), (i + j) % 2 ? '#9fd6e8' : '#c7b6f2', [i * .24, .92 - j * .24 * .34, j * .24 * .94], 1, [.35, 0, 0]); };
 const basketCone = (b, x, z, s, y = 0, empty) => b.at(x, y, z, x, s, b => { for (let i = 0; i < 12; i++) { const a = i * .5236, r = .3; b.a(cyl(.8, 1, 5), i % 2 ? '#e0b566' : '#c4954a', [Math.cos(a) * r, .86, Math.sin(a) * r], [.035, 1.78, .035], [Math.sin(a) * -.24, 0, Math.cos(a) * .24]); } for (let i = 0; i < 5; i++) b.a(tor(.07, 6.2832, 16), '#96693c', [0, .1 + i * .3, 0], [.5 - i * .072, .5 - i * .072, .4], [1.571, 0, 0]); if (!empty) for (let i = 0; i < 15; i++) { const l = i / 6 | 0, a = i * 1.05 + l * .5, r = .3 - l * .08; b.a(sph(8, 6), i % 2 ? ['#cfd2d5', '#8f949b'] : ['#b9b2a6', '#857d72'], [Math.cos(a) * r, .16 + l * .27, Math.sin(a) * r], .17 - l * .012); } });
 const scaleModel = b => { b.a(box(1.7, .16, 1.3, .04), ['#7d8a94', '#5f6b75'], [0, .1, 0]); b.a(box(1.5, .05, 1.1, .02), '#b8834a', [0, .2, 0]); b.a(box(.2, 1.5, .2, .04), '#3f6f5a', [.0, .9, -.75]); b.a(cyl(1, 1, 24), '#3f6f5a', [0, 1.75, -.75], [.5, .16, .5], [1.571, 0, 0]); b.a(cyl(1, 1, 24), '#fffaf0', [0, 1.75, -.67], [.43, .04, .43], [1.571, 0, 0]); for (let i = 0; i < 9; i++) { const a = -2.2 + i * .55; b.a(box(.03, .09, .02, .005), '#5b3f28', [Math.sin(a) * .35, 1.75 + Math.cos(a) * .35, -.645], 1, [0, 0, -a]); } };
 const moneySack = (b, x, z, s = 1, y = 0) => { P3.sack(b, x, z, s, y, ['#e8d6a0', '#bfa05c']); b.at(x, y, z, 0, s, b => { for (let i = 0; i < 5; i++) b.a(box(.2, .02, .11, .005), i % 2 ? '#9cc9a0' : '#c7e0b8', [(i - 2) * .07, .6 + (i % 2) * .05, (i % 3) * .04 - .04], 1, [.3 * (i - 2), i, .3]); }); };
@@ -98,11 +122,11 @@ function reply(o) {
     if (UI.auto) { B.forEach(b => b.v = 0); draw(); setTimeout(() => $('send').click(), 0); }
   }; wire.manual = true; return UI.card('', wire);
 }
-const truth = o => UI.card(`<h2>${o.h}</h2><div class="tl">${o.tl.map(([a, b]) => `<b>${a}</b><span>${b}</span>`).join('')}</div>${o.also ? `<h3>別忘了另一面</h3><p>${o.also}</p>` : ''}<h3>這一站改編的地方</h3><p class="note">${o.fic}</p><button class="go" data-ok="1">我知道了</button>`);
+const truth = (o, n) => UI.card(`<h2>${o.h}</h2>${n ? `<p class="note" style="margin:0">課本關鍵詞（${UNIT[n]}）</p>${kwHTML(n)}` : ''}<div class="tl">${o.tl.map(([a, b]) => `<b>${a}</b><span>${b}</span>`).join('')}</div>${o.also ? `<h3>別忘了另一面</h3><p>${o.also}</p>` : ''}<h3>這一站改編的地方</h3><p class="note">${o.fic}</p><button class="go" data-ok="1">我知道了</button>`);
 async function finish(n, o) {
   G.busy = true; const R = Object.assign({ n }, o.reply); await reply(R); const won = bank('c' + n, R.miss ? 1 : 2); await UI.card(`<h2 style="text-align:center">回信寄到了！</h2><div class="letter">${o.thanks}</div><button class="go" data-ok="1">拆開信封裡的東西</button>`);
-  await truth(o.truth);
-  const t = await UI.card(`<h2>你怎麼想？</h2><p>${o.think.q}</p><p class="note">這題沒有標準答案，選最接近你想法的。</p><div class="pick">${o.think.a.map((a, i) => `<button data-ok="${i}">${a}</button>`).join('')}</div>`); SAVE.think[n] = +t; SAVE.done[n] = true; save();
+  await truth(o.truth, n);
+  const t = await UI.card(`<h2>你怎麼想？</h2><p>${o.think.q}</p><p class="note">這題沒有標準答案，選最接近你想法的。</p><div class="pick">${o.think.a.map((a, i) => `<button data-ok="${i}">${a}</button>`).join('')}</div>`); SAVE.think[n] = +t; SAVE.done[n] = true; SAVE.last = n; save();
   const p = UI.card(`<div style="text-align:center"><div class="sh"><div class="stamp big" id="ns"></div></div><h2>得到新郵票！</h2><p>${STAMPS[n][0]}</p>${won ? `<p class="coin"><b>＋${won}</b> 金幣${R.miss ? '' : '，回信一次就寫對'}</p>` : ''}</div><button class="go" data-ok="1">回昨日島</button>`); putStamp($('ns'), n); AU.sfx('stamp'); setTimeout(() => AU.sfx('fan'), 350); await p; load(hub);
 }
 
@@ -113,10 +137,11 @@ async function book(tab = 0) {
   const wire = (el, done) => {
     const draw = () => {
       const n = Object.keys(SAVE.done).length, pg = [
-        () => `<h2>郵票冊</h2><p class="note">寄出回信就會得到一張。已收集 ${n} / 5。</p><div class="album">${[1, 2, 3, 4, 5].map(i => `<div><div class="stamp" data-s="${i}">${SAVE.done[i] ? '' : '<div>？</div>'}</div><span>${SAVE.done[i] ? STAMPS[i][0] : '還沒去過'}</span></div>`).join('')}</div>${Object.keys(SAVE.think).length ? `<h3>我的想法</h3><ul class="pcs">${Object.keys(SAVE.think).map(k => THINK[k] ? `<li><b>${THINK[k].q}</b>${THINK[k].a[SAVE.think[k]] || ''}</li>` : '').join('')}</ul>` : ''}${SAVE.future ? `<h3>我寫給未來的信</h3><div class="letter">${esc(SAVE.future)}</div>` : ''}`,
-        () => `<h2>時光明信片</h2><p class="note">每個年代藏了三張，會發光。已找到 ${Object.keys(SAVE.cards).length} / 15。</p><ul class="pcs">${Object.keys(CARDS).map(k => SAVE.cards[k] ? `<li><b>${CARDS[k][0]}</b>${CARDS[k][1]}</li>` : `<li class="no">還藏在${{ a: '1625 大員', b: '1719 八堡圳', c: '1925 二林', d: '1949 大稻埕', e: '1996 小鎮' }[k[0]]}</li>`).join('')}</ul>`,
-        () => `<h2>設定</h2><div class="row"><button id="s1" class="${SAVE.music ? 'on' : ''}">音樂：${SAVE.music ? '開' : '關'}</button><button id="s2" class="${SAVE.mute ? '' : 'on'}">音效：${SAVE.mute ? '關' : '開'}</button></div><p class="note">走路：在畫面上拖曳，或用方向鍵、WASD。點人物會自動走過去說話。</p>${G.S && G.S.ch ? '<button class="go sub" id="s3">離開這個年代，回昨日島</button>' : ''}${PID ? '<button class="go sub" id="s5">回阿米桌遊社</button><p class="note" style="margin-top:8px">賺到的金幣，回桌遊社首頁就會入帳。</p>' : ''}<h3>給家長和老師</h3><p class="note">五站對應國小社會高年級的臺灣史。戰後走向民主、解嚴與選舉是六上的內容，南一版六上也談日治時期；荷蘭時期與清代水圳適合拿來複習。每一站結束都有「真實的歷史」，也會寫明哪些地方是遊戲改編。動物村民只代表個性，不代表任何族群。進度只存在這台裝置的瀏覽器裡。</p><div class="row"><button id="s4" class="${SAVE.all ? 'on' : ''}">五站全部開放：${SAVE.all ? '開' : '關'}</button></div>`
-      ]; el.innerHTML = `<button class="x" aria-label="關閉">✕</button><div class="tabs">${['郵票', '明信片', '設定'].map((t, i) => `<button data-t="${i}" class="${i === tab ? 'on' : ''}">${t}</button>`).join('')}</div>` + pg[tab]();
+        () => `<h2>郵票冊</h2><p class="note">寄出回信就會得到一張。已收集 ${n} / 8。</p><div class="album">${[4, 6, 7, 5, 8, 1, 2, 3].map(i => `<div><div class="stamp" data-s="${i}">${SAVE.done[i] ? '' : '<div>？</div>'}</div><span>${SAVE.done[i] ? STAMPS[i][0] : '還沒去過'}</span></div>`).join('')}</div>${Object.keys(SAVE.think).length ? `<h3>我的想法</h3><ul class="pcs">${Object.keys(SAVE.think).map(k => THINK[k] ? `<li><b>${THINK[k].q}</b>${THINK[k].a[SAVE.think[k]] || ''}</li>` : '').join('')}</ul>` : ''}${SAVE.future ? `<h3>我寫給未來的信</h3><div class="letter">${esc(SAVE.future)}</div>` : ''}`,
+        () => `<h2>時光明信片</h2><p class="note">每個年代藏了三張，會發光。已找到 ${Object.keys(SAVE.cards).length} / ${Object.keys(CARDS).length}。</p><ul class="pcs">${Object.keys(CARDS).map(k => SAVE.cards[k] ? `<li><b>${CARDS[k][0]}</b>${CARDS[k][1]}</li>` : `<li class="no">還藏在${{ a: '1625 大員', b: '1719 八堡圳', c: '1925 二林', d: '1949 大稻埕', e: '1996 小鎮', f: '1966 高雄', g: '1980 新竹', h: '現在的未來島' }[k[0]]}</li>`).join('')}</ul>`,
+        () => `<h2>課本對照</h2><p class="note">對照康軒版 115 學年度六年級上學期社會。單元主題參考公開的課程計畫，遊戲內容和台詞都是另外寫的。</p>${BOOKMAP.map(([u, L]) => `<h3>${u}</h3><ul class="pcs tb">${L.map(([t, ns]) => `<li class="${ns.length ? '' : 'no'}"><b style="color:inherit">${t}</b><em>${ns.length ? ns.map(i => STAMPS[i][0]).join('、') : '還沒做'}</em>${ns.length ? `<small>${ns.map(i => KW[i]).join('、')}</small>` : ''}</li>`).join('')}</ul>`).join('')}<h3>五年級複習</h3><ul class="pcs tb">${[1, 2, 3].map(i => `<li><b style="color:inherit">${UNIT[i]}</b><em>${STAMPS[i][0]}</em><small>${KW[i]}</small></li>`).join('')}</ul>`,
+        () => `<h2>設定</h2><div class="row"><button id="s1" class="${SAVE.music ? 'on' : ''}">音樂：${SAVE.music ? '開' : '關'}</button><button id="s2" class="${SAVE.mute ? '' : 'on'}">音效：${SAVE.mute ? '關' : '開'}</button></div><p class="note">走路：在畫面上拖曳，或用方向鍵、WASD。點人物會自動走過去說話。</p>${G.S && G.S.ch ? '<button class="go sub" id="s3">離開這個年代，回昨日島</button>' : ''}${PID ? '<button class="go sub" id="s5">回阿米桌遊社</button><p class="note" style="margin-top:8px">賺到的金幣，回桌遊社首頁就會入帳。</p>' : ''}<h3>給家長和老師</h3><p class="note">島上右邊五站是六年級上學期，左邊三站是五年級複習，不用照順序玩（1996 要先玩過 1949）。和課本的對照在「課本」那一頁。每一站結束都有「真實的歷史」，也會寫明哪些地方是遊戲改編。動物村民只代表個性，不代表任何族群。進度只存在這台裝置的瀏覽器裡。</p><div class="row"><button id="s4" class="${SAVE.all ? 'on' : ''}">全部年代開放：${SAVE.all ? '開' : '關'}</button></div>`
+      ]; el.innerHTML = `<button class="x" aria-label="關閉">✕</button><div class="tabs">${['郵票', '明信片', '課本', '設定'].map((t, i) => `<button data-t="${i}" class="${i === tab ? 'on' : ''}">${t}</button>`).join('')}</div>` + pg[tab]();
       el.querySelector('.x').onclick = () => done(0); el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = +b.dataset.t; AU.sfx('tap'); draw(); });
       el.querySelectorAll('[data-s]').forEach(d => SAVE.done[d.dataset.s] && putStamp(d, +d.dataset.s));
       const on = (id, f) => { const b = $(id); if (b) b.onclick = () => { f(); save(); AU.set(); AU.sfx('tap'); draw(); }; }; on('s1', () => SAVE.music = !SAVE.music); on('s2', () => SAVE.mute = !SAVE.mute); on('s4', () => { SAVE.all = !SAVE.all; }); if ($('s3')) $('s3').onclick = () => done('home'); if ($('s5')) $('s5').onclick = () => { save(); location.href = '../'; };

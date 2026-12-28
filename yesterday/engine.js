@@ -86,13 +86,15 @@ c=mix(c,uFog,smoothstep(uNF.x,uNF.y,vD));float l=dot(c,vec3(.3,.59,.11));gl_Frag
 function island(root, o) {
   const R = o.R, ex = o.ex || 1, ez = o.ez || 1, sd0 = o.seed || 1;
   const rad = a => R * (1 + .045 * Math.sin(3 * a + sd0) + .035 * Math.sin(5 * a + sd0 * 2.3) + .018 * Math.sin(9 * a + sd0 * 1.7));
-  const sq = 3.2;
-  const sd = (x, z) => { const u = Math.abs(x / ex), v = Math.abs(z / ez), r = Math.pow(Math.pow(u, sq) + Math.pow(v, sq), 1 / sq); return (r - rad(Math.atan2(z / ez, x / ex))); };
-  const L = R * Math.max(ex, ez) * 1.12 + 3, N = o.tex || 2048, k = N / (2 * L);
+  const sq = 3.2, poly = o.poly;
+  /* poly：[多邊形…]，用來做臺灣的形狀 */
+  const pd = (q, x, z) => { let d = 1e9, c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [ax, az] = q[j], [bx, bz] = q[i], ex = bx - ax, ez = bz - az, t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez), 0, 1), dx = x - ax - ex * t, dz = z - az - ez * t; d = Math.min(d, dx * dx + dz * dz); if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) c = !c; } return Math.sqrt(d) * (c ? -1 : 1); };
+  const sd = poly ? (x, z) => Math.min(...poly.map(q => pd(q, x, z))) : (x, z) => { const u = Math.abs(x / ex), v = Math.abs(z / ez), r = Math.pow(Math.pow(u, sq) + Math.pow(v, sq), 1 / sq); return (r - rad(Math.atan2(z / ez, x / ex))); };
+  const L = poly ? R : R * Math.max(ex, ez) * 1.12 + 3, N = o.tex || 2048, k = N / (2 * L);
   const can = document.createElement('canvas'); can.width = can.height = N; const g = can.getContext('2d');
   const P = (x, z) => [(x + L) * k, (z + L) * k];
   const ring = off => {
-    g.beginPath();
+    g.beginPath(); if (poly) { for (const q of poly) { q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...P(...p))); g.closePath(); } return; }
     for (let i = 0; i <= 200; i++) {
       const a = i / 200 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), r = (rad(a) + off) / Math.pow(Math.pow(Math.abs(c), sq) + Math.pow(Math.abs(s), sq), 1 / sq);
       g[i ? 'lineTo' : 'moveTo'](...P(c * r * ex, s * r * ez));
@@ -110,8 +112,9 @@ function island(root, o) {
   g.globalAlpha = .5; g.lineCap = 'round'; g.lineWidth = k * .06;
   for (let i = 0; i < (o.tufts === undefined ? 2600 : o.tufts); i++) { const x = r0() * N, y = r0() * N, s = k * .13; g.strokeStyle = grass[1 + (i % 3 ? 0 : 1)]; g.beginPath(); g.moveTo(x - s, y - s * .7); g.lineTo(x, y + s * .5); g.lineTo(x + s, y - s * .7); g.stroke(); }
   g.globalAlpha = 1; g.restore();
+  if (poly) for (const q of [...poly].reverse()) { g.save(); g.lineJoin = 'round'; g.beginPath(); q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...P(...p))); g.closePath(); g.clip(); g.fillStyle = grass[0]; g.fill(); g.lineWidth = -edge * 2 * k; g.strokeStyle = sand[0]; g.stroke(); g.lineWidth = 1.1 * k; g.strokeStyle = sand[1]; g.stroke(); g.restore(); }
   const api = {
-    g, P, k, sd,
+    g, P, k, sd, ring,
     path(pts, w, col = '#e9cd92', rim = '#d3b074') {
       const line = () => { g.beginPath(); g.moveTo(...P(...pts[0])); for (let i = 1; i < pts.length - 1; i++) { const a = P(...pts[i]), b = P(...pts[i + 1]); g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } g.lineTo(...P(...pts[pts.length - 1])); };
       g.lineCap = g.lineJoin = 'round'; line(); g.lineWidth = (w + .22) * k; g.strokeStyle = rim; g.stroke(); line(); g.lineWidth = w * k; g.strokeStyle = col; g.stroke();
@@ -281,7 +284,7 @@ function look(o) {
 async function load(build, o = {}) {
   const ir = $('iris'); ir.classList.add('move'); ir.offsetWidth; ir.classList.add('shut'); AU.sfx('whoosh'); G.busy = true; await wait(o.fast ? 0 : .75);
   G.waits = []; G.tweens = []; LB.slice().forEach(l => l.del()); UI.clear(); if (G.S) dispose(G.S.root);
-  Object.assign(C, { focus: null, wantZoom: 1, wantPitch: .7, off: 0, shake: 0, span: 8.2 }); G.P = null; G.S = null; G.cutFocus = null; auto = null; G.cut = false; G.uSat.value = 1;
+  Object.assign(C, { focus: null, wantZoom: 1, wantPitch: .7, off: 0, shake: 0, span: 8.2 }); G.P = null; G.S = null; G.cutFocus = null; auto = null; G.cut = false; G.uSat.value = 1; G.uBend.value = .0115;
   const S = newScene(); G.S = S; look(null); const run = build(S); scene.add(S.root); resize();
   C.zoom = C.wantZoom; C.pitch = C.wantPitch; camTick(.1, true); ren.compile(scene, cam); G.busy = false;
   setTimeout(() => { ir.classList.remove('shut'); setTimeout(() => ir.classList.remove('move'), 700); }, o.fast ? 0 : 120);
@@ -309,7 +312,7 @@ const AU = {
   },
   voice(ch, base) { if (!this.ctx || SAVE.mute) return; const k = ch.codePointAt(0), f = base * (1 + (k % 9) / 16), t = this.ctx.currentTime + .004; const o = this.note(f, t, .075, .09, 'triangle'); o.frequency.linearRampToValueAtTime(f * (k % 2 ? 1.12 : .9), t + .07); this.note(f * 2.02, t, .05, .025, 'square'); },
   play(name) { if (this.song === SONGS[name]) return; this.song = SONGS[name]; this.i = 0; this.next = 0; },
-  seq() { const c = this.ctx, s = this.song; if (!s || c.state !== 'running' || document.hidden) return; if (this.next < c.currentTime) this.next = c.currentTime + .06; while (this.next < c.currentTime + .2) { const i = this.i++, t = this.next, st = 60 / s.bpm / 2; this.next += st; const m = s.mel[i % s.mel.length], b = s.ch[(i >> 3) % s.ch.length], q = i % 8; if (m) this.note(s.key * 2 ** (m / 12), t, st * 3.2, .15, s.lead || 'triangle', this.mus), this.note(s.key * 2 ** (m / 12 + 1), t, st * 1.2, .035, 'sine', this.mus); if (q === 0 || (q === 5 && !s.calm)) this.note(s.key / 2 * 2 ** (b / 12), t, st * 4, .2, 'sine', this.mus); if (q === 2 || q === 4 || q === 6) for (const x of [0, 7]) this.note(s.key * 2 ** ((b + x + (q === 4 ? 4 * !s.minor + 3 * !!s.minor - 0 : 0)) / 12), t, st * 1.6, .035, 'triangle', this.mus); } }
+  seq() { const c = this.ctx, s = this.song; if (!s || c.state !== 'running' || document.hidden) return; if (this.next < c.currentTime) this.next = c.currentTime + .06; while (this.next < c.currentTime + .2) { const i = this.i++, t = this.next, st = 60 / s.bpm / 2; this.next += st; const m = s.mel[i % s.mel.length], b = s.ch[(i >> 3) % s.ch.length], q = i % 8; if (m) this.note(s.key * 2 ** (m / 12), t, st * 3.2, .15, s.lead || 'triangle', this.mus), this.note(s.key * 2 ** (m / 12 + 1), t, st * 1.2, .035, 'sine', this.mus); if (s.solo) continue; if (q === 0 || (q === 5 && !s.calm)) this.note(s.key / 2 * 2 ** (b / 12), t, st * 4, .2, 'sine', this.mus); if (q === 2 || q === 4 || q === 6) for (const x of [0, 7]) this.note(s.key * 2 ** ((b + x + (q === 4 ? 4 * !s.minor + 3 * !!s.minor - 0 : 0)) / 12), t, st * 1.6, .035, 'triangle', this.mus); } }
 };
 /* 簡譜：1-7 唱名，' 高八度，, 低八度，- 延長，0 休止（八分音符為一格） */
 const DEG = [0, 0, 2, 4, 5, 7, 9, 11];
@@ -322,5 +325,10 @@ const SONGS = {
   ch4: { key: 370, bpm: 126, ch: [0, 5, 7, 0, 2, 7, 0, 0], mel: mel("5-353-1- 2-3-5-0- | 6-5-3-1- 2---0-0- | 5-353-1- 2-3-5-6- | 1'-6-5-2- 1---0-0-") },
   quiet: { key: 294, bpm: 62, calm: 1, minor: 1, ch: [-3, 2, 0, -3], mel: mel("6,---1--- 2---3--- | 5---3--- 2--1 6,--- | 3---2--- 1---6,--- | 5,---6,--- 0-------") },
   ch5: { key: 392, bpm: 112, ch: [0, 7, 9 - 12, 5, 0, 5, 7, 0], mel: mel("3-5-1'-7- 6-5-3--0 | 6-1'-2'-1'- 6-5-5--0 | 3-5-6-5- 3-2-1-2- | 3-2-5-2- 1---0-0- | 1'-1'-2'-1'- 6-5-3--0 | 5-6-1'-6- 5---0-0- | 6-5-3-5- 6-1'-2'--0 | 1'-6-5-2- 1---0-0-") },
+  ch6: { key: 330, bpm: 122, ch: [0, 5, 0, 7, 0, 5, 7, 0], mel: mel("1-355-3- 6-5-3--0 | 1-355-6- 5---0-0- | 6-6-5-3- 2-3-5--0 | 3-2-1-6,- 1---0-0-") },
+  ch7: { key: 349, bpm: 130, ch: [0, 9 - 12, 5, 7, 0, 9 - 12, 5, 0], mel: mel("1-5-3-5- 1'-5-3-5- | 6-1'-6-5- 3---0-0- | 2-5-3-5- 6-5-3-2- | 1-3-5-3- 1---0-0-") },
+  ch8: { key: 392, bpm: 108, ch: [0, 5, 7, 0, 5, 0, 7, 0], mel: mel("3-3-5-6- 5-3-1--0 | 2-3-5-3- 2---0-0- | 3-3-5-6- 1'-6-5--0 | 6-5-3-2- 1---0-0-") },
+  /* 垃圾車：貝多芬〈給愛麗絲〉開頭（1810 年） */
+  elise: { key: 880, bpm: 132, solo: 1, ch: [0], mel: [7, 6, 7, 6, 7, 2, 5, 3, 1e-4, 0, 0, -9, -5, 1e-4, 2, 0, 0, -5, -1, 2, 3, 0, 0, -5, 7, 6, 7, 6, 7, 2, 5, 3, 1e-4, 0, 0, -9, -5, 1e-4, 2, 0, 0, -5, 3, 2, 1e-4, 0, 0, 0] },
   run: { key: 392, bpm: 158, ch: [0, 0, 5, 7], mel: mel("1-3-5-3- 6-5-3-5- | 1'-6-5-3- 2-3-5--0 | 6-6-5-3- 5-6-1'-6- | 5-3-2-3- 1-1-1--0") }
 };
