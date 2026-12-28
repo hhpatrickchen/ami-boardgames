@@ -46,7 +46,7 @@ for n in ['engine', 'mahjong', 'xiangqi', 'banqi', 'gomoku', 'drama', 'aidrama']
 text += '五子棋活三衝四雙四三連線擋住投降認輸黑棋白棋一二五'
 text += '半盤全盤暗棋慘了賺到全滅困斃點數獲勝二三四五六七八九連殺逆襲以小吃大我是紅方黑方叭喝翻現'
 text += '象棋帥仕相俥傌炮兵將士象車馬包卒楚河漢界將軍將死困斃絕殺和棋認輸咻砰轟咚唰斬噠踏衝啊擊過河駕到放肆扁飛躍時光倒流爆破殺納命來踏扁你閃開飛踏轟爆踹走好險和平一二三四五六七八九進退平紅黑方吃我來閃開納命天降壓陣出擊前後中'
-text += '霧島守燈人'
+text += '霧島守燈人棋盒牌盒全家鬧'
 text += '阿米桌遊社跳棋拉密大老二麻將狗血劇場AI短劇內鬼是我又輪到你了同花順葫蘆鐵支對子單張胡自摸碰槓吃聽破冰超級連跳八分音符爽文大結局意猶未盡的虐心等續集全家反擊成功反派得逞平手剪刀石頭布歡迎回來準備好開始時間到贏家冠軍王0123456789%，。！？…「」～・ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 text = ''.join(sorted(set(c for c in text if ord(c) > 32 and ord(c) in f.getBestCmap() and (ord(c) > 0x2000 or c.isalnum() or c in '%!?'))))
 for n in f['name'].names:                      # 改過的字型不能沿用原名

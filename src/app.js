@@ -61,9 +61,9 @@ function vHome() {
   fogPay();
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
   app.innerHTML = `<header class="hero">${heroSVG()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo">阿米桌遊社</h1></header>
-  <main class="home"><div class="games">${Object.keys(GAMES).map(g => `<button class="game g-${g}" style="--c:${GINFO[g].c}" data-a="pick" data-v="${g}" aria-pressed="${S.game === g}">${inkify(POSTER[g](), 5, 5)}<span class="br">${GAMES[g].name}<small>${GINFO[g].sub}</small></span></button>`).join('')}${fogCard()}</div>
+  <main class="home">${shelfHTML()}
   <div class="modes">${can ? `<button class="btn y wide" data-a="resume">回到剛剛的${GAMES[last.game]?.name || '牌局'}${last.code ? '（房號 ' + esc(last.code) + '）' : ''}</button>` : ''}
-  <button class="btn p wide" data-a="host">開房，跟家人連線玩</button><button class="btn wide" data-a="join">輸入房號加入</button><button class="btn" data-a="hot">同一台輪流玩</button><button class="btn" data-a="solo">跟電腦練習</button></div>
+  <button class="btn p wide" data-a="host">開房玩${GAMES[S.game].name}</button><button class="btn wide" data-a="join">輸入房號加入</button><button class="btn" data-a="hot">同一台輪流玩</button><button class="btn" data-a="solo">跟電腦練習</button></div>
   <button class="panel lad" data-a="rank" data-v="all"><span class="pic">${ic('cup')}</span><span class="grow"><b>天梯排行</b><span class="mut">${(r => r ? `你目前第 ${r.no} 名・${Lad.TIER[Lad.tier(r.pt)][0]} ${r.pt} 分` : S.rec.length ? `${Lad.sName(Lad.season(Date.now()))}季進行中` : '跟家人打一局就會上榜')(rankOf(p))}</span></span><span class="fc">${Lad.board(S.rec, 'all', Lad.season(Date.now())).slice(0, 3).map(e => pav(e)).join('')}</span></button>
   <button class="panel lad" data-a="shop"><span class="pic">${coin}</span><span class="grow"><b>商店</b><span class="mut">${p.name && Shop.own(p).length ? `你有 ${Shop.coins(p)} 金幣，可以換道具、貓咪和頭像框` : '第一次來送 100 金幣'}</span></span>${kitty('cat1')}${kitty('cat2')}</button>
   <div class="duo"><section class="panel me">${pav(p)}<div class="grow"><h3 class="nm">${esc(p.name) || '還沒取名字'}</h3><p class="mut">朋友和家人會看到這個名字</p></div><button class="btn s" data-a="prof">更換</button></section>
@@ -334,7 +334,7 @@ function applyR(R) {
     if (STG(R.g)) { vDrama(isNew); drTick(); } else { vGame(isNew); if (!isNew && old.g.n !== R.g.n) effects(old.g, R.g); schedule(); nag(isNew); }
   }
   if (R.g?.t === 'du' && old?.g?.t === 'du' && old.t0 === R.t0 && old.g.rd === R.g.rd && old.g.ph === 'intro' && R.g.ph !== 'intro') R.g.m?.it?.forEach((x, i) => { const p = x && S.profs.find(p => p.id === R.seats[R.g.d[i]].id); if (p) Shop.use(p, DUIT[R.g.k]); });   // 帶上場的道具，開打就用掉
-  shareVoice(); shareRec(600); noteGame(R); payGame(R);
+  shareVoice(); shareRec(600); noteGame(R); payGame(R); shelfLog(R);
 }
 function gotP(id, o) {
   o = okSeat(clean(o)); const old = S.P[id]; S.P[id] = o; if (o.off) { if (!old?.off) S.offAt[id] = Date.now(); } else delete S.offAt[id]; if (!S.R || id === me().id) return;
@@ -573,7 +573,7 @@ const A = {
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
-Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA);
+Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, SHA);
 document.addEventListener('click', e => {
   if (Date.now() < dragged) { dragged = 0; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw' && b.dataset.a !== 'mjd') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
   if (e.target.closest('#cc')) return tapCC(e); if (e.target.closest('#xqb')) return tapXQ(e); const t = e.target.closest('.rack .tile, #board .tile'); if (S.R?.g?.t === 'rk' && S.view === 'game') { if (t) return tapTile(+t.dataset.id); if (e.target.closest('#board, .rack')) return tapRK(e); }
