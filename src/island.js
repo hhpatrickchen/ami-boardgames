@@ -1,6 +1,9 @@
 /* ===== 島民風：八個動物、首頁的小島、圓潤的海報（全部原創，用程式畫） =====
    動物跟原本的角色一一對應，選過的角色不用重選。表情：平常、h 開心、s 嚇到 */
 const IK = '#4d3a2e', ISDEF = `<radialGradient id="isH" cx=".36" cy=".22" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3a2a" stop-opacity=".2"/></radialGradient><linearGradient id="isSky" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ee"/><stop offset="1" stop-color="#d9f4f2"/></linearGradient><linearGradient id="isSea" x2="0" y2="1"><stop offset="0" stop-color="#8fdedb"/><stop offset="1" stop-color="#62c4cb"/></linearGradient>`;
+/* 牌桌和棋子用的柔和色票。漫畫風的 INK、毛筆線只留給兩個劇場 */
+const SK = {'red': '#e8674f', 'blue': '#4a80c4', 'must': '#ffc94d', 'skin': '#ffdfc0', 'tan': '#f3c79c', 'brown': '#a8693f', 'green': '#62b48a', 'plum': '#a77cc4', 'grey': '#c3ccd0', 'white': '#fffaf0', 'paper': '#fff3d9', 'k': '#7a5a43'};
+const skL = (d, w = 3, a, b, pk, col = SK.k) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${r1(w * .72)}" stroke-linecap="round" stroke-linejoin="round"/>`, skT = () => '', skin2 = s => s.replaceAll(LINE, SK.k);
 const isE = (x, y, a, b, c, x2 = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${x2}/>`, isP = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, isL = (d, w = 2.6, c = IK) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const isBall = (x, y, a, b, c, t = '') => isE(x, y, a, b, c, t) + isE(x, y, a, b, 'url(#isH)', t);   // 有光影的圓
 // 臉：眼睛、腮紅、鼻子、嘴巴。o.y 眼睛高度、o.g 兩眼距離、o.nose 鼻子顏色

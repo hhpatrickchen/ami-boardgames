@@ -8,7 +8,7 @@ const PWA = `<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="阿米桌遊社">
-<meta name="theme-color" content="#d6402b">`;
+<meta name="theme-color" content="#8fd9ee">`;
 if (!html.includes('<!--PWA-->')) throw new Error('head.html 少了 <!--PWA-->');
 for (const f of FILES) new Function(read(f + '.js'));   // 語法檢查
 new Function(FILES.map(f => read(f + '.js')).join('\n;\n'));   // 合起來再查一次，抓不同檔案取到一樣的名字
