@@ -28,7 +28,7 @@ try { window.claude?.hot?.snapshot(() => ({ save: SAVE })); mergeSave(window.cla
 
 /* ---------- 畫布 ---------- */
 const cv = $('cv');
-const ren = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+let ren; try { ren = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { window.NO3D = 1; $('load').textContent = '這個瀏覽器不能顯示 3D，換一支手機，或用 Safari、Chrome 打開看看'; if (PID || /\.github\.io$/.test(location.hostname)) $('back').hidden = false; throw e; }
 ren.outputEncoding = T.sRGBEncoding; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; ren.setClearColor(0, 0);
 const scene = new T.Scene(); scene.fog = new T.Fog(0xcdeef0, 30, 80);
 const cam = new T.PerspectiveCamera(34, 1, .5, 170);
