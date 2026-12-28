@@ -238,7 +238,7 @@ function tick(dt) {
   const S = G.S; if (!S) return;
   const P = G.P;
   if (P && !P.ctl) {
-    let [ix, iy] = canMove() ? inputVec() : [0, 0], m = Math.hypot(ix, iy);
+    let [ix, iy] = canMove() ? inputVec() : [0, 0], m = Math.hypot(ix, iy); if (S.flip) { ix = -ix; iy = -iy; }
     if (m > .12) { auto = null; const sp = (P.spd || 4.9) * Math.min(1, m * 1.15); P.goal = null; const a = Math.atan2(ix, iy); P.ry += angDiff(P.ry, a) * Math.min(1, dt * 13); const ox = P.x, oz = P.z; tryMove(S, P, P.x + ix / m * sp * dt, P.z + iy / m * sp * dt); P.v = Math.hypot(P.x - ox, P.z - oz) / dt; P.want = a; }
     else if (auto && canMove()) { const o = auto.o, dx = o.x - P.x, dz = o.z - P.z, d = Math.hypot(dx, dz); if (d < Math.min(1.45, (o.r || 1.7) - .1)) { auto = null; interact(o); } else if (G.t > auto.t) auto = null; else { const a = Math.atan2(dx, dz); P.ry += angDiff(P.ry, a) * Math.min(1, dt * 12); const ox = P.x, oz = P.z; tryMove(S, P, P.x + dx / d * 4.9 * dt, P.z + dz / d * 4.9 * dt); P.v = Math.hypot(P.x - ox, P.z - oz) / dt; P.want = a; } }
     else if (!P.goal) P.v = 0;
@@ -330,5 +330,9 @@ const SONGS = {
   ch8: { key: 392, bpm: 108, ch: [0, 5, 7, 0, 5, 0, 7, 0], mel: mel("3-3-5-6- 5-3-1--0 | 2-3-5-3- 2---0-0- | 3-3-5-6- 1'-6-5--0 | 6-5-3-2- 1---0-0-") },
   /* 垃圾車：貝多芬〈給愛麗絲〉開頭（1810 年） */
   elise: { key: 880, bpm: 132, solo: 1, ch: [0], mel: [7, 6, 7, 6, 7, 2, 5, 3, 1e-4, 0, 0, -9, -5, 1e-4, 2, 0, 0, -5, -1, 2, 3, 0, 0, -5, 7, 6, 7, 6, 7, 2, 5, 3, 1e-4, 0, 0, -9, -5, 1e-4, 2, 0, 0, -5, 3, 2, 1e-4, 0, 0, 0] },
+  ch9: { key: 370, bpm: 116, ch: [0, 5, 0, 7, 9 - 12, 5, 7, 0], mel: mel("1-3-5-1'- 5-3-5--0 | 6-5-6-1'- 5---0-0- | 4-6-5-3- 2-5-3--0 | 2-3-4-2- 1---0-0-") },
+  ch10: { key: 415, bpm: 128, ch: [0, 7, 5, 0, 0, 7, 5, 0], mel: mel("5-5-6-5- 3-1-2--0 | 3-3-5-3- 6---0-0- | 5-5-6-1'- 2'-1'-6--0 | 5-3-2-3- 1---0-0-") },
+  ch11: { key: 349, bpm: 98, ch: [0, 9 - 12, 5, 7, 0, 5, 7, 0], mel: mel("3-2-1-5,- 1-2-3--0 | 5-3-2-1- 2---0-0- | 3-5-6-5- 3-2-1--0 | 6,-1-2-3- 1---0-0-") },
+  ch12: { key: 330, bpm: 136, ch: [0, 0, 5, 7, 0, 9 - 12, 7, 0], mel: mel("5-6-1'-6- 5-5-3-0- | 5-3-2-3- 5---0-0- | 6-1'-2'-1'- 6-5-3-0- | 2-3-5-3- 1---0-0- | 1'-1'-6-5- 6-6-5-3- | 2-5-3-2- 1---0-0-") },
   run: { key: 392, bpm: 158, ch: [0, 0, 5, 7], mel: mel("1-3-5-3- 6-5-3-5- | 1'-6-5-3- 2-3-5--0 | 6-6-5-3- 5-6-1'-6- | 5-3-2-3- 1-1-1--0") }
 };

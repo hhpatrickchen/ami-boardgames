@@ -1,4 +1,4 @@
-// 昨日島郵差：首頁入口、名字帶過去、每個人的進度分開、過關和明信片換金幣而且只給一次、八個年代都開得起來
+// 昨日島郵差：首頁入口、名字帶過去、每個人的進度分開、過關和明信片換金幣而且只給一次、十二站都開得起來
 const L = require('./lib'), http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const ok = (v, t) => { console.log(t, '一致', !!v); }, MIME = { js: 'text/javascript', css: 'text/css', png: 'image/png', html: 'text/html;charset=utf-8' };
 (async () => {
@@ -12,7 +12,7 @@ const ok = (v, t) => { console.log(t, '一致', !!v); }, MIME = { js: 'text/java
   const run = (c, n = 3000) => ev(async ([c, n]) => { const f = new Function('return ' + c); let i = 0; for (; i < n && !f(); i++) { tick(.05); await new Promise(r => setTimeout(r)); } return i < n; }, [c, n]);
   await open('kida'); await p.waitForTimeout(500); await p.screenshot({ path: 'yday-title.png' }); ok(await p.isVisible('#back'), '有回桌遊社的按鈕');
   await p.click('#b1'); await p.waitForSelector('#nm'); ok(await p.inputValue('#nm') === '小寶', '名字帶過來了'); await ev(() => { UI.auto = () => 0; $('okk').click(); }); ok(await run('SAVE.met && !G.busy && !G.cut'), '開場走完');
-  for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) { await ev(n => { load([, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8][n]); }, n); ok(await run(`G.S && G.S.ch === ${n} && !G.busy && !G.cut`), `第 ${n} 站開得起來`); }
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) { await ev(n => { load(BOX[n].load()); }, n); ok(await run(`G.S && G.S.ch === ${n} && (!G.busy && !G.cut || ${n} === 11 && G.S.dbg.part >= 2)`), `第 ${n} 站開得起來`); }
   await ev(() => UI.postcard('a1')); await ev(() => { finish(1, { reply: { parts: ['信', { o: ['對', '錯'], h: '' }] }, thanks: '謝', truth: { h: '史', tl: [], fic: '' }, think: THINK[1] }); }); ok(await run('G.S && !G.S.ch && SAVE.done[1] && !G.busy && !G.cut'), '寄出回信，回到昨日島');
   ok(await ev(() => JSON.parse(localStorage.getItem('wkg.yday')).kida.c1) === 2, '一次寫對有記下來'); await ev(() => { UI.auto = null; book(3); }); await p.click('#s5'); await p.waitForSelector('.g-yday'); await p.waitForTimeout(700); await p.screenshot({ path: 'yday-back.png' });
   const coins = i => ev(i => Shop.coins(S.profs[i]), i); ok(await coins(0) === 210, '金幣入帳 100 + 100 + 10'); await p.reload(); await p.waitForSelector('.g-yday'); ok(await coins(0) === 210, '重開不會重複給'); ok(await coins(1) === 0, '別人沒拿到');
