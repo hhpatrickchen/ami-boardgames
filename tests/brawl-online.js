@@ -8,7 +8,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   const phone = async (name, c, q, noRtc) => {
     const x = await br.newContext({ viewport: { width: 300, height: 540 }, hasTouch: true }); await x.route(/googleapis|gstatic/, r => r.abort());
     await x.addInitScript(n => { window.TEST_BROKERS = ['ws://localhost:8098', 'ws://localhost:8098']; if (n) delete window.RTCPeerConnection; }, !!noRtc);
-    const p = await x.newPage(); p.on('pageerror', e => errs.push(name + ' ' + e.message)); await p.goto(url + q); await p.waitForFunction('window.GAME', null, { timeout: 90000 });
+    const p = await x.newPage(); const said = new Set(); p.on('pageerror', e => { if (said.has(e.message)) return; said.add(e.message); errs.push(name + ' ' + e.message); console.log('程式錯誤', name, e.stack.split('\n').slice(0, 4).map(x => x.trim().slice(0, 90)).join(' | ')); }); await p.goto(url + q); await p.waitForFunction('window.GAME', null, { timeout: 90000 });
     if (q) { if (await p.isHidden('#pNet')) throw Error('邀請連結沒有打開連線畫面'); } else await p.click('#bNet');
     await p.evaluate(c => document.querySelectorAll('#chars button')[c].onclick(), c); await p.fill('#nick', name); return p;
   };
@@ -24,6 +24,20 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   await A.screenshot({ path: out + '/brawl-lobby.png' });
   await B.click('#bStart'); ok((await Promise.all([A, B, C].map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '不是房主也能按開打，大家一起開始');
   await B.evaluate(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'), i = setInterval(() => { if (f.act === 'ult') return clearInterval(i); f.hp = 90; f.ult = 100; f.inp.ult = true; }, 60); });   // 被電腦打到時放不出來，所以一直按到放出來 ok(await wait(A, "GAME.G.fs.some(f=>f.name==='乙'&&f.act==='ult')", 15000), '乙放絕招，甲看得到');
+  // 金鈴鐺大放送：房主開始，三支手機都要下鈴鐺、都無敵；藥水別人看得到補血
+  // 藥水：血少、鈴鐺夠就能買，別人的畫面也看得到血補回來
+  await A.evaluate(() => { let lo = 999; window.HEAL = 0; setInterval(() => { const f = GAME.G.fs.find(f => f.name === '丙'); if (!f) return; lo = Math.min(lo, f.hp); if (lo < 40 && f.hp - lo > 25) HEAL = 1; }, 50); });
+  await C.evaluate(() => { let n = 0; const i = setInterval(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'); if (!f || f.act !== 'idle' || GAME.G.sup) return; if (!n) { f.hp = 30; f.co = 20; f.pcd = 0; } if (++n > 12) { f.inp.pot = true; clearInterval(i); } }, 100); });
+  ok(await wait(A, 'HEAL', 30000), '丙買藥水，甲看得到補血');
+  await D.close();   // 少跑一頁，測試機才不會太慢
+  for (const p of [A, B, C]) await p.evaluate(() => {   // 當下誰是房主就由誰開始；每支手機自己記錄看到什麼
+    const r = window.REC = { bells: 0, hurt: 0, size: 0 }; let ph = null;
+    setInterval(() => { const G = GAME.G, on = G.ev?.k === 'bel'; if (!G.rain && !on && !r.bells && G.host && G.phase === 'play' && !G.sup) { G.t = 78; G.bellN = 1; G.bell = null; G.spO = -1; G.ev = null; G.areas = []; }
+      if (on) { r.bells = Math.max(r.bells, G.items.filter(i => i.k === 'bel').length); const m = G.fs.find(f => f.ctrl === 'me'); if (m) { if (ph !== null && m.hp < ph - 1) r.hurt++; ph = m.hp; } r.size = Math.max(r.size, JSON.stringify(Brawl.room.peers()[0].presence).length); } else ph = null; }, 100);
+  });
+  ok((await Promise.all([A, B, C].map(p => wait(p, 'REC.bells>9', 40000)))).every(Boolean), '三支手機都下起金鈴鐺'); await A.screenshot({ path: out + '/brawl-rain.png' });
+  await Promise.all([A, B, C].map(p => wait(p, "GAME.G.ev?.k!=='bel'", 40000))); const rec = await Promise.all([A, B, C].map(p => p.evaluate(() => REC))); console.log(JSON.stringify(rec));
+  ok(rec.every(r => !r.hurt), '下鈴鐺時沒有人掉血'); ok(Math.max(...rec.map(r => r.size)) < 5000, '一次送出的量不會太大');
   const pos = async (p, n) => p.evaluate(n => { const f = GAME.G.fs.find(f => f.name === n); return f ? [f.x, f.z] : []; }, n); await C.evaluate(() => GAME.inp.x = 1); await C.waitForTimeout(2500); await C.evaluate(() => GAME.inp.x = 0); await C.waitForTimeout(2500);
   for (const [n, p] of [['甲', A], ['丙', C]]) { ok(await wait(p, "GAME.G.fs.some(f=>f.name==='丙')", 15000), n + '看得到丙'); } console.log(JSON.stringify([await S(A), await S(B), await S(C)])); const a = await pos(A, '丙'), c = await pos(C, '丙'); console.log('丙的位置', a, c);
   await A.screenshot({ path: out + '/brawl-play.png' }); await A.close();
