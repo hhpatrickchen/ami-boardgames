@@ -42,7 +42,7 @@ claude-share,claude-people{--claude-background:#fffaf0;--claude-color:#1d1816;--
 .logo{position:absolute;left:0;right:0;top:clamp(56px,8vh,70px);text-align:center;font-family:AmiBrush,"Noto Sans TC","PingFang TC",sans-serif;font-weight:400;font-size:clamp(56px,17.4vw,112px);line-height:1;letter-spacing:-.02em;color:var(--red);-webkit-text-stroke:.15em #fffaf0;paint-order:stroke fill;transform:rotate(-4deg);filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(3px 5px 0 var(--ink))}
 @media(min-width:760px){.hero{height:clamp(440px,44vw,620px)}.logo{top:16px;font-size:clamp(76px,8.6vw,124px)}}
 .home{position:relative;margin-top:18px;padding:0 max(14px,calc(50vw - 500px)) 40px;display:grid;gap:18px}
-.shh{color:var(--ink);margin-bottom:-6px}.advs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}@media(min-width:760px){.home .favs{grid-template-columns:repeat(4,minmax(0,1fr))}}#dlg .favs .game:last-child:nth-child(odd){grid-column:1/-1}
+.shh{color:var(--ink);margin-bottom:-6px}.g-brawl{width:100%}.g-brawl svg{height:auto;aspect-ratio:400/124}.advs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}@media(min-width:760px){.home .favs{grid-template-columns:repeat(4,minmax(0,1fr))}}#dlg .favs .game:last-child:nth-child(odd){grid-column:1/-1}
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shb{position:relative;border:3px solid var(--ink);border-radius:8px;padding:10px 6px 9px;background:var(--c);box-shadow:4px 5px 0 var(--ink);display:grid;justify-items:center;gap:1px;line-height:1.25}.shb b{font-size:clamp(20px,5.600vw,27px)}.shb small{font-size:14px;font-weight:700}.shb.on{outline:4px solid var(--yel);outline-offset:3px}
 .shp{display:flex;justify-content:center;width:100%;margin-bottom:5px}.shp i{flex:none;width:clamp(38px,11.500vw,76px);aspect-ratio:1;border:2.5px solid var(--ink);border-radius:50%;overflow:hidden;background:#fffaf0;margin-left:-13px}.shp i:first-child{margin-left:0}.shp svg{width:100%;height:100%}
 .game{position:relative;border:3px solid var(--ink);border-radius:5px;padding:0 0 10px;background:var(--c);box-shadow:4px 5px 0 var(--ink);font-weight:900;font-size:clamp(18px,5vw,24px);overflow:hidden;transition:transform .15s}
@@ -4094,6 +4094,12 @@ const YDA = {
 };
 </script>
 <script>
+/* ===== 客廳大亂鬥：四人 3D 對戰 =====
+   遊戲本體是獨立的網頁 brawl/，這裡只放首頁的入口。它有自己的房號和連線，不走桌遊社的房間 */
+const brawlHTML = () => inClaude ? '' : `<h2 class="shh">大家一起打</h2><button class="game g-brawl" style="--c:#a9dcf0" data-a="brawl"><svg viewBox="0 0 400 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="brawl/banner.webp" width="400" height="124" preserveAspectRatio="xMidYMid slice"/></svg><span class="br">客廳大亂鬥<small>1～4 人，3D 對戰，可以線上連線</small></span></button>`;
+const BRA = { brawl() { location.href = 'brawl/'; } };
+</script>
+<script>
 /* ===== 首頁的收納：常玩的四個放外面，其他收進三個盒子 =====
    常玩是這支手機自己算的：最近 60 天玩過幾局，越近的越重。還沒玩過就用預設的四個 */
 const SHELF = [['棋盒', ['cc', 'xq', 'gm'], 'var(--yel)', 'var(--ink)'], ['牌盒', ['rk', 'b2', 'mj'], '#386751', '#fffaf0'], ['全家鬧', ['du', 'dr', 'ai'], 'var(--red)', '#fffaf0']], SHELF0 = ['rk', 'b2', 'mj', 'cc'];
@@ -4114,7 +4120,7 @@ const shelfCard = (g, a, wide) => `<button class="game g-${g}" style="--c:${GINF
 function shelfHTML() {
   const top = shelfTop();
   return `<h2 class="shh">常玩的</h2><div class="favs">${top.map(g => shelfCard(g, 'pick')).join('')}</div>
-  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${ISP[g]()}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${advHTML()}`;
+  <div class="boxes">${SHELF.map(([n, l, c, t], i) => { const on = l.includes(S.game) && !top.includes(S.game); return `<button class="shb ${on ? 'on' : ''}" style="--c:${c};color:${t}" data-a="box" data-v="${i}"><span class="shp">${l.map(g => `<i>${ISP[g]()}</i>`).join('')}</span><b class="${brush(n)}">${n}</b><small>${on ? '選了' + GAMES[S.game].name : l.length + ' 種'}</small></button>`; }).join('')}</div>${brawlHTML()}${advHTML()}`;
 }
 const SHA = {
   box(v) { const [n, l] = SHELF[v]; dlg(`${head(n)}<div class="favs">${l.map((g, i) => shelfCard(g, 'boxpick', l.length % 2 && i === l.length - 1)).join('')}</div>`); },
@@ -4687,7 +4693,7 @@ const A = {
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
-Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, YDA, SHA);
+Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, YDA, BRA, SHA);
 document.addEventListener('click', e => {
   if (Date.now() < dragged) { dragged = 0; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw' && b.dataset.a !== 'mjd') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
   if (e.target.closest('#cc')) return tapCC(e); if (e.target.closest('#xqb')) return tapXQ(e); const t = e.target.closest('.rack .tile, #board .tile'); if (S.R?.g?.t === 'rk' && S.view === 'game') { if (t) return tapTile(+t.dataset.id); if (e.target.closest('#board, .rack')) return tapRK(e); }
