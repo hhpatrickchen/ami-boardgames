@@ -31,20 +31,17 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   await A.click('#bLvN'); await A.click('#lvs button:nth-child(3)'); await A.click('#bLvX'); await C.click('#bLvX'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.diff===2')))).every(Boolean), '房主改回普通，大家也跟著變');
   await B.click('#bStart'); ok((await Promise.all([A, B, C].map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '不是房主也能按開打，大家一起開始');
   await B.evaluate(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'), i = setInterval(() => { if (f.act === 'ult') return clearInterval(i); f.hp = 90; f.ult = 100; f.inp.ult = true; }, 60); });   // 被電腦打到時放不出來，所以一直按到放出來 ok(await wait(A, "GAME.G.fs.some(f=>f.name==='乙'&&f.act==='ult')", 15000), '乙放絕招，甲看得到');
-  // 金鈴鐺大放送：房主開始，三支手機都要下鈴鐺、都無敵；藥水別人看得到補血
-  // 藥水：血少、鈴鐺夠就能買，別人的畫面也看得到血補回來
+  // 藥水：血少、金幣夠就能買，別人的畫面也看得到血補回來
   await A.evaluate(() => { let lo = 999; window.HEAL = 0; setInterval(() => { const f = GAME.G.fs.find(f => f.name === '丙'); if (!f) return; lo = Math.min(lo, f.hp); if (lo < 40 && f.hp - lo > 25) HEAL = 1; }, 50); });
   await C.evaluate(() => { let n = 0; const i = setInterval(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'); if (!f || f.act !== 'idle' || GAME.G.sup) return; if (!n) { f.hp = 30; f.co = 20; f.pcd = 0; } if (++n > 12) { f.inp.pot = true; clearInterval(i); } }, 100); });
   ok(await wait(A, 'HEAL', 30000), '丙買藥水，甲看得到補血');
   await D.close();   // 少跑一頁，測試機才不會太慢
-  for (const p of [A, B, C]) await p.evaluate(() => {   // 當下誰是房主就由誰開始；每支手機自己記錄看到什麼
-    const r = window.REC = { bells: 0, hurt: 0, size: 0 }; let ph = null;
-    setInterval(() => { const G = GAME.G, on = G.ev?.k === 'bel'; if (!G.rain && !on && !r.bells && G.host && G.phase === 'play' && !G.sup) { G.t = 78; G.bellN = 1; G.bell = null; G.spO = -1; G.ev = null; G.areas = []; }
-      if (on) { r.bells = Math.max(r.bells, G.items.filter(i => i.k === 'bel').length); const m = G.fs.find(f => f.ctrl === 'me'); if (m) { if (ph !== null && m.hp < ph - 1) r.hurt++; ph = m.hp; } r.size = Math.max(r.size, JSON.stringify(Brawl.room.peers()[0].presence).length); } else ph = null; }, 100);
-  });
-  ok((await Promise.all([A, B, C].map(p => wait(p, 'REC.bells>9', 40000)))).every(Boolean), '三支手機都下起金鈴鐺'); await A.screenshot({ path: out + '/brawl-rain.png' });
-  await Promise.all([A, B, C].map(p => wait(p, "GAME.G.ev?.k!=='bel'", 40000))); const rec = await Promise.all([A, B, C].map(p => p.evaluate(() => REC))); console.log(JSON.stringify(rec));
-  ok(rec.every(r => !r.hurt), '下鈴鐺時沒有人掉血'); ok(Math.max(...rec.map(r => r.size)) < 5000, '一次送出的量不會太大');
+  // 會飛的金鈴鐺：房主放出來，三支手機都看得到；比賽過半也不會再有滿地撿鈴鐺
+  for (const p of [A, B, C]) await p.evaluate(() => { const r = window.REC = { fly: 0, rain: 0, size: 0, past: 0 }; let put = 0;
+    setInterval(() => { const G = GAME.G; if (G.host && G.phase === 'play' && !G.sup && !put) { put = 1; G.t = 80; G.bellN = 2; G.spO = -1; GAME.bellAt(0, 3.4, 0); }
+      if (G.bell || G.spO >= 0) r.fly = 1; if (G.ev?.k === 'bel' || G.items.some(i => i.k === 'bel')) r.rain = 1; if (G.phase === 'play' && G.t < 74) r.past = 1; r.size = Math.max(r.size, JSON.stringify(Brawl.room.peers()[0].presence).length); }, 60); });
+  ok((await Promise.all([A, B, C].map(p => wait(p, 'REC.fly&&REC.past', 60000)))).every(Boolean), '會飛的金鈴鐺三支手機都看得到'); const rec = await Promise.all([A, B, C].map(p => p.evaluate(() => REC))); console.log(JSON.stringify(rec));
+  ok(rec.every(r => !r.rain), '比賽過半不會再有滿地鈴鐺'); ok(Math.max(...rec.map(r => r.size)) < 5000, '一次送出的量不會太大');
   const pos = async (p, n) => p.evaluate(n => { const f = GAME.G.fs.find(f => f.name === n); return f ? [f.x, f.z] : []; }, n); await C.evaluate(() => GAME.inp.x = 1); await C.waitForTimeout(2500); await C.evaluate(() => GAME.inp.x = 0); await C.waitForTimeout(2500);
   for (const [n, p] of [['甲', A], ['丙', C]]) { ok(await wait(p, "GAME.G.fs.some(f=>f.name==='丙')", 15000), n + '看得到丙'); } console.log(JSON.stringify([await S(A), await S(B), await S(C)])); const a = await pos(A, '丙'), c = await pos(C, '丙'); console.log('丙的位置', a, c);
   await A.screenshot({ path: out + '/brawl-play.png' }); await A.close();

@@ -108,8 +108,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
     <b>閃</b><span>瞬間無敵，接攻擊變飛撲</span>
     <b>兩個絕招</b><span>集滿後兩顆都會亮，選一個放</span>
     <b>金鈴鐺</b><span>一場飛出來兩次。抓到的人 10 秒內可以放超必殺；還沒放就被打倒，鈴鐺會掉出來</span>
-    <b>金鈴鐺大放送</b><span>比賽過一半，全場無敵 10 秒，滿地都是鈴鐺。撿最多的人直接拿到超必殺</span>
-    <b>恢復藥水</b><span>8 顆鈴鐺買一瓶，補 45 血。開場送 8 顆，打倒人再拿 3 顆</span>
+    <b>恢復藥水</b><span>8 枚金幣買一瓶，補 45 血。開場送 8 枚，打倒一個人賺 4 枚</span>
     <b>電腦難度</b><span>五段可選。首頁、線上房間、暫停時都能改，馬上生效</span>
     <b>撿道具</b><span>先用撿來的，用完換回專武</span>
     <b>貓泥</b><span>貓咪吃了大補又加速</span>
@@ -169,7 +168,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .banner{position:absolute;top:27%;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(34px,10vw,76px);line-height:1.05;color:var(--cream);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;animation:ban .32s cubic-bezier(.2,1.8,.4,1)}
 .banner small{display:block;font-size:clamp(16px,4.6vw,26px);-webkit-text-stroke-width:6px;margin-top:6px;color:var(--must)}
 .pop.up{color:#ff5a4a}.pop.dn{color:#4fdc86}
-#aP{right:20px;bottom:228px;width:62px;height:62px;background:#fbe3ea;align-content:center;gap:0}#aP span{display:flex;align-items:center;gap:3px;font-size:15px;line-height:1}#aP i{width:11px;height:11px;border-radius:50% 50% 40% 40%;background:#ffc93a;box-shadow:inset 0 -2px 0 #e0862a}#aP.no{opacity:.62}#aP.rdy{background:#ff9dbb;animation:rdy .5s infinite alternate}
+#aP{right:20px;bottom:228px;width:62px;height:62px;background:#fbe3ea;align-content:center;gap:0}#aP span{display:flex;align-items:center;gap:3px;font-size:15px;line-height:1}#aP i{width:11px;height:11px;border-radius:50%;background:#ffc93a;box-shadow:inset 0 0 0 2px #e0962a}#aP.no{opacity:.62}#aP.rdy{background:#ff9dbb;animation:rdy .5s infinite alternate}
 #rain{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 5px #ffd23a,inset 0 0 60px 12px #ffc93a88;animation:rainb .5s infinite alternate}#rain span{position:absolute;left:50%;top:118px;transform:translateX(-50%);background:#ffd23a;color:#5f3410;font-weight:900;font-size:17px;border-radius:99px;padding:3px 16px;white-space:nowrap;box-shadow:0 3px 0 #c98a1a}#rain b{font-size:22px}@keyframes rainb{to{box-shadow:inset 0 0 0 5px #fff6c8,inset 0 0 90px 20px #ffc93a}}
 @media (min-width:521px){#rain span{top:104px}}@media (orientation:landscape) and (max-height:560px){#aP{bottom:34px;right:214px}#rain span{top:96px}}
 #sealed{position:fixed;inset:0;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .2s}#sealed i{position:absolute;top:0;bottom:0;width:21%;background:linear-gradient(90deg,#0b080f,#1d1622 70%,#0b080f);box-shadow:0 0 0 3px #6d1a12,0 0 46px 8px #ff2a14aa;display:grid;place-items:center;transition:transform .16s cubic-bezier(.6,0,1,.6)}#sealed i:nth-child(1){left:0;transform:translateX(-120%)}#sealed i:nth-child(2){right:0;transform:translateX(120%)}#sealed b{font:900 min(17vw,30vh)/1 "Chiron GoRound TC","PingFang TC",sans-serif;color:#ff3a24;text-shadow:0 0 .25em #ff2010}#sealed em{position:absolute;left:0;right:0;top:16%;text-align:center;font:900 22px/1 "Chiron GoRound TC","PingFang TC",sans-serif;color:#ffd0c4;text-shadow:0 0 10px #f21,0 2px 0 #200;letter-spacing:.2em}#sealed.on{visibility:visible;transition:none}#sealed.on i{transform:none}
@@ -265,7 +264,7 @@ body.cineon #hud,body.cineon #menu{opacity:0;pointer-events:none}
   <div id="lob" hidden><span id="lobt"></span><div><button class="chip" id="bLvN" data-lv></button><button class="big" id="bStart">開打</button></div></div>
   <div id="pad">
     <div id="stickzone"><div id="base"><div id="knob"></div></div></div>
-    <button class="ab" id="aA">攻擊</button><button class="ab" id="aJ">跳</button><button class="ab" id="aD">閃</button><button class="ab" id="aU">絕招</button><button class="ab" id="aV">絕招二</button><button class="ab" id="aP" aria-label="買恢復藥水，8 顆金鈴鐺"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 2h6v2l-1 1v4l5 8.5A3 3 0 0 1 16.4 22H7.6A3 3 0 0 1 5 17.500L10 9V5L9 4z" fill="#fff" stroke="#5f4634" stroke-width="1.700" stroke-linejoin="round"/><path d="M8 14.500h8l2 3.500a2 2 0 0 1-1.800 2.900H7.800A2 2 0 0 1 6 18z" fill="#ff6f9c"/></svg><span><i></i><b id="aPn">8</b></span></button>
+    <button class="ab" id="aA">攻擊</button><button class="ab" id="aJ">跳</button><button class="ab" id="aD">閃</button><button class="ab" id="aU">絕招</button><button class="ab" id="aV">絕招二</button><button class="ab" id="aP" aria-label="買恢復藥水，8 枚金幣"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 2h6v2l-1 1v4l5 8.5A3 3 0 0 1 16.4 22H7.6A3 3 0 0 1 5 17.500L10 9V5L9 4z" fill="#fff" stroke="#5f4634" stroke-width="1.700" stroke-linejoin="round"/><path d="M8 14.500h8l2 3.500a2 2 0 0 1-1.800 2.900H7.800A2 2 0 0 1 6 18z" fill="#ff6f9c"/></svg><span><i></i><b id="aPn">8</b></span></button>
   </div>
   <button class="chip" id="quit">離開</button>
 </div>
@@ -326,7 +325,7 @@ const DUO=[
  {p:[10,11],n:'貓貓追逐戰',ud:'兩隻貓滿場狂奔，誰擋撞誰',d:2.9}];
 DUO.forEach((d,i)=>d.p.forEach((c,k)=>{CH[c].duo=i;CH[c].pair=d.p[1-k]}));CH[7].pair=5;
 const ultDur=f=>f.duo>=0?DUO[CH[f.c].duo].d:f.uv?CH[f.c].u2.d:CH[f.c].d;
-const IT={zap:{n:'電蚊拍',u:4},trb:{n:'長號',u:3},pil:{n:'抱枕',u:4},slp:{n:'拖鞋',u:4},bom:{n:'彩球炸彈',u:3},cup:{n:'飲料',u:0},cha:{n:'貓泥',u:0},bel:{n:'金鈴鐺',u:0}},POT={cost:8,heal:45,cd:5,ko:3,start:8};
+const IT={zap:{n:'電蚊拍',u:4},trb:{n:'長號',u:3},pil:{n:'抱枕',u:4},slp:{n:'拖鞋',u:4},bom:{n:'彩球炸彈',u:3},cup:{n:'飲料',u:0},cha:{n:'貓泥',u:0},bel:{n:'金鈴鐺',u:0}},POT={cost:8,heal:45,cd:5,ko:4,start:8};
 const DIFF=[
  {n:'超簡單',d:'動作慢，常常發呆，打人不太痛。給小小孩',think:.95,rate:1.0,dodge:0,dmg:.35,ult:9,pot:.1,bl:.12,mv:.68},
  {n:'輕鬆',d:'會追人，但很少躲。第一次玩選這個',think:.62,rate:.68,dodge:.05,dmg:.5,ult:4,pot:.2,bl:.45,mv:1},
@@ -841,7 +840,7 @@ function applyHit(t,o,dmg,kx,ky,kz,st,k){
  t.sq=-.35;
  if(t.hp<=0){t.hp=0;let kl=o;if(kl<0||kl===t.i)kl=G.time-t.lastT<5?t.last:-1;setAct(t,'ko',2.3);t.item='';const s=Math.hypot(kx,kz)||1;t.vx=kx/s*9;t.vz=kz/s*9;t.vy=13;t.gr=false;emit('ko',t.i,kl);onKO(t.i,kl)}}
 function onKO(v,k){const V=G.fs[v],A=k>=0?G.fs[k]:null;V.st.die++;let pts=0,crown=false;
- if(A&&G.phase==='play'){A.st.ko++;const ld=leader();pts=G.t<30?2:1;if(ld===v){pts++;crown=true}if(G.host){G.score[k]+=pts;if(A.act==='ult'&&A.duo>=0&&A.duo!==v)G.score[A.duo]+=pts}if(mine(A)){gain(A,8);A.co=Math.min(99,A.co+POT.ko)}}
+ if(A&&G.phase==='play'){A.st.ko++;const ld=leader();pts=G.t<30?2:1;if(ld===v){pts++;crown=true}if(G.host){G.score[k]+=pts;if(A.act==='ult'&&A.duo>=0&&A.duo!==v)G.score[A.duo]+=pts}if(mine(A)){gain(A,8);A.co=Math.min(99,A.co+POT.ko);if(isMe(A.i)&&!G.hl)pop(A.x,A.y+1.7,A.z,'金幣 +'+POT.ko,'w')}}
  if(!G.hl)fxKO(V,A,pts,crown)}
 const leader=()=>{let m=0,w=-1,tie=false;G.score.forEach((s,i)=>{if(s>m){m=s;w=i;tie=false}else if(s===m)tie=true});return m>0&&!tie?w:-1};
 
@@ -858,9 +857,9 @@ function aim(f,range,cone){let b=null,bs=1e9;for(const t of G.fs){if(t===f||!ali
 function area(o,k,x,z,r,delay,dmg,kb,y=0){x=clamp(x,-BX,BX);z=clamp(z,-BZ,BZ);const a={o,k,x,z,r,t:delay,T:delay,dmg,kb,y,real:true};G.areas.push(a);emit('a',o,k,r2(x),r2(z),r,r2(delay),r2(y));return a}
 // ===== 單一玩偶 =====
 const ATK=[null,{d:.25,h:.08,dmg:6,kb:3.2,ky:0,st:.3,r:.9,f:.75,l:4.2},{d:.25,h:.08,dmg:6,kb:3.2,ky:0,st:.32,r:.9,f:.75,l:4.2},{d:.42,h:.13,dmg:10,kb:12,ky:5.2,st:.55,r:1.05,f:.8,l:6},{d:.36,h:.05,dmg:10,kb:10,ky:4.6,st:.5,r:.95,f:.6,l:10.5}];
-const raining=()=>!!(G.ev&&G.ev.k==='bel');
+const RAIN_ON=false,raining=()=>!!(G.ev&&G.ev.k==='bel');
 function buyPot(f){const C=CH[f.c],me=f.ctrl==='me'&&!G.hl;if(G.phase!=='play'||f.pcd>0||!['idle','atk','dash','land','use'].includes(f.act))return false;
- if(f.co<POT.cost||f.hp>=C.hp){if(me){Snd.p('wall',.4);pop(f.x,f.y+1.8,f.z,f.hp>=C.hp?'血是滿的':'鈴鐺不夠','w');f.pcd=.6}return false}
+ if(f.co<POT.cost||f.hp>=C.hp){if(me){Snd.p('wall',.4);pop(f.x,f.y+1.8,f.z,f.hp>=C.hp?'血是滿的':'金幣不夠','w');f.pcd=.6}return false}
  f.co-=POT.cost;f.pcd=POT.cd;f.hp=Math.min(C.hp,f.hp+POT.heal);emit('y',f.i);if(!G.hl)fxPot(f);return true}
 function stepF(f,dt){
  f.pcd-=dt;if(f.inp.pot){f.inp.pot=false;buyPot(f)}if(raining()&&f.act!=='ko')f.inv=Math.max(f.inv,.3);
@@ -982,7 +981,7 @@ function stepHost(dt){
  for(const p of G.props){const off=Math.hypot(p.x-p.hx,p.z-p.hz)>1.2&&p.sp<.5;p.idle=off?(p.idle||0)+dt:0;if(p.idle>9&&!G.fs.some(f=>Math.hypot(f.x-p.hx,f.z-p.hz)<1.3))Object.assign(p,{x:p.hx,z:p.hz,y:3,r:p.hr,vx:0,vz:0,vy:0,w:0,idle:0})}
  if(G.phase!=='play')return;
  G.t-=dt;stepBell(dt);
- if(!G.rain&&G.t<86&&G.t>16){G.evNext=Math.max(G.evNext,1);if(G.t<=78&&!G.ev&&!G.bell&&!G.sup&&G.spO<0){G.rain=1;for(const f of G.fs)f.rc=0;G.ev={k:'bel',t:0,s:0};if(!G.hl)fxEvent('bel')}}
+ if(RAIN_ON&&!G.rain&&G.t<86&&G.t>16){G.evNext=Math.max(G.evNext,1);if(G.t<=78&&!G.ev&&!G.bell&&!G.sup&&G.spO<0){G.rain=1;for(const f of G.fs)f.rc=0;G.ev={k:'bel',t:0,s:0};if(!G.hl)fxEvent('bel')}}
  if(G.ev){G.ev.t+=dt;stepEvent(dt);}else{G.evNext-=dt;if(G.evNext<=0&&G.t>8){if(!G.bag.length)G.bag=['spk','frg','rob','dark'].sort(()=>rnd()-.5);const k=G.bag.pop();G.ev={k,t:0,s:0};if(!G.hl)fxEvent(k)}}
  if(G.t<=0){G.t=0;setPhase('end')}}
 function endEv(){G.ev=null;G.rb=null;G.evNext=G.t<40?6:rnd(10,14)}
