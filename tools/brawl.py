@@ -20,7 +20,7 @@ R('</head>', '''<script>addEventListener('DOMContentLoaded',()=>{const c=documen
 R('<button class="big b" id="bF"></button>', '<button class="big b" id="bF"></button><button class="big b" onclick="location.href=\'../\'">回阿米桌遊社</button>')
 R('  <claude-share id="share"></claude-share>\n', '')
 # 公開網頁不寫人的年紀（貓的保留）
-for a in ('70 歲，愛跳舞', '11 歲，網球', '9 歲，游泳'): R("from:'" + a, "from:'" + a.split('，', 1)[1])
+for a in ('70 歲，國標舞后', '11 歲，網球', '9 歲，游泳'): R("from:'" + a, "from:'" + a.split('，', 1)[1])
 R('<p>把這一頁分享給家人，大家各自登入 Claude、打開、按下連線，就會進到同一個客廳。最多 6 人，不到 4 人時由電腦補滿。</p>',
   '<p>大家輸入一樣的房號就會進到同一個客廳。最快的方法：按「傳邀請連結」給朋友。最多 6 人，不到 4 人時由電腦補滿。</p>\n  <label for="room"><b>房號</b></label><input id="room" maxlength="5" inputmode="numeric" autocomplete="off">\n  <button class="big b" id="bInv">傳邀請連結</button>')
 R('這裡連不上線上客廳。請確認已登入 Claude，並且是從分享給你的連結打開。單人和同一台一起玩不受影響。', '連不上，請確認房號是 5 個數字，或換個網路再試。單人和同一台一起玩不受影響。')
