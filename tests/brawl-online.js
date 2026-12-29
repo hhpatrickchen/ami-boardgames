@@ -29,12 +29,17 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   await A.screenshot({ path: out + '/brawl-lobby.png' });
   await C.click('#bLvN'); await C.click('#lvs button:nth-child(5)'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.diff===4')))).every(Boolean), '不是房主也能改電腦難度，三支手機一起變');
   await A.click('#bLvN'); await A.click('#lvs button:nth-child(3)'); await A.click('#bLvX'); await C.click('#bLvX'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.diff===2')))).every(Boolean), '房主改回普通，大家也跟著變');
+  await C.click('#bIo'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.io===0')))).every(Boolean), '關掉道具賽，三支手機一起變'); await A.click('#bIo'); await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.io===1')));
+  await C.evaluate(() => { localStorage.setItem('wkg.profs', JSON.stringify([{ id: 'pc', name: '丙' }])); localStorage.setItem('wkg.dev', '"dc"'); localStorage.setItem('wkg.wal', JSON.stringify([{ p: 'pc', d: 'dc', n: '丙', v: 1, t: 1, i: 0, o: 0, b: { bi1: 1, bi3: 1 }, u: {}, q: { f: '', b: '', c: '' }, al: [] }])); document.querySelector('#bWear').onclick(); document.querySelector('#bItem').onclick(); document.querySelectorAll('#its button')[2].onclick(); document.querySelector('#pItem').hidden = true; });
   await B.click('#bStart'); ok((await Promise.all([A, B, C].map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '不是房主也能按開打，大家一起開始');
   await B.evaluate(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'), i = setInterval(() => { if (f.act === 'ult') return clearInterval(i); f.hp = 90; f.ult = 100; f.inp.ult = true; }, 60); });   // 被電腦打到時放不出來，所以一直按到放出來 ok(await wait(A, "GAME.G.fs.some(f=>f.name==='乙'&&f.act==='ult')", 15000), '乙放絕招，甲看得到');
   // 藥水：血少、金幣夠就能買，別人的畫面也看得到血補回來
   await A.evaluate(() => { let lo = 999; window.HEAL = 0; setInterval(() => { const f = GAME.G.fs.find(f => f.name === '丙'); if (!f) return; lo = Math.min(lo, f.hp); if (lo < 40 && f.hp - lo > 25) HEAL = 1; }, 50); });
   await C.evaluate(() => { let n = 0; const i = setInterval(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'); if (!f || f.act !== 'idle' || GAME.G.sup) return; if (!n) { f.hp = 30; f.co = 20; f.pcd = 0; } if (++n > 12) { f.inp.pot = true; clearInterval(i); } }, 100); });
   ok(await wait(A, 'HEAL', 30000), '丙買藥水，甲看得到補血');
+  const itm = (k, w) => C.evaluate(([k]) => { const i = setInterval(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'); if (k === 0 && f.it !== 0 && !f.done0) { f.it = 0; f.done0 = 1; } if (f.it < 0) return clearInterval(i); f.inp.itm = true; }, 60); }, [k]);
+  ok(await C.evaluate(() => GAME.G.fs.find(f => f.ctrl === 'me').it) === 2, '丙帶了時間暫停'); await itm(2); ok((await Promise.all([A, B].map(p => wait(p, "GAME.G.fs.some(f=>f.sk==='stop'&&f.act==='stun')", 20000)))).every(Boolean), '丙暫停時間，甲和乙都定住');
+  await itm(0); ok(await wait(A, "GAME.G.fs.find(f=>f.name==='丙').ck>0", 20000), '丙隱身，甲看到的是隱形'); ok(await wait(A, "!(GAME.G.fs.find(f=>f.name==='丙').ck>0)", 20000), '時間到就現形');
   await D.close();   // 少跑一頁，測試機才不會太慢
   // 會飛的金鈴鐺：房主放出來，三支手機都看得到；比賽過半也不會再有滿地撿鈴鐺
   for (const p of [A, B, C]) await p.evaluate(() => { const r = window.REC = { fly: 0, rain: 0, size: 0, past: 0 }; let put = 0;

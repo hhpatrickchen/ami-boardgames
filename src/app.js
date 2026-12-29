@@ -580,6 +580,6 @@ let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() 
 /* ---- 開場 ---- */
 const boot = d => { vHome(); const hx = /^#r(\d{6})(?:\.(.+))?$/.exec(location.hash), c = hx?.[1];
   if (hx?.[2] && !inClaude) { try { const f = famNorm(decodeURIComponent(hx[2])).slice(0, 40); if (f.length >= 8) disk.set('fam', f); } catch { } history.replaceState?.(null, '', location.pathname); }
-  if (d?.R && d.local) { S.net = { local: true, put() { }, close() { }, ok: () => true }; applyR(d.R); } else if (d?.code) enter(d.code).catch(() => vHome()); else if (c) named(() => joinDlg(c)); };
+  if (d?.R && d.local) { S.net = { local: true, put() { }, close() { }, ok: () => true }; applyR(d.R); } else if (d?.code) enter(d.code).catch(() => vHome()); else if (c) named(() => joinDlg(c)); else if (location.hash === '#shop') { history.replaceState?.(null, '', location.pathname); SA.shop('w'); } };
 window.claude?.hot?.snapshot?.(() => S.R ? { local: !!S.net?.local, code: S.code, R: S.net?.local ? S.R : null } : {});
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
