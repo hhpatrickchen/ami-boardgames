@@ -28,7 +28,7 @@
 | `yesterday/engine.js`、`art.js`、`ui.js` | 引擎和操作；角色和物件的造型；對話、信件、郵票冊 |
 | `yesterday/hub.js`、`ch1.js`～`ch12.js` | 主島；十二站的關卡、台詞和史實說明。1、2、3 是五年級複習，4、5、9、10、11、12、6、7、8 照六年級上學期（康軒版 115 學年度）的單元，對照表在 `ui.js` 的 `UNIT`、`KW`、`BOOKMAP` |
 | `src/yday.js` | 昨日島郵差的首頁入口（兩款冒險並排），把過關、明信片換成金幣 |
-| `brawl/` | 客廳大亂鬥，獨立的四人 3D 對戰網頁：https://hhpatrickchen.github.io/ami-boardgames/brawl/ 。`index.html` 和 `real/` 由 `tools/brawl.py` 從 Claude 裡的主版轉出來，**不要直接改** |
+| `brawl/` | 客廳大亂鬥，獨立的最多六人的 3D 對戰網頁：https://hhpatrickchen.github.io/ami-boardgames/brawl/ 。`index.html` 和 `real/` 由 `tools/brawl.py` 從 Claude 裡的主版轉出來，**不要直接改** |
 | `src/brawl.js` | 客廳大亂鬥的首頁入口 |
 | `brawl/net.js` | 大亂鬥公開版的連線：用房號在中繼站找到彼此，再讓手機直接對連（WebRTC）；不能對連的人自動改走中繼站 |
 | `src/shelf.js` | 首頁的收納：常玩的四個放外面，其他收進棋盒、牌盒、全家鬧 |
