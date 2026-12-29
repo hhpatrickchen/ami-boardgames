@@ -40,7 +40,7 @@ footer{color:var(--soft);font-size:14px}a{color:var(--blu)}
 </head>
 <body>
 <header><h1>Switch 2 手把測試</h1><p>看看這台電腦能不能同時連六支手把、會不會慢。</p>
-<button class="p" id="add">連接手把</button><button id="all" hidden>找不到？列出全部</button><button class="y" id="run" disabled>開始 30 秒測試</button><button id="demo">先看示範</button></header>
+<button class="p" id="add">連接手把</button><button id="all">找不到？列出全部</button><button class="y" id="run" disabled>開始 30 秒測試</button><button id="demo">先看示範</button></header>
 <div id="say" role="status" aria-live="polite"></div>
 <div id="pads"></div>
 <canvas id="st" role="img" aria-label="每支手把控制一個小人，可以移動、跳躍、出拳"></canvas>
@@ -103,7 +103,7 @@ async function add(all) {
     say(n < MAX ? `連上 ${n} 支了！再按「連接手把」連下一支。` : '六支全部連上了！', n < MAX ? '' : '按「開始 30 秒測試」，大家一起亂動亂按。', 'good');
   } catch (e) {
     const n = live().length; if (p) { p.link = 0; if (!p.on) pads[p.i] = null; }
-    if (e && e.name === 'NotFoundError' && !p) { $('all').hidden = false; say('沒有選到手把。', all ? '全部列出來也沒有的話，代表手把沒有在配對。請確認燈有來回跑、而且是 Switch 2 的手把（第一代 Joy-Con 不能用這一頁）。' : '主機要先關機，再按住配對鈕直到燈來回跑。燈有跑還是沒出現，就按「找不到？列出全部」。'); }
+    if (e && e.name === 'NotFoundError' && !p) { say('沒有選到手把。', all ? '清單完全空白：多半是電腦的藍芽沒反應，請把電腦重新開機。有別的名字、只缺手把：請確認綠燈有來回跑（第一代 Joy-Con 不能用這一頁）。' : '主機要先關機，再按住配對鈕直到燈來回跑。燈有跑還是沒出現，就按「找不到？列出全部」。'); }
     else if (all && e && e.name === 'NotFoundError') say('這個不是 Switch 2 手把。', '再試一次，選別的名字。', 'bad');
     else if (e && e.name === 'SecurityError') say('這個網頁沒有藍芽的使用權限。', '請用電腦的 Chrome 直接打開這一頁。', 'bad');
     else { if (n) failAt = Math.max(failAt, n); say(n >= 3 ? `第 ${n + 1} 支連不上，這台電腦可能最多只能連 ${n} 支。` : '這支連不上。', n >= 3 ? '先關掉藍芽滑鼠、鍵盤和耳機，再試一次。' : '再按一次配對鈕，等燈跑起來，重新連一次。', 'bad'); console.warn(e); }
