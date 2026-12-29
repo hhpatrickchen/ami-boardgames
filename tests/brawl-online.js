@@ -27,6 +27,8 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   for (const [n, p] of [['甲', A], ['乙', B], ['丙', C]]) console.log(n, JSON.stringify(await S(p)));
   ok((await S(A)).links.includes('直連') && (await S(A)).links.includes('中繼'), '甲：一條直連、一條中繼'); ok((await S(D)).n.filter(x => !/bot/.test(x)).length === 1, '別的房號不會混在一起');
   await A.screenshot({ path: out + '/brawl-lobby.png' });
+  await C.click('#bLvN'); await C.click('#lvs button:nth-child(5)'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.diff===4')))).every(Boolean), '不是房主也能改電腦難度，三支手機一起變');
+  await A.click('#bLvN'); await A.click('#lvs button:nth-child(3)'); await A.click('#bLvX'); await C.click('#bLvX'); ok((await Promise.all([A, B, C].map(p => wait(p, 'GAME.G.diff===2')))).every(Boolean), '房主改回普通，大家也跟著變');
   await B.click('#bStart'); ok((await Promise.all([A, B, C].map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '不是房主也能按開打，大家一起開始');
   await B.evaluate(() => { const f = GAME.G.fs.find(f => f.ctrl === 'me'), i = setInterval(() => { if (f.act === 'ult') return clearInterval(i); f.hp = 90; f.ult = 100; f.inp.ult = true; }, 60); });   // 被電腦打到時放不出來，所以一直按到放出來 ok(await wait(A, "GAME.G.fs.some(f=>f.name==='乙'&&f.act==='ult')", 15000), '乙放絕招，甲看得到');
   // 金鈴鐺大放送：房主開始，三支手機都要下鈴鐺、都無敵；藥水別人看得到補血
