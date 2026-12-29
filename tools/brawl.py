@@ -17,6 +17,7 @@ R('<title>客廳大亂鬥</title>', f'''<title>客廳大亂鬥</title>
 R('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', '<script src="../fog/three.min.js"></script>\n<script src="net.js"></script>')
 R('</head>', '''<script>addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))return;const d=document.createElement('div');d.textContent='這個瀏覽器不能顯示 3D，換一支手機，或用 Safari、Chrome 打開看看。';d.style.cssText='position:fixed;z-index:99;left:16px;right:16px;top:45%;background:#5f4634;color:#fffaeb;border-radius:20px;padding:18px;text-align:center;font-weight:700';document.body.append(d)})</script>
 </head>''')
+R('<button class="big b" id="bF"></button>', '<button class="big b" id="bF"></button><button class="big b" onclick="location.href=\'../\'">回阿米桌遊社</button>')
 R('  <claude-share id="share"></claude-share>\n', '')
 # 公開網頁不寫人的年紀（貓的保留）
 for a in ('70 歲，愛跳舞', '11 歲，網球', '9 歲，游泳'): R("from:'" + a, "from:'" + a.split('，', 1)[1])
