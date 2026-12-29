@@ -51,7 +51,7 @@ const wearCode = (k, p) => {
 };
 const codeDlg = (k, p, fresh) => dlg(`${head(fresh ? '買到了！' : GOODS[k].n)}<div class="mic"><img class="wpic" alt="" src="${WEARPIC[k]}"><p>「${GOODS[k].n}」的兌換碼</p><p class="wcode">${wearCode(k, p)}</p><button class="btn p" data-a="copy2" data-v="${wearCode(k, p)}">${ic('copy')}複製兌換碼</button></div>${inClaude ? '' : '<p class="mut">這台裝置不用輸入：打開大亂鬥的「我的包包」，已經在裡面了。</p>'}<ol class="rules"><li>別台裝置才需要：打開「客廳大亂鬥」，按「我的包包」。</li><li>按「輸入兌換碼」，貼上再按「兌換」。</li><li>每個角色都可以穿。</li></ol>`);
 
-/* ---- 打完一局發金幣：每支手機只發給自己這邊的人 ---- */
+/* ---- 打完一局發金幣：每支手機只發給自己這邊的人 ----。大亂鬥（brawl/）用同一套規則寫進同一個錢包，改 PAY 時兩邊要一起改 */
 function payGame(R) {
   if (!R.t0 || !R.g?.over || R.status !== 'play') return; const id = R.t0.toString(36), paid = disk.get('paid', []); if (paid.includes(id)) return;
   const mine = R.seats.map((s, i) => [S.profs.find(p => p.id === s.id && !s.ai), i]).filter(x => x[0]); if (!mine.length) return; disk.set('paid', [...paid, id].slice(-60)); S.pay = { id: R.t0, l: [], short: R.at - R.t0 < PAY.min }; if (S.pay.short) return;
@@ -114,7 +114,7 @@ function yum(id) { (S.yum ||= {})[id] = Date.now() + 2600; const i = S.R?.seats.
 const needName = f => named(f), again = () => S.view === 'shop' && vShop(), boughtFx = () => { Snd.tone(1180, 0, .09, 'square', .05); Snd.tone(1560, .08, .16, 'square', .05); };
 const SA = {
   shop: v => needName(() => { if (S.view !== 'shop') scrollTo(0, 0); vShop(v || undefined); }), shopwho(v) { S.shopP = v; vShop(); }, trycoin() { if (!window.TRY) return; Shop.earn(shopMe(), 1000); boughtFx(); vShop(); },
-  shophelp: () => dlg(`${head('金幣怎麼來')}<ol class="rules"><li>跟家人打一局：贏了 ${PAY.win}，沒贏也有 ${PAY.lose}。</li><li>每天第一次贏，多 ${PAY.first}。</li><li>跟電腦練習一局 ${PAY.ai}，一天最多 ${PAY.cap}。</li><li>打不到一分鐘的不算。</li><li>道具賽和實力賽都有金幣，但道具賽不算天梯。</li></ol><p class="mut">金幣存在手機裡，進同一個房間時會跟家人的手機互相同步。換手機時，用同一個名字進房就會回來；也可以在「家人語音和照片」按備份。名字一樣會被當成同一個人，所以家人請取不同的名字。</p>`),
+  shophelp: () => dlg(`${head('金幣怎麼來')}<ol class="rules"><li>跟家人打一局：贏了 ${PAY.win}，沒贏也有 ${PAY.lose}。</li><li>每天第一次贏，多 ${PAY.first}。</li><li>跟電腦練習一局 ${PAY.ai}，一天最多 ${PAY.cap}。</li><li>打不到一分鐘的不算。</li>${inClaude ? '' : '<li>「客廳大亂鬥」也一樣算：線上跟別人打算「跟家人打」，自己打電腦或同一台一起玩算「跟電腦練習」。</li>'}<li>道具賽和實力賽都有金幣，但道具賽不算天梯。</li></ol><p class="mut">金幣存在手機裡，進同一個房間時會跟家人的手機互相同步。換手機時，用同一個名字進房就會回來；也可以在「家人語音和照片」按備份。名字一樣會被當成同一個人，所以家人請取不同的名字。</p>`),
   buy(k) { const p = shopMe(), g = GOODS[k], c = Shop.coins(p); if (c < g.p) { Snd.fx('bad'); return toast(`還差 ${g.p - c} 金幣`); } if (!Shop.one(k)) return SA.buy2(k); dlg(`<h2>買「${g.n}」嗎？</h2><p class="pay">${coin}<span><b>${g.p}</b> 金幣<small>買完剩 ${c - g.p}</small></span></p><div class="row two"><button class="btn p" data-a="buy2" data-v="${k}">買</button><button class="btn" data-a="close">再想想</button></div>`); },
   buy2(k) { closeDlg(); if (!Shop.buy(shopMe(), k)) return toast('金幣不夠'); boughtFx(); again(); if (GOODS[k].k === 'w') return codeDlg(k, shopMe(), 1); toast(Shop.one(k) ? `「${GOODS[k].n}」${GOODS[k].k === 'c' ? '來了' : '換上了'}` : `買了 1 ${k === 'chao' ? '條' : '個'}${GOODS[k].n}`, 1500); },
   wcode: k => Shop.have(shopMe(), k) && codeDlg(k, shopMe()), async copy2(v) { try { await navigator.clipboard.writeText(v); toast('兌換碼已複製'); } catch { toast('沒辦法自動複製，請長按選取'); } },

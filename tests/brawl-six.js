@@ -23,7 +23,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   ok((await Promise.all(P.map(p => wait(p, names(6))))).every(Boolean), '六個真人都坐好，沒有電腦'); console.log(JSON.stringify(await S(P[0])));
   ok(await P[6].evaluate(() => GAME.G.fs.every(f => f.ctrl === 'net')), '第七個人先觀戰');
   const same = await Promise.all(P.map(p => p.evaluate(() => GAME.G.fs.map(f => f.name + f.c).join()))); ok(new Set(same).size === 1, '七支手機看到的座位一樣');
-  await P[4].click('#bStart'); ok((await Promise.all(P.map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '第五個人按開打，大家一起開始');
+  await P[4].click('#bStart'); ok((await Promise.all(P.map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '第五個人按開打，大家一起開始'); const T0 = Date.now();
   await P[5].evaluate(() => { GAME.inp.x = 1; }); await P[5].waitForTimeout(1500); await P[5].evaluate(() => { GAME.inp.x = 0; }); await P[5].waitForTimeout(1500);
   // 第六個人打第一個人：分數和血量大家都要看到
   await P[0].evaluate(() => { const f = GAME.G.fs.find(f => f.name === '甲'); window.KP = setInterval(() => { f.inv = 0; if (f.act !== 'ko') f.hp = 5; }, 50); });
@@ -34,7 +34,9 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   const sz = await P[0].evaluate(() => JSON.stringify(Brawl.room.peers()[0].presence).length); ok(sz < 5000, '房主一次送出 ' + sz + ' 字');
   await P[5].close(); ok(await wait(P[0], "GAME.G.fs.some(f=>f.name==='庚'&&f.ctrl==='net')||GAME.G.fs.some(f=>f.ctrl==='bot')", 30000), '己離開，有人接手'); ok((await Promise.all([0, 1, 2, 3, 4, 6].map(i => wait(P[i], "GAME.G.fs.some(f=>f.name==='庚')", 30000)))).every(Boolean), '觀戰的庚補上位子');
   await P[0].close(); const L = [1, 2, 3, 4, 6].map(i => P[i]); await wait(L[0], "!GAME.G.fs.some(f=>f.name==='甲'&&f.ctrl==='net')", 30000); await L[0].waitForTimeout(2500); let st = await Promise.all(L.map(S)); ok(st.filter(s => s.host).length === 1 && st.every(s => s.ph === 'play' && s.n.length === 6), '房主離開，剛好一位接手，比賽繼續');
-  const h = L[st.findIndex(s => s.host)]; await h.evaluate(() => { GAME.G.t = .5; }); ok((await Promise.all(L.map(p => wait(p, "GAME.G.phase==='end'", 20000)))).every(Boolean), '比賽結束'); await L[0].waitForTimeout(2600); ok((await L[1].locator('#erows .row').count()) === 6, '結算有六個人'); await L[1].screenshot({ path: out + '/brawl-six-end.png' }); await L[0].screenshot({ path: out + '/brawl-six-end-l.png' });
+  await L[0].waitForTimeout(Math.max(0, 64000 - (Date.now() - T0)));   // 打滿一分鐘才有金幣
+  const h = L[st.findIndex(s => s.host)]; await h.evaluate(() => { GAME.G.t = .5; }); ok((await Promise.all(L.map(p => wait(p, "GAME.G.phase==='end'", 20000)))).every(Boolean), '比賽結束'); await L[0].waitForTimeout(2600); ok((await L[1].locator('#erows .row').count()) === 6, '結算有六個人'); const pay = await Promise.all(L.map(p => p.evaluate(() => { const me = GAME.G.fs.find(f => f.ctrl === 'me'), S = GAME.G.fs.map(f => GAME.G.score[f.i]), hi = Math.max(...S); return [GAME.G.score[me.i] === hi && !S.every(x => x === hi), document.querySelector('#pay').innerText]; }))); console.log(JSON.stringify(pay));
+  ok(pay.filter(x => !/一分鐘/.test(x[1])).length >= 4 && pay.every(([w, t]) => /一分鐘/.test(t) || t.includes(w ? '+80 ' : '+15 ')), '線上：贏的 30 加第一勝 50，沒贏的 15'); await L[1].screenshot({ path: out + '/brawl-six-end.png' }); await L[0].screenshot({ path: out + '/brawl-six-end-l.png' });
   await L[3].close(); await L[4].close(); const M = L.slice(0, 3); ok((await Promise.all(M.map(p => wait(p, "GAME.G.fs.length===4&&GAME.G.fs.filter(f=>f.ctrl==='bot').length===1", 30000)))).every(Boolean), '剩三個人：收回 4 個位子，補一個電腦'); console.log(JSON.stringify(await S(M[0])));
   await M[2].click('#bAgain'); ok((await Promise.all(M.map(p => wait(p, "GAME.G.phase==='play'", 60000)))).every(Boolean), '再來一場也能開始');
   console.log(errs.length ? '失敗 ' + JSON.stringify(errs) : '全部通過'); await br.close(); b.srv.closeAllConnections?.(); process.exit(errs.length ? 1 : 0);
