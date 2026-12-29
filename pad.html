@@ -40,7 +40,7 @@ footer{color:var(--soft);font-size:14px}a{color:var(--blu)}
 </head>
 <body>
 <header><h1>Switch 2 手把測試</h1><p>看看這台電腦能不能同時連六支手把、會不會慢。</p>
-<button class="p" id="add">連接手把</button><button class="y" id="run" disabled>開始 30 秒測試</button><button id="demo">先看示範</button></header>
+<button class="p" id="add">連接手把</button><button id="all" hidden>找不到？列出全部</button><button class="y" id="run" disabled>開始 30 秒測試</button><button id="demo">先看示範</button></header>
 <div id="say" role="status" aria-live="polite"></div>
 <div id="pads"></div>
 <canvas id="st" role="img" aria-label="每支手把控制一個小人，可以移動、跳躍、出拳"></canvas>
@@ -90,12 +90,12 @@ async function link(p) {   // 連線＋設定；第一次失敗會再試一次
 const live = () => pads.filter(p => p && p.on), say = (a, b = '', k = '') => { const s = $('say'); s.className = k; s.textContent = ''; for (const t of [a, b]) if (t) { const p = document.createElement('p'); p.textContent = t; s.append(p); } };
 const pid = lo => ({ manufacturerData: [{ companyIdentifier: 0x0553, dataPrefix: new Uint8Array([0, 0, 0, 0, 0, lo, 0x20]), mask: new Uint8Array([0, 0, 0, 0, 0, 255, 255]) }] });
 
-async function add() {
+async function add(all) {
   if (busy) return; stopDemo(); const i = pads.findIndex(p => !p); if (i < 0) return say('六個位子都滿了。', '要換手把的話，先按那一格的「移除」。');
   busy = true; ui(); let p = null;
   try {
-    say('請按住手把側邊的配對鈕，等燈開始跑，再從選單點選它。');
-    const dev = await navigator.bluetooth.requestDevice({ filters: /Bluefy/.test(navigator.userAgent) ? [{ namePrefix: 'Joy-Con 2' }, { namePrefix: 'Pro Controller' }] : [pid(0x66), pid(0x67), pid(0x69)], optionalServices: [SVC] });
+    say(all ? '這次會列出附近所有的藍芽裝置。' : '請按住手把側邊的配對鈕，等燈開始跑，再從選單點選它。', all ? '按住配對鈕讓燈一直跑，看有沒有「Joy-Con 2」「DeviceName」或突然多出來的名字，點它。' : '');
+    const dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [SVC] } : { filters: /Bluefy/.test(navigator.userAgent) ? [{ namePrefix: 'Joy-Con 2' }, { namePrefix: 'Pro Controller' }] : [pid(0x66), pid(0x67), pid(0x69)], optionalServices: [SVC] });
     if (pads.some(q => q && q.dev === dev && q.on)) return say('這支已經連上了，換另一支試試。');
     const old = pads.find(q => q && q.dev === dev); p = old || { i, dev, h: [] }; pads[p.i] = p; p.link = 1; draw(); say('連線中，先不要按手把…');
     if (!old) dev.addEventListener('gattserverdisconnected', () => { if (p.on) { p.on = false; p.st = null; if (pads[p.i] === p) say(p.i + 1 + ' 號手把斷線了。', '按它那一格的「重新連線」。', 'bad'); if (p.T) p.T.off++; draw(); ui(); } });
@@ -103,7 +103,8 @@ async function add() {
     say(n < MAX ? `連上 ${n} 支了！再按「連接手把」連下一支。` : '六支全部連上了！', n < MAX ? '' : '按「開始 30 秒測試」，大家一起亂動亂按。', 'good');
   } catch (e) {
     const n = live().length; if (p) { p.link = 0; if (!p.on) pads[p.i] = null; }
-    if (e && e.name === 'NotFoundError') say('沒有選到手把。', '選單裡沒出現的話：Switch 2 主機要先關機，再按住配對鈕直到燈跑起來。');
+    if (e && e.name === 'NotFoundError' && !p) { $('all').hidden = false; say('沒有選到手把。', all ? '全部列出來也沒有的話，代表手把沒有在配對。請確認燈有來回跑、而且是 Switch 2 的手把（第一代 Joy-Con 不能用這一頁）。' : '主機要先關機，再按住配對鈕直到燈來回跑。燈有跑還是沒出現，就按「找不到？列出全部」。'); }
+    else if (all && e && e.name === 'NotFoundError') say('這個不是 Switch 2 手把。', '再試一次，選別的名字。', 'bad');
     else if (e && e.name === 'SecurityError') say('這個網頁沒有藍芽的使用權限。', '請用電腦的 Chrome 直接打開這一頁。', 'bad');
     else { if (n) failAt = Math.max(failAt, n); say(n >= 3 ? `第 ${n + 1} 支連不上，這台電腦可能最多只能連 ${n} 支。` : '這支連不上。', n >= 3 ? '先關掉藍芽滑鼠、鍵盤和耳機，再試一次。' : '再按一次配對鈕，等燈跑起來，重新連一次。', 'bad'); console.warn(e); }
   } finally { busy = false; draw(); ui(); }
@@ -142,7 +143,7 @@ function draw() {   // 六張卡片的外框；裡面的動態部分在 tick 更
     if (!p.link && !p.demo) { const b = document.createElement('button'); b.textContent = '移除'; b.style.marginTop = 'auto'; b.onclick = () => drop(p); c.append(b); } p.el = c;
   }
 }
-function ui() { const n = live().length; $('add').disabled = busy || !navigator.bluetooth || !!test; $('run').disabled = busy || !n || !!test; $('demo').hidden = n > 0 && !demo; $('demo').textContent = demo ? '關掉示範' : '先看示範'; $('how').hidden = n >= MAX && !demo; }
+function ui() { const n = live().length; $('add').disabled = busy || !navigator.bluetooth || !!test; $('all').disabled = $('add').disabled; $('run').disabled = busy || !n || !!test; $('demo').hidden = n > 0 && !demo; $('demo').textContent = demo ? '關掉示範' : '先看示範'; $('how').hidden = n >= MAX && !demo; }
 
 // ---------- 小人舞台：用眼睛看手和畫面有沒有黏在一起 ----------
 const cv = $('st'), g = cv.getContext('2d'), men = COL.map((c, i) => ({ x: (i + .5) / 6, y: 0, vy: 0, f: 1, a: 0, s: 0, o: [] }));
@@ -195,7 +196,7 @@ function tick(t) {
     if (slow) { const n = p.el.querySelector('.n'); if (p.kind === 'G') { n.textContent = '一般手把，不量數字'; continue; } const q = stat(p); if (!q || t - p.t0 < 1500) { n.innerHTML = '<span class="lt w">量測中</span>'; continue; } const [c, w] = grade(q.hz, q.gap); n.innerHTML = `<span class="lt ${c}">${w}</span><br>每秒 <strong>${q.hz.toFixed(0)}</strong> 次<br>最久停 <strong>${q.gap.toFixed(0)}</strong> 毫秒`; }
   }
 }
-$('add').onclick = add; $('run').onclick = run; $('demo').onclick = () => demo ? stopDemo() : startDemo();
+$('add').onclick = () => add(); $('all').onclick = () => add(true); $('run').onclick = run; $('demo').onclick = () => demo ? stopDemo() : startDemo();
 addEventListener('beforeunload', () => { for (const p of pads) try { p && p.dev && p.dev.gatt.disconnect(); } catch { } });
 draw(); fit();
 if (!navigator.bluetooth) { const ph = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; say(ph ? 'iPhone 和 iPad 的瀏覽器不能連 Switch 2 手把。' : '這個瀏覽器不能連 Switch 2 手把。', '請用 Windows、Mac 電腦或安卓平板的 Chrome 打開這一頁。可以先按「先看示範」看看畫面。', 'bad'); }

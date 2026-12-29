@@ -15,7 +15,7 @@ const { browser } = require('./lib'), fs = require('fs'), http = require('http')
   };
   const say = p => p.locator('#say').innerText(), add = async p => { await p.click('#add'); await p.waitForFunction(() => !busy, null, { timeout: 9000 }); };
   let p = await open(mock);
-  await p.evaluate(() => { window.CANCEL = 1; }); await add(p); as.match(await say(p), /沒有選到/); await p.evaluate(() => { window.CANCEL = 0; });
+  await p.evaluate(() => { window.CANCEL = 1; }); await add(p); as.match(await say(p), /沒有選到/); await p.click('#all'); await p.waitForFunction(() => !busy); as.ok(await p.evaluate(() => REQ.acceptAllDevices && !REQ.filters && REQ.optionalServices.length === 1)); as.match(await say(p), /第一代/); await p.screenshot({ path: '/tmp/pad-all.png' }); await p.evaluate(() => { window.CANCEL = 0; });
   for (let i = 0; i < 6; i++) await add(p); as.match(await say(p), /六支全部連上/);
   as.deepStrictEqual(await p.evaluate(() => pads.map(q => q.kind).join('')), 'LRLRLP'); as.deepStrictEqual(await p.evaluate(() => D.map(d => d.log[0][8])), [1, 3, 7, 15, 9, 5]); as.ok(!(await p.evaluate(() => D.flatMap(d => d.log).some(x => x[0] === 0x15))));
   // 橫拿方向：左手把往右推＝螢幕往上、右手把往左推＝螢幕往上；Pro 不轉
