@@ -58,7 +58,7 @@ function hub(S) {
   for (let n = 1; n <= 12; n++) {
     const q = BOX[n], on = done(n); P3.post(b, q.x, q.z, q.c, 0, 1.25); S.solid(q.x, q.z, .45);
     sign(S, `${q.y}\n${q.t}`, q.x + (q.x >= 0 ? 1.15 : -1.15), 1.05, q.z, { w: 1.15, h: .8, post: 1, bg: on ? '#d3f3ec' : '#fff3d6' });
-    const th = S.thing({ x: q.x, z: q.z, r: 1.8, label: on ? '再去一次' : '看信', on: async () => { if (!unlocked(n)) { AU.sfx('no'); await nar('郵筒還是空的。這裡的信，是 *1949 年*收下來的。先去 1949 吧。', { keep: 1 }); return; } if (await UI.card(`<h2>一封遲到的信</h2><p class="note">寄件人：${LETTERS[n][0]}</p><div class="letter">${LETTERS[n][1]}</div><div class="two"><button class="go sub" data-ok="">先不要</button><button class="go" data-ok="1">去送信</button></div>`)) load(q.load()); } });
+    const th = S.thing({ x: q.x, z: q.z, r: 1.8, label: on ? '再去一次' : '看信', on: async () => { if (!unlocked(n)) { AU.sfx('no'); await nar('郵筒還是空的。這裡的信，是 *1949 年*收下來的。先去 1949 吧。', { keep: 1 }); return; } if (await UI.card(`<h2>一封遲到的信</h2><p class="note">寄件人：${LETTERS[n][0]}</p><div class="letter">${LETTERS[n][1]}</div>${prize(n)}<div class="two"><button class="go sub" data-ok="">先不要</button><button class="go" data-ok="1">去送信</button></div>`)) load(q.load()); } });
     if (tip.includes(n)) { const m = label('mark', '信', () => [q.x, 2.1, q.z]); th.lb = m; }
     const [x, z] = q.at;
     if (!on) { b.a(cyl(1, 1, 20), ['#cfd8c8', '#a9b59e'], [x, .03, z], [1.5, .06, 1.2]); g.a(sph(10, 7), '#ffffff', [x, .5, z], [.8, .36, .6]); g.a(sph(10, 7), '#f1fbff', [x + .6, .4, z + .2], [.5, .28, .4]); g.a(sph(10, 7), '#f1fbff', [x - .6, .42, z - .1], [.55, .3, .4]); S.solid(x, z, 1); continue; }

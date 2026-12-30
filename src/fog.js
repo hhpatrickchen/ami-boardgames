@@ -1,12 +1,20 @@
 /* ===== 霧島守燈人：六年級數學冒險 =====
    遊戲本體是獨立的網頁 fog/index.html，跟桌遊社放在同一個網站，所以共用這支手機的存檔。
    每位玩家的進度分開存；過一關在 wkg.fog 記一筆 { 玩家id: { '第幾夜.第幾關': 1 過關、2 一次到位 } }，回到首頁時換成金幣，同一關只給一次 */
-const FOGPAY = { 1: 20, 2: 30 };
+const FOGPAY = { 1: 20, 2: 30 }, FOGALL = 200, FOGN = 20;   // 四夜、每夜五關都過就是全破
+const FOGOK = (k, v) => /^[0-3]\.[0-4]$/.test(k) && !!FOGPAY[v];
+/* 冒險的進度：過了幾關、全破了沒、總共拿了多少金幣（給首頁卡片和選人的畫面用） */
+const advLog = (g, p) => Object.entries(disk.get(g, {})?.[p.id] || {}).filter(([k, v]) => g === 'fog' ? FOGOK(k, v) : YDOK(k, v));
+const advAll = (g, p) => { const l = advLog(g, p); return g === 'fog' ? l.length === FOGN : l.filter(([k]) => /^c\d/.test(k)).length === 12; };
+const advGot = (g, p) => advLog(g, p).reduce((a, [, v]) => a + (g === 'fog' ? FOGPAY : YDPAY)[v], 0) + (advAll(g, p) ? g === 'fog' ? FOGALL : YDALL : 0);
+const ADVMAX = { fog: 800, yday: 1910 };   // 全部拿滿：20×30＋200、12×100＋36×10＋50＋300
+const advProg = (g, p) => { const n = advGot(g, p); return n >= ADVMAX[g] ? '全部拿滿了！' : `已拿 ${n}／${ADVMAX[g]}`; };
 function fogPay() {
   const log = disk.get('fog', {}), ok = disk.get('fogok', []), out = [];
   for (const p of S.profs) {
-    const k = Object.entries(log?.[p.id] || {}).filter(([k, v]) => /^[0-3]\.[0-4]$/.test(k) && FOGPAY[v] && !ok.includes(p.id + '/' + k)), n = k.reduce((a, [, v]) => a + FOGPAY[v], 0); if (!n || !p.name) continue;
-    ok.push(...k.map(([k]) => p.id + '/' + k)); disk.set('fogok', ok.slice(-400)); Shop.gift(p); Shop.earn(p, n); out.push(`${p.name} ＋${n} 金幣`);
+    const k = Object.entries(log?.[p.id] || {}).filter(([k, v]) => FOGOK(k, v) && !ok.includes(p.id + '/' + k)), all = advAll('fog', p) && !ok.includes(p.id + '/all'), n = k.reduce((a, [, v]) => a + FOGPAY[v], 0) + (all ? FOGALL : 0); if (!n || !p.name) continue;
+    if (all) k.push(['all']);
+    ok.push(...k.map(([k]) => p.id + '/' + k)); disk.set('fogok', ok.slice(-400)); Shop.gift(p); Shop.earn(p, n); out.push(`${p.name} ＋${n} 金幣${all ? `（全破獎金 ${FOGALL}）` : ''}`);
   }
   if (out.length) setTimeout(() => toast('從霧島帶回來：' + out.join('、'), 4500), 300);
 }
@@ -17,7 +25,7 @@ const fogPoster = () => `<svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMi
 const fogGo = p => { location.href = 'fog/?p=' + encodeURIComponent(p.id); };
 // 一支手機有好幾個人玩的時候，先問是誰，進度和金幣才不會混在一起
 const FOGA = {
-  fog: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return fogGo(me()); dlg(`${head('誰要去霧島？')}<div class="seats">${L.map(p => `<button class="st" data-a="fogas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b></button>`).join('')}</div><p class="mut">每個人的進度分開存，金幣也算在自己身上。</p>`); }),
+  fog: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return fogGo(me()); dlg(`${head('誰要去霧島？')}<div class="seats">${L.map(p => `<button class="st" data-a="fogas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b><small class="rp">${advProg('fog', p)}</small></button>`).join('')}</div><p class="mut">過一關 20 金幣，一次到位 30。四夜都守完，再送 200。每個人的進度分開存，金幣也算在自己身上。</p>`); }),
   fogas(v) { const p = S.profs.find(x => x.id === v); if (p) fogGo(p); },
 };
 addEventListener('pageshow', e => { if (e.persisted && S.view === 'home') vHome(); });   // 按上一頁回來時，畫面是舊的，重畫一次

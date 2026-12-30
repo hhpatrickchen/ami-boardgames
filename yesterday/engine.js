@@ -16,9 +16,13 @@ const G = {
 /* ---------- 存檔：只留在這台裝置的瀏覽器。從桌遊社點進來時網址有 ?p=玩家id，每個人分開存 ---------- */
 const PID = (/[?&]p=([a-z0-9]{1,20})(&|$)/.exec(location.search) || [])[1] || '';
 const KEY = 'yesterday-isle-v1' + (PID ? '.' + PID : '');
-/* 完成的事記在 wkg.yday：{ 玩家id: { c1: 1 過關、2 回信一次寫對；a1: 3 明信片；f: 4 寫給未來的信 } }，回到桌遊社首頁才換成金幣（換算在 src/yday.js）。回傳這次能拿幾枚，拿過就是 0 */
+/* 完成的事記在 wkg.yday：{ 玩家id: { c1: 1 過關、2 回信一次寫對；a1: 3 明信片（二林的叫 pc1～pc3）；f: 4 寫給未來的信 } }，回到桌遊社首頁才換成金幣（換算在 src/yday.js）。回傳這次能拿幾枚，拿過就是 0 */
 const COIN = { 1: 80, 2: 100, 3: 10, 4: 50 };
 const bank = (k, v) => { if (!PID) return 0; try { const o = JSON.parse(localStorage.getItem('wkg.yday')) || {}, m = o[PID] = o[PID] || {}; if (m[k]) return 0; m[k] = v; localStorage.setItem('wkg.yday', JSON.stringify(o)); return COIN[v]; } catch (e) { return 0; } };
+/* 獎賞寫在畫面上：哪一站拿過了、完成幾站；十二站都完成再送 300（發錢在 src/yday.js） */
+const paid = k => { try { return (JSON.parse(localStorage.getItem('wkg.yday')) || {})[PID]?.[k] || 0; } catch (e) { return 0; } }, stations = () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(i => { const v = paid('c' + i); return v === 1 || v === 2; }).length;
+const prize = n => !PID ? '' : paid('c' + n) ? '<p class="note" style="text-align:center">這一站的獎賞已經拿過了</p>' : '<p class="coin">獎賞 <b>80</b> 金幣，一次寫對 <b>100</b></p>';
+const prizeAll = () => { if (!PID) return ''; const n = stations(); return `<p class="coin">${n > 11 ? '十二站都完成，獎賞全部拿到！' : `十二站都完成，再送 <b>300</b> 金幣`}</p>`; };
 const siteName = () => { try { return (JSON.parse(localStorage.getItem('wkg.profs')) || []).find(p => p.id === PID)?.name || ''; } catch (e) { return ''; } };
 const SAVE = { name: '', hair: 'short', hc: '#4a3428', cloth: '#f4694b', done: {}, cards: {}, think: {}, future: '', met: false, all: false, mute: false, music: true };
 const mergeSave = o => { if (o && typeof o === 'object') for (const k in SAVE) if (k in o && typeof o[k] === typeof SAVE[k]) SAVE[k] = o[k]; };

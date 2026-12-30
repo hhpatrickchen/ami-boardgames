@@ -24,7 +24,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}[hidden]{display:none!important}
 
 <style>
 #title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(26px,5vh) 18px max(20px,3vh);color:#fff;background:linear-gradient(#2f8fae88,#2f8f8c00 36%,#2f8f8c00 62%,#2a7f6ebb 95%)}
-#title h1{font-size:clamp(50px,15.500vw,96px);line-height:1.05;font-weight:700;color:#fff;-webkit-text-stroke:.2em #6b4a2e;paint-order:stroke fill;display:flex;justify-content:center;margin-inline:-6px}
+#title #prz{background:#ffeeb0;color:#7a4a00;border-radius:20px;padding:9px 18px;margin:0 auto 12px;font-size:16px;line-height:1.5;text-shadow:none;width:fit-content}#title #prz[hidden]{display:none}@media(max-height:480px){#title{padding-block:14px 12px}#title h1{font-size:56px}#title>div:first-child p,#title #prz br{display:none}#title #prz{max-width:none;margin-bottom:8px;padding:6px 16px;font-size:15px}}#title h1{font-size:clamp(50px,15.500vw,96px);line-height:1.05;font-weight:700;color:#fff;-webkit-text-stroke:.2em #6b4a2e;paint-order:stroke fill;display:flex;justify-content:center;margin-inline:-6px}
 #title h1 span:nth-child(odd){transform:rotate(-5deg) translateY(3px)}#title h1 span:nth-child(even){transform:rotate(4deg) translateY(-4px)}#title h1 span:nth-child(4){color:#ffe07a}
 #title p{font-weight:700;font-size:17px;max-width:21em;margin:12px auto 0;text-shadow:0 1px 6px #1f5b5acc}
 #who{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
@@ -34,7 +34,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}[hidden]{display:none!important}
 #tb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <main id="title"><div><h1 class="hand" aria-label="霧島守燈人"><span>霧</span><span>島</span><span>守</span><span>燈</span><span>人</span></h1><p>天黑以前，把燈塔點亮。<br>島上沒有題目，只有壞掉的東西和一把捲尺。</p></div>
-<div><div id="who"></div><div id="tb"><button class="big" id="go">上島</button><button class="big alt" id="again" hidden>從頭開始</button><button class="big alt" id="back">回桌遊社</button></div></div></main>
+<div><p id="prz" hidden></p><div id="who"></div><div id="tb"><button class="big" id="go">上島</button><button class="big alt" id="again" hidden>從頭開始</button><button class="big alt" id="back">回桌遊社</button></div></div></main>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
@@ -120,6 +120,9 @@ const f=n=>String(parseFloat(n.toFixed(2)));
 const PID=(/[?&]p=([a-z0-9]{1,20})(&|$)/.exec(location.search)||[])[1]||'';
 const KEY='fog-island-v1'+(PID?'.'+PID:'');
 const bank=(i,one)=>{if(!PID)return 0;try{const o=JSON.parse(localStorage.getItem('wkg.fog'))||{},m=o[PID]=o[PID]||{},k=S.night%4+'.'+i;if(m[k])return 0;m[k]=one?2:1;localStorage.setItem('wkg.fog',JSON.stringify(o));return one?30:20}catch(e){return 0}};
+/* 哪幾夜五關都過了、哪一關拿過了；四夜都守完再送 200（發錢在 src/fog.js） */
+const paid=()=>{try{return(JSON.parse(localStorage.getItem('wkg.fog'))||{})[PID]||{}}catch(e){return{}}},nights=()=>{const m=paid();return[0,1,2,3].filter(n=>[0,1,2,3,4].every(i=>m[n+'.'+i])).length};
+const prize=()=>{const n=nights();return n>3?'四夜都守完了，獎賞全部拿到！':`過一關 20 金幣，一次到位 30。<br>四夜都守完，再送 200（守完 ${n}／4 夜）`};
 
 /* ───────── 每一夜的數字（重玩會換一組） ───────── */
 const VAR=[
@@ -389,7 +392,7 @@ $('ask').onclick=()=>{if(busy||S.ch>4)return;const h=HINT[S.ch],i=Math.min(hi[S.
 
 /* ───────── 過關 ───────── */
 const done=async i=>{S.ch=i+1;S.log=[];save();sfx.ok();const one=S.tries[i]===1,pay=bank(i,one);
- await new Promise(r=>{busy++;overlay(`<h2 class="hand">你剛剛發現了……</h2><div class="fact">${FACT[i](P(i))}</div><p style="font-weight:700">課本把這件事叫做「${NAME[i]}」。${one?'<span class="star">一次到位</span>':`試了 ${S.tries[i]} 次，越試越準。`}</p>${pay?`<p class="pay">賺到 ${pay} 金幣，回桌遊社就會入帳</p>`:''}<div class="row"><button class="big" id="oc">寫進筆記，繼續走</button></div>`);$('oc').onclick=()=>{$('ov').hidden=true;busy--;r()}});todTo=Math.min(4,i+1);hud()};
+ await new Promise(r=>{busy++;overlay(`<h2 class="hand">你剛剛發現了……</h2><div class="fact">${FACT[i](P(i))}</div><p style="font-weight:700">課本把這件事叫做「${NAME[i]}」。${one?'<span class="star">一次到位</span>':`試了 ${S.tries[i]} 次，越試越準。`}</p>${pay?`<p class="pay">賺到 ${pay} 金幣，回桌遊社就會入帳</p>${nights()>3?'<p class="pay">四夜都守完！全破獎金 200 金幣</p>':''}`:''}<div class="row"><button class="big" id="oc">寫進筆記，繼續走</button></div>`);$('oc').onclick=()=>{$('ov').hidden=true;busy--;r()}});todTo=Math.min(4,i+1);hud()};
 const GOAL=[()=>S.fl.gap&&S.fl.drum?'轉動滾筒，把橋鋪到對岸':'橋斷了，量斷崖和滾筒',()=>S.fl.oarS&&S.fl.mastS&&S.fl.oarH?'做一把跟桅杆一樣高的梯子':'燈鏡在桅杆頂，先量影子',()=>S.fl.map?'照地圖從枯樹走過去挖寶':'去找那棵枯樹',()=>'火要金色，油要到紅線',()=>'把船帶進港'];
 const hud=()=>{$('goal').textContent=S.ch<5?GOAL[S.ch]():'霧島的燈亮著';$('tape').hidden=!(S.ch===1||S.ch===2);$('mapb').hidden=S.ch!==2;if($('tape').hidden)endTape()};
 const target=()=>{const F=S.fl;switch(S.ch){case 0:return F.gap?[0,8+drumR*2]:[-2.2,9.4];case 1:return !F.oarH?OA:!F.oarS?OA:MA;case 2:return tape?null:TR;case 3:return TK}return null};
@@ -480,7 +483,7 @@ async function harbor(){busy++;const p=P(4),A=0,B=p.v*p.t1,G=B+p.v*p.t2;S.ch=Mat
 const fw=[];function fire(p){const n=90,g=new T.BufferGeometry(),a=new Float32Array(n*3),d=[];for(let i=0;i<n;i++){const u=Math.random()*2-1,q=Math.random()*6.283,r=Math.sqrt(1-u*u),s=7+Math.random()*3;d.push(Math.cos(q)*r*s,u*s,Math.sin(q)*r*s)}g.setAttribute('position',new T.BufferAttribute(a,3));const o=new T.Points(g,new T.PointsMaterial({color:[0xffcf4a,0xff7a5e,0x7fe0c8,0xffffff][fw.n=(fw.n||0)+1&3],size:2,map:glowT,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));if(p)o.position.set(...p);else o.position.set(sail.x-4,14,-156);o.d=d;o.t=0;sc.add(o);fw.push(o);beep(900,.6,'sine',.05,0,200)}
 async function ending(){busy++;for(let i=0;i<5;i++){fire([-22+i*10,24+(i%2)*7,-75]);await wait(.55)}const n=S.tries.filter(t=>t===1).length;
  await say('大家都平安上岸了。麻糬今晚可以吃兩條魚。');
- overlay(`<h2 class="hand">霧島的燈，亮了一整夜</h2><p style="font-weight:700;margin-top:8px">今晚你靠自己量、自己算，修好了整座島。</p><ul style="margin-top:10px">${NAME.map((k,i)=>`<li style="display:flex;justify-content:space-between;gap:10px">${k}<span class="star ${S.tries[i]===1?'':'no'}">${S.tries[i]===1?'一次到位':S.tries[i]+' 次成功'}</span></li>`).join('')}</ul><p style="font-weight:700;margin-top:12px">${n===5?'五關全部一次到位，你是真正的守燈人。':`一次到位 ${n} 關。下一夜太陽、地圖、船速都會換，再挑戰看看？`} 玻璃浮球 ${S.orb.length}/8。</p><div class="row"><button style="background:#fff" id="oc">在島上逛逛</button><button class="big" id="nn">再守一夜</button></div>`);
+ overlay(`<h2 class="hand">霧島的燈，亮了一整夜</h2><p style="font-weight:700;margin-top:8px">今晚你靠自己量、自己算，修好了整座島。</p><ul style="margin-top:10px">${NAME.map((k,i)=>`<li style="display:flex;justify-content:space-between;gap:10px">${k}<span class="star ${S.tries[i]===1?'':'no'}">${S.tries[i]===1?'一次到位':S.tries[i]+' 次成功'}</span></li>`).join('')}</ul><p style="font-weight:700;margin-top:12px">${n===5?'五關全部一次到位，你是真正的守燈人。':`一次到位 ${n} 關。下一夜太陽、地圖、船速都會換，再挑戰看看？`} 玻璃浮球 ${S.orb.length}/8。</p>${PID?`<p class="pay">${prize()}</p>`:''}<div class="row"><button style="background:#fff" id="oc">在島上逛逛</button><button class="big" id="nn">再守一夜</button></div>`);
  $('oc').onclick=()=>{$('ov').hidden=true;cine=null;busy--;hud()};
  $('nn').onclick=()=>{const o=S.orb,s=S.snd;S=blank(S.av,S.night+1);S.orb=o;S.snd=s;save();$('ov').hidden=true;busy--;enter(true)}}
 
@@ -495,7 +498,7 @@ const enter=async fresh=>{mode='play';$('title').hidden=true;$('hud').hidden=fal
 $('who').innerHTML=['長髮','短髮'].map((n,i)=>`<button id="av${i}" aria-pressed="${S.av===i}">${face(i===0)}${n}</button>`).join('');
 [0,1].forEach(i=>$('av'+i).onclick=()=>{S.av=i;[0,1].forEach(j=>$('av'+j).setAttribute('aria-pressed',i===j));sfx.pick();save()});
 const refresh=()=>{const c=S.ch>0||S.tries[0]>0;$('go').textContent=c?(S.ch<5?`繼續第 ${S.ch+1} 章`:'回到島上'):'上島';$('again').hidden=!c};refresh();
-if(!PID)$('hm').hidden=$('back').hidden=true;
+if(!PID)$('hm').hidden=$('back').hidden=true;else $('prz').innerHTML=prize(),$('prz').hidden=false;
 $('hm').onclick=$('back').onclick=()=>{location.href='../'};
 $('go').onclick=()=>{au();enter(S.ch===0)};$('again').onclick=()=>{au();const n=S.night;S=blank(S.av,n);save();enter(true)};
 $('snd').onclick=()=>{S.snd=!S.snd;save();$('sw').style.opacity=S.snd?1:0;if(!S.snd&&ac)ac.suspend();else au()};$('sw').style.opacity=S.snd?1:0;

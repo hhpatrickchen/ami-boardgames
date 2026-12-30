@@ -18,6 +18,7 @@
   resize(); G.S = null;
   /* 標題畫面直接用主島當背景 */
   const S = newScene(); G.S = S; look(null); hub(S); S.nohud = true; S.frozen = true; scene.add(S.root); C.wantZoom = C.zoom = 1.12; UI.quest(''); for (const l of LB) l.hide = true; G.P.put(1.1, .2, -.35); S.boss.put(-.8, .2, .3); S.boss.pose = 'wave'; S.boss.mark(); C.focus = { x: 0, z: -1.6 }; camTick(1, true);
+  if (PID) $('sub').insertAdjacentHTML('afterend', '<p id="prz">完成一站 80 金幣，回信一次寫對 100<br>' + (stations() > 11 ? '十二站的獎賞全部拿到了！' : `十二站都完成再送 300（${stations()}／12）`) + '</p>');
   if (PID || /\.github\.io$/.test(location.hostname)) $('back').hidden = false;
   menu(); requestAnimationFrame(loop);
 }

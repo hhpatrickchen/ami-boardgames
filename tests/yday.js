@@ -17,5 +17,14 @@ const ok = (v, t) => { console.log(t, '一致', !!v); }, MIME = { js: 'text/java
   ok(await ev(() => JSON.parse(localStorage.getItem('wkg.yday')).kida.c1) === 2, '一次寫對有記下來'); await ev(() => { UI.auto = null; book(3); }); await p.click('#s5'); await p.waitForSelector('.g-yday'); await p.waitForTimeout(700); await p.screenshot({ path: 'yday-back.png' });
   const coins = i => ev(i => Shop.coins(S.profs[i]), i); ok(await coins(0) === 210, '金幣入帳 100 + 100 + 10'); await p.reload(); await p.waitForSelector('.g-yday'); ok(await coins(0) === 210, '重開不會重複給'); ok(await coins(1) === 0, '別人沒拿到');
   await open('kidb'); ok(await ev(() => !SAVE.name && !SAVE.done[1]), '大寶從頭開始'); await p.click('#back'); await p.waitForSelector('.g-yday'); await open('kida'); ok(await ev(() => SAVE.name === '小寶' && SAVE.done[1]), '小寶的進度還在'); ok(!p.errs.length, '沒有程式錯誤');
+  // 全破：十二站都完成，再送 300；二林的明信片和第 1～3 站同名的舊存檔會修好
+  await ev(() => { BOX[2].load; UI.card(`<h2>一封遲到的信</h2><div class="letter">${LETTERS[4][1]}</div>${prize(4)}<button class="go" data-ok="1">去</button>`); }); await p.waitForTimeout(500); await p.screenshot({ path: 'yday-letter.png' });
+  await p.goto('http://localhost:8099/'); await p.waitForSelector('.g-yday');
+  await ev(() => { const o = JSON.parse(localStorage['wkg.yday']); o.kida.c2 = 3; localStorage['wkg.yday'] = JSON.stringify(o); const k = 'yesterday-isle-v1.kida', v = JSON.parse(localStorage[k]); v.done[2] = true; v.cards.c1 = v.cards.c2 = 1; localStorage[k] = JSON.stringify(v); }); await p.reload(); await p.waitForSelector('.g-yday');
+  ok(await coins(0) === 210 + 80 + 20, '撞名少給的補回來'); await p.reload(); await p.waitForSelector('.g-yday'); ok(await coins(0) === 310, '只補一次');
+  await ev(() => { const o = JSON.parse(localStorage['wkg.yday']); for (let i = 3; i < 13; i++) o.kida['c' + i] = 1; localStorage['wkg.yday'] = JSON.stringify(o); }); await p.reload(); await p.waitForSelector('.g-yday'); ok(await coins(0) === 310 + 800 + 300, '全破多 300');
+  await p.waitForTimeout(500); await p.screenshot({ path: 'yday-all.png' }); await p.reload(); await p.waitForSelector('.g-yday'); ok(await coins(0) === 1410, '全破獎金只給一次');
+  await ev(() => { S.profs = [S.profs[0]]; saveProfs(); vHome(); }); await p.locator('.advs').scrollIntoViewIfNeeded(); await p.waitForTimeout(700); await p.screenshot({ path: 'yday-one.png' });
+  await p.click('.g-yday'); await p.waitForSelector('#b1'); await p.waitForTimeout(900); await p.screenshot({ path: 'yday-prize.png' }); await ev(() => { G.S || 0; UI.postcard('c3'); }); ok(await ev(() => JSON.parse(localStorage['wkg.yday']).kida.pc3) === 3, '二林明信片記在自己的位置'); ok(!p.errs.length, '還是沒有程式錯誤');
   await b.close(); s.close();
 })().catch(e => { console.log('PAGEERR', e); process.exit(1); });

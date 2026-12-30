@@ -18,5 +18,12 @@ const ok = (v, t) => { console.log(t, '一致', !!v); };
   ok(await p.evaluate(() => Shop.coins(S.profs[0])) === 130, '金幣入帳 130'); await p.reload(); await p.waitForSelector('.g-fog'); ok(await p.evaluate(() => Shop.coins(S.profs[0])) === 130, '重開不會重複給');
   ok(await p.evaluate(() => Shop.coins(S.profs[1])) === 0, '別人沒拿到'); await p.click('.g-fog'); await p.click('[data-v=kidb]'); await p.waitForFunction('window.fog'); ok(await p.evaluate(() => fog.S.ch) === 0, '大寶從頭開始');
   await p.goto('http://localhost:8099/fog/?p=kida'); await p.waitForFunction('window.fog'); ok(await p.evaluate(() => fog.S.ch) === 1, '小寶的進度還在'); ok(!p.errs.length, '沒有程式錯誤');
+  // 全破：四夜二十關，再送 200，也只給一次
+  ok(/守完 0／4 夜/.test(await p.textContent('#prz')), '遊戲開頭寫著獎賞'); await p.screenshot({ path: 'fog-prize.png' });
+  await p.evaluate(() => { const o = JSON.parse(localStorage['wkg.fog']); for (let n = 0; n < 4; n++) for (let i = 0; i < 5; i++) if (n + i < 7) o.kida[n + '.' + i] = o.kida[n + '.' + i] || 1; localStorage['wkg.fog'] = JSON.stringify(o); });
+  await p.goto('http://localhost:8099/'); await p.waitForSelector('.g-fog'); ok(await p.evaluate(() => Shop.coins(S.profs[0])) === 100 + 30 + 18 * 20, '差一關還沒有全破獎金');
+  await p.evaluate(() => { const o = JSON.parse(localStorage['wkg.fog']); o.kida['3.4'] = 2; localStorage['wkg.fog'] = JSON.stringify(o); }); await p.reload(); await p.waitForSelector('.g-fog'); const full = 100 + 30 + 18 * 20 + 30 + 200;
+  ok(await p.evaluate(() => Shop.coins(S.profs[0])) === full, '全破多 200'); await p.reload(); await p.waitForSelector('.g-fog'); ok(await p.evaluate(() => Shop.coins(S.profs[0])) === full, '全破獎金只給一次');
+  await p.click('.g-fog'); await p.waitForTimeout(400); await p.screenshot({ path: 'fog-who2.png' }); ok(!p.errs.length, '還是沒有程式錯誤');
   await b.close(); s.close();
 })().catch(e => { console.log('PAGEERR', e); process.exit(1); });
