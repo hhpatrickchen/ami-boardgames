@@ -16,7 +16,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applicatio
   const wait = (p, f, ms = 40000) => p.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false);
   {   // 桌遊社首頁的入口：點進去是大亂鬥，設定裡可以回來
     const p = await br.newPage({ viewport: { width: 390, height: 844 } }); await p.route(/googleapis|gstatic/, r => r.abort()); await p.goto(url.replace('brawl/', '')); await p.waitForSelector('.g-brawl'); await p.locator('.g-brawl').scrollIntoViewIfNeeded(); await p.waitForTimeout(800); await p.screenshot({ path: out + '/brawl-home.png' });
-    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '首頁沒有超出畫面'); await p.click('.g-brawl'); await p.waitForURL(/brawl\/$/); await p.waitForFunction('window.GAME', null, { timeout: 90000 }); await p.click('#bSet'); await p.click('text=回阿米桌遊社'); await p.waitForSelector('.g-brawl'); ok(true, '首頁進得去，也回得來');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '首頁沒有超出畫面'); await p.click('.g-brawl'); await p.waitForURL(/brawl\/$/); await p.waitForFunction('window.GAME', null, { timeout: 90000 }); await p.click('#bBackHome'); await p.waitForSelector('.g-brawl'); ok(true, '首頁進得去，也回得來');
     await p.setViewportSize({ width: 1100, height: 760 }); await p.locator('.g-brawl').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await p.screenshot({ path: out + '/brawl-home-w.png' }); await p.close();
   }
   const A = await phone('甲', 5, ''), code = await A.inputValue('#room'); await A.click('#bNgo'); ok(await wait(A, "GAME.G.phase==='lobby'&&GAME.G.host"), '甲開房，房號 ' + code);

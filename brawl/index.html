@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:14px 16px 16px}
 #menu>*{pointer-events:auto}
-#title{pointer-events:none;text-align:center}
+#title{pointer-events:none;text-align:center}#menu #bBackHome{position:absolute;z-index:3;left:calc(10px + env(safe-area-inset-left));top:96px;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 14px 4px 11px;text-decoration:none;font-weight:900;white-space:nowrap;background:var(--cream);color:var(--ink)}#bBackHome svg{width:20px;height:20px}@media (max-width:359px){#bBackHome span{display:none}#menu #bBackHome{padding:4px 11px;left:3px;top:14px}}@media (orientation:landscape),(min-width:700px){#menu #bBackHome{top:12px}}@media (orientation:landscape) and (max-height:560px){#menu #bBackHome{top:88px}}
 #title h1{margin:0;font-weight:900;font-size:clamp(42px,13vw,84px);line-height:1;color:var(--cream);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;transform:rotate(-3deg);letter-spacing:.02em}
 #title p{display:inline-block;margin:10px 0 0;padding:3px 14px;background:var(--must);border-radius:99px;font-weight:700}
 #deck{width:100%;max-width:560px;margin:0 auto;display:grid;gap:10px}
@@ -83,6 +83,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 @media (orientation:landscape) and (max-height:560px){#opts{gap:5px}#opts .chip{padding:4px 7px;font-size:14px;white-space:nowrap}}
 </style>
 <div id="menu">
+  <a class="chip" id="bBackHome" href="../" aria-label="回阿米桌遊社"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500L12 4.500L20 11.500V19.500H14.500V14.500H9.500V19.500H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>桌遊社</span></a>
   <div id="title"><h1>客廳大亂鬥</h1><p>最多 6 人・2 分半・全家大對決</p></div>
   <div id="deck">
     <div id="who"><b id="cn"></b><span id="cs"></span><p class="land"><em>招式</em><span id="cl"></span></p><p><em class="w">專武</em><span id="cq"></span></p><p><em>絕招一</em><span id="cu"></span></p><p><em>絕招二</em><span id="cu2"></span></p><p><em class="s">超必殺</em><span id="cz"></span></p><p><em class="v">個性</em><span id="cp"></span></p></div>
@@ -96,7 +97,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
     <div id="cl5" role="group" aria-label="選衣服"></div>
     <button class="big" id="bPut"></button>
     <button class="big b" id="bItem"></button>
-    <div class="two cc" id="cdr" hidden><input id="code" maxlength="12" placeholder="兌換碼" aria-label="兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="big b" id="bCode">兌換</button></div>
+    <div class="two cc" id="cdr" hidden><input id="code" maxlength="20" placeholder="兌換碼" aria-label="兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="big b" id="bCode">兌換</button></div>
     <p id="cmsg" role="status">到「阿米桌遊社」的商店，用金幣換兌換碼。</p>
     <div class="two" id="bgb"><button class="big b" id="bShop2">去商店</button><button class="big b" id="bBack">返回</button></div>
     <button class="chip" id="bCd">輸入兌換碼</button>
@@ -973,12 +974,13 @@ const Wal=(()=>{const free=!window.Brawl,rd=(k,d)=>{try{return JSON.parse(localS
  // 這支手機自己的那一格；沒有就開一格
  const slot=o=>{const{p,W,dev}=o;let s=W.find(s=>s.p===p.id&&s.d===dev);if(!s){const m=own(o);s={p:p.id,d:dev,n:p.name||'',v:0,t:0,i:0,o:0,b:{},u:{},q:m[0]?m[0].q:{f:'',b:'',c:''},al:[...new Set(m.map(x=>x.p).filter(x=>x!==p.id))].slice(0,8)};W.push(s)}return s},put=(s,W)=>{s.v=(s.v|0)+1;s.t=Date.now();return wr('wal',W)};
  const use=k=>{if(free)return true;const o=st();if(!o.p||!o.dev||!have(k))return false;const s=slot(o);s.u=s.u||{};s.u[k]=(s.u[k]|0)+1;return put(s,o.W)};
+ const add=n=>{store.set('pend',(store.get('pend',0)|0)+n);flush();return store.get('pend',0)|0};
  const coins=()=>free?0:Math.max(0,own(st()).reduce((a,s)=>a+((s.i|0)-(s.o|0)),0));
  // 還沒在桌遊社取名字的人先記著，取了名字再一起給。第一次有帳本時補上見面禮，跟商店一樣
  const PAY={win:30,lose:15,ai:10,cap:100,first:50,gift:100,min:60};
  const flush=()=>{if(free)return 0;const n=store.get('pend',0)|0,o=st();if(!(n>0)||!o.p||!o.p.name)return 0;if(!o.dev){o.dev=Math.random().toString(36).slice(2,8);wr('dev',o.dev)}const g=own(o).length?0:PAY.gift,s=slot(o);s.i=(s.i|0)+n+g;if(put(s,o.W))store.set('pend',0);return g};
  const pay=(win,solo)=>{if(free)return null;const p=st().p,id=p&&p.id||'_',d=new Date().toDateString();let c=rd('cday',{});if(!c||c.d!==d)c={d,ai:{},w:{}};c.ai=c.ai||{};c.w=c.w||{};const first=win&&!c.w[id]?PAY.first:0,n=solo?Math.max(0,Math.min(PAY.ai,PAY.cap-(c.ai[id]||0))):win?PAY.win:PAY.lose;if(solo)c.ai[id]=(c.ai[id]||0)+n;if(first)c.w[id]=1;wr('cday',c);store.set('pend',(store.get('pend',0)|0)+n+first);const gift=flush();return{n,first,gift,full:solo&&!n,wait:store.get('pend',0)|0,sum:coins()}};
- return{free,have,use,coins,flush,pay,PAY,name:()=>{const p=st().p;return p&&p.name||''}}})();
+ return{free,have,use,add,coins,flush,pay,PAY,name:()=>{const p=st().p;return p&&p.name||''}}})();
 Wal.flush();let bring=store.get('it',-1);const bringOk=()=>Number.isInteger(bring)&&ITM[bring]&&Wal.have(ITM[bring].k)>0;
 const itemErr=(f,t)=>{if(!G.hl){Snd.p('wall',.4);pop(f.x,f.y+1.8,f.z,t,'w')}};
 function useBag(f){const k=f.it;if(!(k>=0)||G.phase!=='play'||G.sup)return;if(k===3){itemErr(f,'倒下時會自動用');return}if(!['idle','atk','dash','land','use','hurt'].includes(f.act)){f.itb=.8;return}f.itb=0;f.inv=Math.max(f.inv,.45);if(f.act!=='idle')setAct(f,'idle');
@@ -2436,7 +2438,9 @@ let seeB=0;$('bSee').onclick=async()=>{if(seeB)return;seeB=1;Snd.init();Snd.p('u
 const cineSkip=()=>{if(Cine.on&&G.mode!=='net'&&Cine.t>1)Cine.seek(Cine.D-.12)};addEventListener('pointerdown',cineSkip);addEventListener('keydown',e=>{if(!e.repeat&&/^(Space|Enter|Escape)$/.test(e.code))cineSkip()});
 $('bCd').onclick=()=>{const c=$('cdr');c.hidden=!c.hidden;Snd.p('ui');if(!c.hidden)$('code').focus()};$('bShop2').onclick=()=>location.href='../#shop';
 $('bWear').onclick=()=>{Snd.init();Snd.p('ui');closet(true)};$('bBack').onclick=()=>{closet(false);Snd.p('ui')};$('bPut').onclick=()=>{putOn(menuC,tryO??0);Snd.p('get');drawWear()};
-$('bCode').onclick=()=>{Snd.init();const o=readCode($('code').value);if(!o){Snd.p('wall');$('cmsg').textContent='這組碼不對，再看一次。英文大小寫和「-」不影響。';return}const had=myW.has(o)&&!window.TRY;unlock(o);putOn(menuC,o);tryO=o;$('code').value='';$('code').blur();Snd.p('cheer');Snd.p('get');drawWear(had?'你已經有「'+WEAR[o].n+'」了，直接幫你穿上。':'拿到「'+WEAR[o].n+'」！十二個人都可以穿。')};$('code').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('bCode').click()};
+const GIFTS={'d61199270dbc1bb51c62394a88d36468d564de2eec8ebb4ea5614c4e8c1b9def':10000};
+async function giftCode(t){const s=String(t||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'');if(Wal.free||s.length!==12||!window.crypto||!crypto.subtle)return 0;const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('livingroom-gift/'+s)))].map(b=>b.toString(16).padStart(2,'0')).join(''),n=Object.hasOwn(GIFTS,h)?GIFTS[h]:0;if(!n)return 0;const g=store.get('gifts',[]);if(g.includes(h.slice(0,12)))return -1;store.set('gifts',[...g,h.slice(0,12)]);const w=Wal.add(n);return w?{n,w}:{n,w:0}}
+$('bCode').onclick=async()=>{Snd.init();const gf=await giftCode($('code').value);if(gf){$('code').value='';$('code').blur();if(gf===-1){Snd.p('wall');$('cmsg').textContent='這組禮物碼已經領過了。';return}Snd.p('cheer');Snd.p('get');$('cmsg').textContent=gf.w?'收到 '+gf.n+' 金幣！先到桌遊社取個名字，就會放進你的錢包。':'收到 '+gf.n+' 金幣！'+Wal.name()+'現在有 '+Wal.coins()+' 金幣。';return}const o=readCode($('code').value);if(!o){Snd.p('wall');$('cmsg').textContent='這組碼不對，再看一次。英文大小寫和「-」不影響。';return}const had=myW.has(o)&&!window.TRY;unlock(o);putOn(menuC,o);tryO=o;$('code').value='';$('code').blur();Snd.p('cheer');Snd.p('get');drawWear(had?'你已經有「'+WEAR[o].n+'」了，直接幫你穿上。':'拿到「'+WEAR[o].n+'」！十二個人都可以穿。')};$('code').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('bCode').click()};
 const diffT=()=>{document.querySelectorAll('[data-lv]').forEach(b=>b.textContent=(b.classList.contains('chip')?'難度：':'電腦難度：')+DIFF[G.diff].n);[...$('lvs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===G.diff))};
 // 線上時由房主說了算，其他人按了會請房主改，全部的人一起變
 const setLv=(n,mineToo=1)=>{n=clamp(n|0,0,4);if(mineToo)store.set('lv',n);if(G.mode==='net'&&Net.on&&!G.host){Net.ev(['lv',n]);return}G.diff=n;diffT()};
