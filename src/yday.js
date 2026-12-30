@@ -13,7 +13,7 @@ function ydPay() {
 const ydGo = p => { location.href = 'yesterday/?p=' + encodeURIComponent(p.id); };
 /* 首頁：兩款一個人玩的冒險並排。燈塔的圖是橫的，只取有燈塔的那一段 */
 const advCard = (a, c, pic, n, sub) => `<button class="game g-${a}" style="--c:${c}" data-a="${a}">${pic}<span class="br">${n}<small>${sub}</small></span></button>`;
-const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險</h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學')}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會')}</div>`;
+const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險<small>過關賺金幣</small></h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學')}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會')}</div>`;
 const YDA = {
   yday: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return ydGo(me()); dlg(`${head('誰要去昨日島？')}<div class="seats">${L.map(p => `<button class="st" data-a="ydas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b></button>`).join('')}</div><p class="mut">每個人的進度分開存，金幣也算在自己身上。</p>`); }),
   ydas(v) { const p = S.profs.find(x => x.id === v); if (p) ydGo(p); },
