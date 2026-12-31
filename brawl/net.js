@@ -1,9 +1,11 @@
-/* ===== 客廳大亂鬥的連線（公開網頁版） =====
+/* ===== 客廳大亂鬥和傘下留情的連線（公開網頁版） =====
    遊戲本體只認得一個「房間」物件：connected()、peers()、presence()、onPeers()。這裡用自己的方法做一個。
    1. 用房號在公開的 MQTT 中繼站找到彼此（訊息用房號加密）
    2. 手機之間直接對連（WebRTC），動作不繞路，比較不會延遲
    3. 有人的網路不能對連時，那個人改走中繼站，更新會慢一點但還是能玩 */
 (() => {
+  // 兩款遊戲共用：房間代號和邀請文字由網頁先設好 window.ROOM_CFG，沒設就是大亂鬥
+  const C = Object.assign({ id: 'amibrawl', title: '客廳大亂鬥', text: '來打客廳大亂鬥！', mqtt: 'mqtt.min.js' }, window.ROOM_CFG);
   const BROKERS = window.TEST_BROKERS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
   const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
   const rid = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
@@ -12,9 +14,9 @@
   const codeOf = s => String(s || '').normalize('NFKC').replace(/\D/g, '').slice(0, 5);
 
   async function openRoom(code) {
-    if (!window.mqtt) await script('mqtt.min.js');
-    const key = await crypto.subtle.importKey('raw', await sha('amibrawl/key/' + code), 'AES-GCM', false, ['encrypt', 'decrypt']);
-    const topic = 'amibrawl/' + [...new Uint8Array(await sha('amibrawl/room/' + code))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+    if (!window.mqtt) await script(C.mqtt);
+    const key = await crypto.subtle.importKey('raw', await sha(C.id + '/key/' + code), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    const topic = C.id + '/' + [...new Uint8Array(await sha(C.id + '/room/' + code))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
     const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), d = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, E.encode(JSON.stringify(o)))), r = new Uint8Array(12 + d.length); r.set(iv); r.set(d, 12); return r; };
     const open = async b => JSON.parse(D.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))));
     const me = rid(10), P = new Map(), seen = new Set(), subs = [];
@@ -86,7 +88,7 @@
       $('room').value = fromUrl || String(10000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000);
       $('bInv').onclick = async () => {
         const u = inv(); if (codeOf($('room').value).length < 5) { $('netmsg').textContent = '房號要 5 個數字。'; return; }
-        try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: '客廳大亂鬥', text: '來打客廳大亂鬥！房號 ' + codeOf($('room').value), url: u }); else { await navigator.clipboard.writeText(u); $('netmsg').textContent = '邀請連結複製好了，貼給朋友就行。'; } }
+        try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: C.title, text: C.text + '房號 ' + codeOf($('room').value), url: u }); else { await navigator.clipboard.writeText(u); $('netmsg').textContent = '邀請連結複製好了，貼給朋友就行。'; } }
         catch (e) { if (e && e.name === 'AbortError') return; $('netmsg').textContent = u; }
       };
       if (fromUrl) $('pNet').hidden = false;   // 從邀請連結進來：直接打開連線畫面
