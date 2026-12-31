@@ -34,7 +34,7 @@
 | `idiom/minis.js`、`quiz.js`、`sound.js`、`lib.js`、`main.js` | 十八段動手玩、四選一測驗、合成音效、畫圖工具、大廳和放映 |
 | `src/idiom.js` | 橙魚島戲院的首頁入口，把看完的片和測驗換成金幣 |
 | `brawl/` | 客廳大亂鬥，獨立的最多六人的 3D 對戰網頁：https://hhpatrickchen.github.io/ami-boardgames/brawl/ 。`index.html` 和 `real/` 由 `tools/brawl.py` 從 Claude 裡的主版轉出來，**不要直接改** |
-| `src/brawl.js` | 客廳大亂鬥的首頁入口 |
+| `src/brawl.js` | 客廳大亂鬥與獨立網站「[大亂鬥塔羅](https://hhpatrickchen.github.io/livingroom-tarot/)」（封面圖 `tarot-banner.webp`）的首頁入口 |
 | `brawl/net.js` | 大亂鬥公開版的連線：用房號在中繼站找到彼此，再讓手機直接對連（WebRTC）；不能對連的人自動改走中繼站 |
 | `src/shelf.js` | 首頁的收納：常玩的四個放外面，其他收進棋盒、牌盒、全家鬧 |
 | `src/duelui.js` | 一對一的畫面和即時對打。冰球的瓶蓋在誰那半邊就由誰的手機算，守便當各自計時，所以網路慢也不吃虧 |
