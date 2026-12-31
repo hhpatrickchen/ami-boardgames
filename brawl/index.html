@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 #opts .chip{padding:4px 12px;font-size:15px}#opts .wb{background:var(--must);color:var(--ink)}
 #cdr[hidden]{display:none}#bCd{justify-self:center;opacity:.85}#bgb.one,#itb.one{display:grid;grid-template-columns:1fr}
 #closet{width:100%;max-width:560px;margin:0 auto;display:grid;gap:9px}#cw{background:var(--cream);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.3)}#cw b{font-size:20px;font-weight:900}#cw span{margin-left:8px;color:#8a705a;font-size:15px}
-#cl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#cl5 button{position:relative;border:3px solid transparent;border-radius:13px;padding:0;background:var(--teal);aspect-ratio:.86;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.3)}#cl5 img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}#cl5 button[aria-pressed=true]{border-color:var(--must);background:var(--leather)}#cl5 .lk img{filter:brightness(.62)}#cl5 .lk::after{content:"";position:absolute;right:5px;bottom:5px;width:22px;height:22px;background:var(--cream);clip-path:path("M5 9V7a6 6 0 0 1 12 0v2h2v12H3V9ZM8 9h6V7a3 3 0 0 0-6 0Z")}#cl5 .wr::after{content:"✓";position:absolute;right:4px;bottom:4px;width:24px;height:24px;line-height:24px;border-radius:50%;background:var(--must);font-weight:900;font-size:15px}
+#cl5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#cl5 button{position:relative;border:3px solid transparent;border-radius:13px;padding:0;background:var(--teal);aspect-ratio:.86;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.3)}#cl5 img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}#cl5 button[aria-pressed=true]{border-color:var(--must);background:var(--leather)}#cl5 .lk img{filter:brightness(.62)}#cl5 .lk::after{content:"";position:absolute;right:5px;bottom:5px;width:22px;height:22px;background:var(--cream);clip-path:path("M5 9V7a6 6 0 0 1 12 0v2h2v12H3V9ZM8 9h6V7a3 3 0 0 0-6 0Z")}#cl5 .wr::after{content:"✓";position:absolute;right:4px;bottom:4px;width:24px;height:24px;line-height:24px;border-radius:50%;background:var(--must);font-weight:900;font-size:15px}
 #closet .cc{grid-template-columns:1fr auto}#code{width:100%;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:4px 14px;background:#fff;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;user-select:text;-webkit-user-select:text}#code::placeholder{letter-spacing:0;text-transform:none}#closet .big{min-height:50px}#cmsg{margin:0;text-align:center;font-size:14.5px;font-weight:700;color:var(--cream);background:rgba(95,70,52,.82);border-radius:12px;padding:5px 10px}#bPut:disabled{background:#8b8f8b;box-shadow:0 5px 0 #676b67}
 #aI{left:20px;bottom:206px;width:68px;height:68px;background:#e9e2ff}#aI[hidden]{display:none}#aI svg{width:46px;height:46px;pointer-events:none}#aI b{position:absolute;right:-6px;top:-8px;min-width:26px;height:26px;line-height:26px;border-radius:99px;background:#5a4534;color:#fffaeb;font-size:16px;text-align:center;padding:0 5px}#aI b.au{font-size:12px}#aI.on2{animation:rdy .4s infinite alternate}@media (orientation:landscape) and (max-height:560px){#aI{left:18px;bottom:190px;width:60px;height:60px}#aI svg{width:40px;height:40px}}
 #pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 8px;background:#fff3cf;border-radius:18px;padding:7px 14px;font-size:20px;font-weight:900}#pay[hidden]{display:none}#pay i{width:22px;height:22px;border-radius:50%;background:#ffc93a;box-shadow:inset 0 0 0 3px #e0962a}#pay small{font-size:14px;font-weight:700;color:#8a705a}@media (orientation:landscape) and (max-height:560px){#pay{grid-column:1/-1;padding:3px 12px;font-size:17px}}
@@ -824,7 +824,7 @@ function cat(h,c,m,o){part(h,SPH,c,0,.08,0,[.35,.3,.3]);for(const d of[-1,1]){co
 function tail(b,c,t){for(let i=0;i<6;i++)sp(b,i>4?t:c,Math.sin(i*.55)*.1,-.22+i*.085,-.26-Math.sin(i*.5)*.17,.065-i*.002,.022)}
 // ===== 衣服：只換身體，頭髮和臉不變；不影響能力 =====
 // 衣服的花樣畫在一張圖上，再包住身體。畫布 1024×512，正面中心在 (256, 288)，1 公尺約 600 點
-const WEAR=[{n:'原本的衣服',d:'平常的樣子'},{n:'夜行忍者',d:'雙短刀＋長圍巾'},{n:'除妖劍客',d:'白袍＋符咒＋桃木劍'},{n:'客廳隊籃球衣',d:'每個人背號不同'},{n:'國小運動服',d:'胸前星星＋書包'}];
+const WEAR=[{n:'原本的衣服',d:'平常的樣子'},{n:'夜行忍者',d:'雙短刀＋長圍巾'},{n:'除妖劍客',d:'白袍＋符咒＋桃木劍'},{n:'客廳隊籃球衣',d:'每個人背號不同'},{n:'國小運動服',d:'胸前星星＋書包'},{n:'新年雪人裝',d:'跨年限定，胖嘟嘟'}];
 const NW=WEAR.length,SKC=c=>[SK,SK2,SK,SK3,SK,SK2,SK,SK2,SK3,SK][c],WF='"Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif';
 // 身體尺寸要包得住原本的體型
 const BW=c=>c>9?[.262-(c-10)*.018,.32,.235]:[[.275,.275,.275,.262,.268,.3,.275,.32,.275,.29][c],.275,[.22,.22,.22,.22,.22,.25,.22,.27,.22,.24][c]];
@@ -838,10 +838,14 @@ const wearT={};function wearTex(o,c){const k=o===3?'3_'+c:o;if(wearT[k])return w
    const n=String(21+c);g.lineWidth=16;g.strokeStyle='#0c5f5e';g.fillStyle='#fff4d6';g.font='900 52px '+WF;g.lineWidth=12;for(const x of[256,768]){g.strokeText('客廳隊',x,188);g.fillText('客廳隊',x,188)}g.font='900 124px '+WF;g.lineWidth=20;for(const x of[256,768]){g.strokeText(n,x,274);g.fillText(n,x,274)}}
   if(o===4){g.fillStyle='#fffefa';g.fillRect(0,0,W,H);g.fillStyle='#1e2b52';g.fillRect(0,252,W,H);g.fillStyle='#d8322f';g.fillRect(0,194,W,60);
    g.strokeStyle='#1e2b52';g.lineWidth=11;g.beginPath();g.moveTo(196,84);g.lineTo(256,168);g.lineTo(316,84);g.stroke();
-   g.fillStyle='#fffefa';g.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,r=i%2?12:27;g.lineTo(300+Math.cos(q)*r,226+Math.sin(q)*r)}g.closePath();g.fill()}});
+   g.fillStyle='#fffefa';g.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,r=i%2?12:27;g.lineTo(300+Math.cos(q)*r,226+Math.sin(q)*r)}g.closePath();g.fill()}
+  if(o===5){const gr=g.createLinearGradient(0,60,0,420);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#f7fcff');gr.addColorStop(1,'#cfe8f8');g.fillStyle=gr;g.fillRect(0,0,W,H);
+   const fl=(x,y,r,c,w)=>{g.strokeStyle=c;for(let i=0;i<6;i++){const q=i*Math.PI/3,X=Math.cos(q),Y=Math.sin(q);L(w,[x,y],[x+X*r,y+Y*r]);for(const d of[-1,1]){const a=q+d*.75;L(w*.8,[x+X*r*.55,y+Y*r*.55],[x+X*r*.55+Math.cos(a)*r*.36,y+Y*r*.55+Math.sin(a)*r*.36])}}};
+   for(const[x,y,r]of[[60,170,24],[118,300,30],[396,296,30],[450,176,24],[560,300,28],[620,170,20],[930,180,20],[980,310,28]])fl(x,y,r,'#a9d6f0',5);
+   g.fillStyle='#e23b3b';g.font='900 104px '+WF;g.lineWidth=16;g.strokeStyle='#ffd23f';g.strokeText('2027',768,236);g.fillText('2027',768,236);fl(768,330,34,'#6fb9e6',7)}});
  t.wrapS=T.RepeatWrapping;return wearT[k]=TM({map:t,gradientMap:grad})}
 function dress(b,hd,o,c){const cat=c>9,[w,h,z]=BW(c),y=cat?-.1:-.05,sk=cat?0:SKC(c),k=z/.22,bz=-z;
- part(b,SPH,wearTex(o,c),0,y,0,[w,h,z]);if(sk)sp(b,sk,0,.2,0,[.1,.09,.09],0);
+ if(o===5)part(b,SPH,wearTex(o,c),0,y-.045,0,[w*1.14,h*.98,z*1.16]);else part(b,SPH,wearTex(o,c),0,y,0,[w,h,z]);if(sk)sp(b,sk,0,.2,0,[.1,.09,.09],0);
  const pants=(col,l=.16)=>{if(!cat)part(b,SPH,col,0,-.24,0,[w*.93,l,z*.95])};
  const ring=(r,t,col,Y,rx=1.45)=>{const m=part(b,new T.TorusGeometry(r,t,7,20),col,0,Y,0,null,.014);m.rotation.x=rx;return m},ny=cat?.17:.17;
  if(o===1){pants(0x2b2438);const m=ring(.17,.055,0xe0a72e,ny);m.scale.z=1.1;
@@ -853,13 +857,21 @@ function dress(b,hd,o,c){const cat=c>9,[w,h,z]=BW(c),y=cat?-.1:-.05,sk=cat?0:SKC
   const X=(ge,col,l,s)=>{const a=-.62,m=part(b,ge,col,Math.sin(-a)*l,.02+Math.cos(a)*l,bz-.05,s||null,.012);m.rotation.z=a;return m};X(rbox(.075,.56,.03,.02),0xb5713a,-.1);X(rbox(.17,.035,.05,.015),0x7b3a22,.2);X(new T.CylinderGeometry(.026,.026,.17,8),0xe8c25a,.3);
   return{hc:0,fc:0x7b3a22}}
  if(o===3){pants(0x18a5a0,.17);for(const d of[-1,1])if(!cat)part(b,rbox(.03,.14,.1,.01),0xff8a3c,d*w*.9,-.25,0,null,0);ring(.15,.018,0xff8a3c,ny+.01);return{hc:0,fc:0xfff4d6}}
+ if(o===5){const RD=0xe23b3b,GD=0xffd23f,BL=0x3f8fd6,fz=z*1.16;
+  ring(.165,.052,RD,ny-.005).scale.z=1.1;
+  {const q=new T.Group();q.position.set(.115,ny-.03,fz*.72);q.rotation.set(-.32,.25,.2);b.add(q);const P=(ge,col,yy,zz=0,sc=null)=>{const m=part(q,ge,col,0,yy,zz,sc,0);q.updateMatrix();m.updateMatrix();q.remove(m);m.applyMatrix4(q.matrix);b.add(m)};P(rbox(.1,.27,.04,.018),RD,-.12);P(rbox(.104,.03,.046,.01),GD,-.17);P(rbox(.104,.03,.046,.01),GD,-.225);P(SPH,RD,.0,.01,[.06,.05,.045]);b.remove(q)}
+  for(const[yy,col]of[[-.09,GD],[-.2,BL]])part(b,SPH,col,-.035,yy,Math.sqrt(Math.max(.01,1-((yy-y+.045)/(h*.98))**2))*fz-.004,[.034,.034,.018],0);
+  const tx=c===0?.2:cat?0:-.08,ty=c===0?.335:cat?.355:c===2?.445:.41,tz=c===0?.13:.03,a=c===0?-.5:cat?0:.18,sc=c===0?.66:cat?.76:.84,ht=(ge,col,yy,ss,xx=0,zz=0)=>{const m=part(hd,ge,col,tx+xx*sc-Math.sin(a)*yy*sc,ty+Math.cos(a)*yy*sc,tz+zz*sc,ss?ss.map(v=>v*sc):[sc,sc,sc],0);m.rotation.z=a;return m};
+  ht(new T.CylinderGeometry(.225,.225,.032,26),BL,0);ht(new T.CylinderGeometry(.155,.14,.2,24),BL,.105);ht(new T.CylinderGeometry(.149,.146,.056,24),RD,.05);ht(SPH,0xffffff,.207,[.15,.04,.15]);{const st=new T.Shape();for(let i=0;i<10;i++){const q=i*Math.PI/5+Math.PI/2,r=i%2?.03:.066;st[i?'lineTo':'moveTo'](Math.cos(q)*r,Math.sin(q)*r)}ht(new T.ExtrudeGeometry(st,{depth:.022,bevelEnabled:false}),GD,.075,null,0,.146)}
+  for(const[xx,zz]of[[.12,.1],[-.13,.08],[.02,-.13]])ht(SPH,0xffffff,.02,[.05,.02,.045],xx,zz);
+  return{hc:cat?0:RD,fc:BL}}
  pants(0x23262f,.135);ring(.14,.022,0x1e2b52,ny+.01);
  part(b,rbox(.36,.36,.17,.06),0xd8322f,0,-.02,bz-.08,null,.022);part(b,rbox(.37,.15,.185,.05),0x1e2b52,0,.1,bz-.085,null,.018);part(b,rbox(.24,.13,.05,.03),0xb52623,0,-.11,bz-.17,null,.014);part(b,rbox(.05,.06,.03,.01),0xfffdf4,0,.03,bz-.18,null,.01);
  for(const d of[-1,1]){const q=part(b,new T.TorusGeometry(.14*k,.022,6,14,Math.PI),0x1e2b52,d*.15,.03,0,null,.01);q.rotation.set(0,Math.PI/2,0);q.scale.set(1.45,1.35,1)}
  return{hc:0,fc:0x3a3d47}}
 function makeDoll(c,o=0){const g=new T.Group(),b=new T.Group(),hd=new T.Group();g.add(b);b.position.y=.5;b.add(hd);hd.position.y=c>9?.36:.385;hd.scale.setScalar(1.12);let{hc,fc}=DOLL[c](o?new T.Group():b,hd);if(o){const w=dress(b,hd,o,c);hc=w.hc||hc;fc=c>9?fc:w.fc;if(c>9)c===10?tail(b,0xf08c34,0xffffff):tail(b,0xe98a3a,0x3a3230)}const hs=c>9?.115:.105;
  const hands=[-1,1].map(d=>part(b,SPH,hc,d*.45,0,.08,hs)),feet=[-1,1].map(d=>part(g,SPH,fc,d*.15,.08,.03,[.115,.08,.16],.03));
- for(const h of hands)h.userData.live=1;bake(b,'b'+c+(o?'_'+o:''));bake(hd,'h'+c);
+ for(const h of hands)h.userData.live=1;bake(b,'b'+c+(o?'_'+o:''));bake(hd,'h'+c+(o===5?'_5':''));
  const hold=new T.Group();hands[1].add(hold);hold.scale.setScalar(1/hs);return{g,b,hd,hands,feet,hold,held:'',ph:rnd(9)}}
 
 // ===== 絕招道具（跟著角色狀態出現，連線時每支手機都看得到）=====
@@ -1060,13 +1072,13 @@ const Wal=(()=>{const free=!window.Brawl,rd=(k,d)=>{try{return JSON.parse(localS
  // 這支手機自己的那一格；沒有就開一格
  const slot=o=>{const{p,W,dev}=o;let s=W.find(s=>s.p===p.id&&s.d===dev);if(!s){const m=own(o);s={p:p.id,d:dev,n:p.name||'',v:0,t:0,i:0,o:0,b:{},u:{},q:m[0]?m[0].q:{f:'',b:'',c:''},al:[...new Set(m.map(x=>x.p).filter(x=>x!==p.id))].slice(0,8)};W.push(s)}return s},put=(s,W)=>{s.v=(s.v|0)+1;s.t=Date.now();return wr('wal',W)};
  const use=k=>{if(free)return true;const o=st();if(!o.p||!o.dev||!have(k))return false;const s=slot(o);s.u=s.u||{};s.u[k]=(s.u[k]|0)+1;return put(s,o.W)};
- const add=n=>{store.set('pend',(store.get('pend',0)|0)+n);flush();return store.get('pend',0)|0};
+ const give=k=>{const a=store.get('pw',[]);store.set('pw',[...new Set([...(Array.isArray(a)?a:[]),k])])},id=()=>{const p=st().p;return p&&p.id?':'+p.id:''};const add=n=>{store.set('pend',(store.get('pend',0)|0)+n);flush();return store.get('pend',0)|0};
  const coins=()=>free?0:Math.max(0,own(st()).reduce((a,s)=>a+((s.i|0)-(s.o|0)),0));
  // 還沒在桌遊社取名字的人先記著，取了名字再一起給。第一次有帳本時補上見面禮，跟商店一樣
  const PAY={win:30,lose:15,ai:10,cap:100,first:50,gift:100,min:60};
- const flush=()=>{if(free)return 0;const n=store.get('pend',0)|0,o=st();if(!(n>0)||!o.p||!o.p.name)return 0;if(!o.dev){o.dev=Math.random().toString(36).slice(2,8);wr('dev',o.dev)}const g=own(o).length?0:PAY.gift,s=slot(o);s.i=(s.i|0)+n+g;if(put(s,o.W))store.set('pend',0);return g};
+ const flush=()=>{if(free)return 0;const n=store.get('pend',0)|0,o=st();if(!(n>0)||!o.p||!o.p.name)return 0;if(!o.dev){o.dev=Math.random().toString(36).slice(2,8);wr('dev',o.dev)}const g=own(o).length?0:PAY.gift,s=slot(o);s.i=(s.i|0)+n+g;const pw=store.get('pw',[]);s.b=s.b||{};for(const k of Array.isArray(pw)?pw:[])s.b[k]=1;if(put(s,o.W)){store.set('pend',0);store.set('pw',[])}return g};
  const pay=(win,solo)=>{if(free)return null;const p=st().p,id=p&&p.id||'_',d=new Date().toDateString();let c=rd('cday',{});if(!c||c.d!==d)c={d,ai:{},w:{}};c.ai=c.ai||{};c.w=c.w||{};const first=win&&!c.w[id]?PAY.first:0,n=solo?Math.max(0,Math.min(PAY.ai,PAY.cap-(c.ai[id]||0))):win?PAY.win:PAY.lose;if(solo)c.ai[id]=(c.ai[id]||0)+n;if(first)c.w[id]=1;wr('cday',c);store.set('pend',(store.get('pend',0)|0)+n+first);const gift=flush();return{n,first,gift,full:solo&&!n,wait:store.get('pend',0)|0,sum:coins()}};
- return{free,have,use,add,coins,flush,pay,PAY,name:()=>{const p=st().p;return p&&p.name||''}}})();
+ return{free,have,use,give,id,add,coins,flush,pay,PAY,name:()=>{const p=st().p;return p&&p.name||''}}})();
 Wal.flush();let bring=store.get('it',-1);const bringOk=()=>Number.isInteger(bring)&&ITM[bring]&&Wal.have(ITM[bring].k)>0;
 const itemErr=(f,t)=>{if(!G.hl){Snd.p('wall',.4);pop(f.x,f.y+1.8,f.z,t,'w')}};
 function useBag(f){const k=f.it;if(!(k>=0)||G.phase!=='play'||G.sup)return;if(k===3){itemErr(f,'倒下時會自動用');return}if(!['idle','atk','dash','land','use','hurt'].includes(f.act)){f.itb=.8;return}f.itb=0;f.inv=Math.max(f.inv,.45);if(f.act!=='idle')setAct(f,'idle');
@@ -2712,7 +2724,7 @@ CH.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria
 $('bSolo').onclick=()=>{Snd.init();startLocal([{src:'solo',c:menuC,name:CH[menuC].n}])};
 // 衣櫃
 function drawWear(m){const c=menuC,o=tryO??wearOf(c),has=myW.has(o);snapIcons(WEAR.map((_,k)=>[c,k]));$('cwn').textContent=WEAR[o].n;$('cwd').textContent=WEAR[o].d;const b=$('cl5');b.textContent='';WEAR.forEach((w,k)=>{const e=document.createElement('button');e.className=(myW.has(k)?'':'lk')+(wearOf(c)===k?' wr':'');e.setAttribute('aria-label',w.n+(myW.has(k)?'':'，還沒有'));e.setAttribute('aria-pressed',k===o);e.append(img(c,k));e.onclick=()=>{tryO=k;Snd.init();Snd.p('ui');drawWear(cTip())};b.append(e)});
- $('bPut').disabled=!has||wearOf(c)===o;$('bPut').textContent=!has?'試穿中，還沒有這件':wearOf(c)===o?CH[c].n+'正穿著這件':'讓'+CH[c].n+'穿這件';if(m)$('cmsg').textContent=m}
+ $('bPut').disabled=!has||wearOf(c)===o;$('bPut').textContent=!has?o===5?'試穿中，要用兌換碼拿':'試穿中，還沒有這件':wearOf(c)===o?CH[c].n+'正穿著這件':'讓'+CH[c].n+'穿這件';if(m)$('cmsg').textContent=m}
 const cTip=()=>window.TRY?'試玩版：全部都能穿，兌換碼也可以試。':Wal.free?'到「阿米桌遊社」的商店買，再用兌換碼搬過來。':'你有 '+Wal.coins()+' 金幣。商店買的會自動放進來。';
 const closet=v=>{$('closet').hidden=!v;$('deck').hidden=v;tryO=null;$('cdr').hidden=true;$('bShop2').hidden=Wal.free;$('bgb').className=Wal.free?'one':'two';if(v){bagSync();itT();drawWear(cTip())}};
 let seeB=0;$('bSee').onclick=async()=>{if(seeB)return;seeB=1;Snd.init();Snd.p('ui');const c=menuC,b=$('bSee');b.textContent='準備中…';try{Cine.evict([c]);await Cine.prep(c);if(G.phase==='menu')Cine.play(c,CH[c].n,{foes:LIVE.filter(q=>q!==c).sort(()=>rnd()-.5).slice(0,3).map(q=>[q,wearOf(q)])})}catch{b.textContent='載入失敗，再按一次';setTimeout(()=>b.textContent='看超必殺',1800);seeB=0;return}b.textContent='看超必殺';seeB=0};
@@ -2720,9 +2732,14 @@ let seeB=0;$('bSee').onclick=async()=>{if(seeB)return;seeB=1;Snd.init();Snd.p('u
 const cineSkip=()=>{if(Cine.on&&G.mode!=='net'&&Cine.t>1)Cine.seek(Cine.D-.12)};addEventListener('pointerdown',cineSkip);addEventListener('keydown',e=>{if(!e.repeat&&/^(Space|Enter|Escape)$/.test(e.code))cineSkip()});
 $('bCd').onclick=()=>{const c=$('cdr');c.hidden=!c.hidden;Snd.p('ui');if(!c.hidden)$('code').focus()};$('bShop2').onclick=()=>location.href='../#shop';
 $('bWear').onclick=()=>{Snd.init();Snd.p('ui');closet(true)};$('bBack').onclick=()=>{closet(false);Snd.p('ui')};$('bPut').onclick=()=>{putOn(menuC,tryO??0);Snd.p('get');drawWear()};
-const GIFTS={'d61199270dbc1bb51c62394a88d36468d564de2eec8ebb4ea5614c4e8c1b9def':10000};
-async function giftCode(t){const s=String(t||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'');if(Wal.free||s.length!==12||!window.crypto||!crypto.subtle)return 0;const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('livingroom-gift/'+s)))].map(b=>b.toString(16).padStart(2,'0')).join(''),n=Object.hasOwn(GIFTS,h)?GIFTS[h]:0;if(!n)return 0;const g=store.get('gifts',[]);if(g.includes(h.slice(0,12)))return -1;store.set('gifts',[...g,h.slice(0,12)]);const w=Wal.add(n);return w?{n,w}:{n,w:0}}
-$('bCode').onclick=async()=>{Snd.init();const gf=await giftCode($('code').value);if(gf){$('code').value='';$('code').blur();if(gf===-1){Snd.p('wall');$('cmsg').textContent='這組禮物碼已經領過了。';return}Snd.p('cheer');Snd.p('get');$('cmsg').textContent=gf.w?'收到 '+gf.n+' 金幣！先到桌遊社取個名字，就會放進你的錢包。':'收到 '+gf.n+' 金幣！'+Wal.name()+'現在有 '+Wal.coins()+' 金幣。';return}const o=readCode($('code').value);if(!o){Snd.p('wall');$('cmsg').textContent='這組碼不對，再看一次。英文大小寫和「-」不影響。';return}const had=myW.has(o)&&!window.TRY;unlock(o);putOn(menuC,o);tryO=o;$('code').value='';$('code').blur();Snd.p('cheer');Snd.p('get');drawWear(had?'你已經有「'+WEAR[o].n+'」了，直接幫你穿上。':'拿到「'+WEAR[o].n+'」！十二個人都可以穿。')};$('code').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('bCode').click()};
+const GIFTS={'d61199270dbc1bb51c62394a88d36468d564de2eec8ebb4ea5614c4e8c1b9def':10000,'946a14c0c0d6286203ed48f598bac876f36a6ae6afbc8fed7a6eacb54edf3150':{n:1000,o:5}};
+async function giftCode(t){const s=String(t||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'');if(s.length<6||s.length>12||!window.crypto||!crypto.subtle)return 0;const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('livingroom-gift/'+s)))].map(b=>b.toString(16).padStart(2,'0')).join(''),e=Object.hasOwn(GIFTS,h)?GIFTS[h]:0;if(!e)return 0;const n=e.n||e,o=e.o||0;
+ // 這裡沒有錢包（不是在桌遊社）：只給衣服
+ if(Wal.free){if(!o)return 0;unlock(o);return{n:0,o,free:1}}
+ // 有衣服的禮物跟著人走：同一個人在別台領過，衣服會自己過來，金幣不重複給
+ const k=h.slice(0,12)+(o?Wal.id():''),g=store.get('gifts',[]);if(g.includes(k)||o&&Wal.have('w'+o)>0){if(o)unlock(o);return o?{again:1,o}:-1}
+ store.set('gifts',[...g,k]);if(o){unlock(o);Wal.give('w'+o)}const w=Wal.add(n);return{n,o,w}}
+$('bCode').onclick=async()=>{Snd.init();const gf=await giftCode($('code').value);if(gf){$('code').value='';$('code').blur();if(gf===-1){Snd.p('wall');$('cmsg').textContent='這組禮物碼已經領過了。';return}if(gf.o){tryO=gf.o;const W_='「'+WEAR[gf.o].n+'」';if(!gf.again)putOn(menuC,gf.o);Snd.p(gf.again?'ui':'cheer');if(!gf.again)Snd.p('get');drawWear(gf.again?'這組已經領過了，'+W_+'在你的包包裡。':gf.free?'拿到'+W_+'！金幣要到「阿米桌遊社」裡的大亂鬥兌換。':gf.w?'拿到'+W_+'和 '+gf.n+' 金幣！先到桌遊社取個名字，金幣就會放進錢包。':'新年快樂！拿到'+W_+'和 '+gf.n+' 金幣，'+Wal.name()+'現在有 '+Wal.coins()+' 金幣。');return}Snd.p('cheer');Snd.p('get');$('cmsg').textContent=gf.w?'收到 '+gf.n+' 金幣！先到桌遊社取個名字，就會放進你的錢包。':'收到 '+gf.n+' 金幣！'+Wal.name()+'現在有 '+Wal.coins()+' 金幣。';return}const o=readCode($('code').value);if(!o){Snd.p('wall');$('cmsg').textContent='這組碼不對，再看一次。英文大小寫和「-」不影響。';return}const had=myW.has(o)&&!window.TRY;unlock(o);putOn(menuC,o);tryO=o;$('code').value='';$('code').blur();Snd.p('cheer');Snd.p('get');drawWear(had?'你已經有「'+WEAR[o].n+'」了，直接幫你穿上。':'拿到「'+WEAR[o].n+'」！每個人都可以穿。')};$('code').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('bCode').click()};
 const diffT=()=>{document.querySelectorAll('[data-lv]').forEach(b=>b.textContent=(b.classList.contains('chip')?'難度：':'電腦難度：')+DIFF[G.diff].n);[...$('lvs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===G.diff))};
 // 線上時由房主說了算，其他人按了會請房主改，全部的人一起變
 const setLv=(n,mineToo=1)=>{n=clamp(n|0,0,4);if(mineToo)store.set('lv',n);if(G.mode==='net'&&Net.on&&!G.host){Net.ev(['lv',n]);return}G.diff=n;diffT()};

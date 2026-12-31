@@ -18,7 +18,8 @@ const DUIT = { tk: 'ball', er: 'melon', hk: 'pad', pz: 'shoe' }, PAY = { win: 30
 const Shop = (() => {
   const dev = (() => { let d = disk0('dev'); if (!d) { d = Math.random().toString(36).slice(2, 8); try { localStorage.setItem('wkg.dev', JSON.stringify(d)); } catch { } } return d; })();
   function disk0(k) { try { return JSON.parse(localStorage.getItem('wkg.' + k)); } catch { return null; } }
-  const int = (x, m = 1e7) => Math.max(0, Math.min(m, x | 0)), word = (x, n) => String(x ?? '').replace(/[^\w]/g, '').slice(0, n), cnt = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => GOODS[k]).map(([k, v]) => [k, int(v, 1e5)]));
+  // w5＝大亂鬥的「新年雪人裝」：只能用兌換碼拿，店裡不賣，但帳本要留著
+  const int = (x, m = 1e7) => Math.max(0, Math.min(m, x | 0)), word = (x, n) => String(x ?? '').replace(/[^\w]/g, '').slice(0, n), cnt = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => GOODS[k] || k === 'w5').map(([k, v]) => [k, int(v, 1e5)]));
   const okQ = q => Object.fromEntries(['f', 'b', 'c'].map(k => [k, GOODS[q?.[k]]?.k === k ? q[k] : '']));
   function okSlot(s) { const p = word(s?.p, 20), d = word(s?.d, 10); return p && d ? { p, d, n: String(s.n ?? '').replace(/[<>&"'`]/g, '').slice(0, 10), v: int(s.v, 1e9), t: +s.t > 0 && +s.t < Date.now() + 864e5 ? Math.floor(+s.t) : 0, i: int(s.i), o: int(s.o), b: cnt(s.b), u: cnt(s.u), q: okQ(s.q), al: (Array.isArray(s.al) ? s.al : []).slice(0, 8).map(x => word(x, 20)).filter(Boolean) } : null; }
   let W = {}; const load = () => { const o = disk0('wal'); if (Array.isArray(o)) { W = {}; for (const x of o) { const s = okSlot(x); if (s) W[s.p + '.' + s.d] = s; } } }; load();
