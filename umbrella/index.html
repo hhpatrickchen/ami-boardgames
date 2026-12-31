@@ -25,7 +25,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 <canvas id="gl" aria-label="遊戲畫面"></canvas>
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:16px 14px 14px}#menu>*{pointer-events:auto}
-#title{text-align:center;pointer-events:none}
+#title{text-align:center;pointer-events:none}#no3d{margin:auto;max-width:420px;background:var(--mist);border-radius:20px;padding:18px 20px;font-weight:700;text-align:center}
 /* 標題就是一把撐開的傘 */
 #title h1{position:relative;display:inline-block;margin:0;padding:.42em .7em .34em;font-weight:900;font-size:clamp(38px,12.5vw,76px);line-height:1;letter-spacing:.08em;text-indent:.08em;color:#fffaf0;background:conic-gradient(from -90deg at 50% 100%,#e8503c 0 22.5deg,var(--red) 0 45deg,#e8503c 0 67.500deg,var(--red) 0 90deg,#e8503c 0 112.500deg,var(--red) 0 135deg,#e8503c 0 157.500deg,var(--red) 0);border-radius:50% 50% 0 0/82% 82% 0 0;text-shadow:0 .05em 0 #9c2c1f}
 #title h1::after{content:"";position:absolute;left:0;right:0;bottom:-.155em;height:.16em;background:radial-gradient(ellipse 50% 100% at 50% 0,var(--red) 97%,#0000) 0 0/12.500% 100%}
@@ -114,7 +114,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 <script>window.ROOM_CFG={id:'amiumbrella',title:'傘下留情',text:'帶傘來單挑！',mqtt:'../brawl/mqtt.min.js'}</script>
 <script src="../brawl/net.js?v=2"></script>
 <script>
-"use strict";if(!window.THREE)document.getElementById('cn').textContent='3D 引擎沒有載入，請檢查網路後重新整理';else{
+"use strict";const NO3D=(()=>{if(!window.THREE)return'3D 引擎沒有載入，請檢查網路後重新整理。';const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return'這個瀏覽器不能顯示 3D，換一支手機，或用 Safari、Chrome 打開看看。';const l=g.getExtension('WEBGL_lose_context');l&&l.loseContext();return''})();
+if(NO3D){document.getElementById('deck').hidden=true;const d=document.createElement('p');d.id='no3d';d.setAttribute('role','alert');d.textContent=NO3D;document.getElementById('menu').append(d)}else{
 const $=id=>document.getElementById(id), T=THREE;
 const TAU=Math.PI*2, rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
