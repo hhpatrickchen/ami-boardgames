@@ -1,0 +1,72 @@
+/* 字：成語和按鈕用標準字形的思源黑體，內文用芫荽（教育部標準字形），滑油字只放在招牌和音效 */
+:root{--hv:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light;--org:#ff9a2e;--teal:#0c4248;--deep:#08323a;--cream:#fff4dc;--gold:#ffd35c;--red:#e5453a;--ink:#2a1408;--ti:"WDXL Lubrifont TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--teal);color:var(--cream);font:17px/1.55 Iansui,Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:46px}button:focus-visible{outline:4px solid #fff;outline-offset:2px}h1,h2,p{margin:0}
+svg text{text-anchor:middle;font-family:Huninn,sans-serif}svg .big,.ti{font-family:var(--ti)}svg{display:block;user-select:none;-webkit-user-select:none}
+svg .std{font-family:var(--hv);font-weight:900}
+.go{background:var(--gold);color:#6a3200;border-radius:16px;padding:12px 24px;font:900 22px/1.2 var(--hv);box-shadow:0 5px 0 #c98a1a}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c98a1a}.go.sub{background:#fff;box-shadow:0 5px 0 #c9b48a}.go:disabled{opacity:.45}
+
+/* 大廳 */
+#hero{position:relative;background:var(--org);overflow:hidden}#hero h1{position:absolute;inset:0;opacity:0;pointer-events:none}#hero svg{width:100%;height:auto;max-height:62vh}
+#cta{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:16px 16px 22px;background:var(--red)}#cta p{flex-basis:100%;text-align:center;color:#fff}
+#halls{max-width:1000px;margin:auto;padding:6px 14px 40px}
+.hall{padding-top:26px}.hall h2{font:32px/1.1 var(--ti);color:var(--gold);display:flex;align-items:baseline;gap:12px;margin-bottom:14px}.hall h2 small{font:16px Huninn,sans-serif;color:#b9dcd6}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(min-width:760px){.posters{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ps{position:relative;padding:0;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 6px 0 var(--deep),0 0 0 4px #fff4dc;aspect-ratio:4/5.700;display:flex;flex-direction:column;transition:transform .15s}.ps:active{transform:scale(.96)}.ps>svg{width:100%;flex:1 1 0;min-height:0}
+.ps b{flex:none;font-size:clamp(20px,5.900vw,27px);line-height:1.2;padding:7px 0 8px;color:#fff;background:var(--red);font-weight:900;font-family:var(--hv)}
+.ps i{position:absolute;top:5px;right:5px;width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 3px #fff;transform:rotate(-12deg)}.ps i svg{width:20px;height:20px;flex:none}
+.exam{display:flex;width:100%;align-items:center;gap:12px;text-align:left;margin-top:18px;padding:10px 18px 10px 12px;background:var(--gold);color:#6a3200;border-radius:14px;-webkit-mask:radial-gradient(circle at 0 50%,#0000 9px,#000 10px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 9px,#000 10px) 100%/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 9px,#000 10px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 9px,#000 10px) 100%/51% 100% no-repeat}
+.exam svg{width:64px;height:58px;flex:none}.exam b{display:block;font:900 23px/1.25 var(--hv)}.exam span{flex:1}.exam small{font-size:15px;display:block;line-height:1.35}.exam.fin{background:var(--org);color:#3a1800;margin-top:34px}
+#back{display:block;margin:26px auto 0;background:none;color:#b9dcd6;text-decoration:underline;text-underline-offset:4px}
+
+/* 放映 */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);--bg:#2a1f56;--fg:#fff;--box:#fff;--bt:#3a2a6a;--ac:#ffd75e;user-select:none;-webkit-user-select:none}
+#play.ink{--bg:#141018;--box:#f5f0e6;--bt:#141018;--ac:#ff2d46}#play.nut{--bg:#1f5a34;--box:#fffbe2;--bt:#3a2410;--ac:#ff8a3a}#play.pop{--bg:#ffb9cb;--fg:#6a4452;--box:#fffaf2;--bt:#6a4452;--ac:#ff7a9a}
+#bar{display:flex;align-items:center;gap:10px;padding:8px 12px;flex:none}#bar button{background:#ffffff2e;border-radius:12px;padding:4px 14px;min-height:44px}#mute{width:48px;padding:0!important;display:grid;place-items:center}#mute svg{width:26px;height:26px}
+#prog{flex:1;display:flex;gap:5px;justify-content:center}#prog u{height:8px;flex:0 1 30px;border-radius:4px;background:#ffffff40}.pop #prog u{background:#fff9}#prog u.on{background:var(--ac)}
+#stage{flex:1 1 0;min-height:0;display:grid;place-items:center;padding:0 10px}#sv{height:100%;width:100%;max-width:640px;touch-action:none}#sv>*{clip-path:url(#round)}
+#talk{flex:none;margin:10px;min-height:148px;background:var(--box);color:var(--bt);border-radius:22px;padding:14px 18px;position:relative;font-size:22px;line-height:1.5;-webkit-text-stroke:.25px;width:calc(100% - 20px);max-width:640px;align-self:center}
+.ink #talk{border-radius:0;clip-path:polygon(0 6px,100% 0,calc(100% - 5px) 100%,6px calc(100% - 5px))}#talk b{display:inline-block;font:900 18px/1.3 var(--hv);background:var(--ac);color:var(--bt);border-radius:9px;padding:3px 12px;margin-bottom:4px}.ink #talk b{color:#fff;border-radius:0}
+#talk .nx{position:absolute;right:18px;bottom:12px;width:0;height:0;border:9px solid #0000;border-top:12px solid var(--ac);animation:bob 1s infinite}#talk .hint{font-size:15px;opacity:.7;display:block}
+.bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}.bts button{-webkit-text-stroke:.2px;background:var(--bt);color:var(--box);border-radius:13px;font-size:18px;padding:8px 6px;line-height:1.25}.bts button:disabled{opacity:.3;text-decoration:line-through}
+@media(max-height:640px){#talk{min-height:118px;font-size:18px;padding:10px 16px;margin:6px 10px}#bar{padding:4px 12px}}
+@media(min-aspect-ratio:1/1){#play{display:grid;grid-template:auto 1fr/minmax(0,1.15fr) minmax(300px,1fr)}#bar{grid-column:1/-1}#stage{padding:0 0 14px 14px}#talk{align-self:center;justify-self:center;width:calc(100% - 40px);min-height:220px;font-size:24px;padding:22px 26px}}
+
+/* 卡片、測驗 */
+#page{position:fixed;inset:0;overflow-y:auto;background:var(--org);color:var(--ink)}#page>div{max-width:600px;min-height:100%;margin:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.zi{display:flex;justify-content:center;gap:2px;background:var(--red);color:#fff;padding:14px 4px 12px;border-radius:18px}.zi span{display:flex;align-items:center;font:clamp(46px,15vw,76px)/1 Iansui,"LXGW WenKai TC","BiauKai","Kaiti TC",Huninn,serif;-webkit-text-stroke:1px #fff}
+.zy{-webkit-text-stroke:0;display:inline-flex;align-items:center;font:clamp(14px,4vw,19px)/1 Huninn,sans-serif;margin-left:2px;width:1.650em}.zy em{font-style:normal;display:flex;flex-direction:column;align-items:center}.zy s{position:relative;text-decoration:none}.zy sup{position:absolute;left:.86em;top:-.62em;font-size:1.150em;line-height:1}
+.sheet{background:var(--cream);border-radius:18px;padding:14px 18px;font-size:18px}.sheet h3{margin:0 0 2px;font:900 18px/1.3 var(--hv);color:var(--red)}.sheet+.sheet{margin-top:0}
+.mean{font-size:21px;line-height:1.5}.wd{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wd span{background:#ffe2a8;border-radius:10px;padding:4px 11px;font-size:16px}.wd b{color:var(--red);font:900 17px var(--hv);margin-right:5px}
+.hook{display:flex;gap:12px;align-items:center;background:var(--teal);color:#fff}.hook h3{color:var(--gold)}.hook svg{width:92px;flex:none;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:auto;padding-top:6px}
+.qh{display:flex;align-items:center;gap:10px}.qh button{background:#fff5;border-radius:12px;padding:4px 14px}.qb{flex:1;height:14px;border-radius:7px;background:#fff6;overflow:hidden}.qb i{display:block;height:100%;background:var(--red);transition:width .3s}
+.ask{display:flex;gap:6px;align-items:flex-end}.ask>svg{width:104px;flex:none}.ask p{flex:1;background:var(--cream);border-radius:20px 20px 20px 4px;padding:14px 16px;font-size:20px;line-height:1.5;margin-bottom:18px}.ask small{display:block;color:#b5451a;font-size:16px}
+.op{display:grid;gap:10px}.op.two{grid-template-columns:repeat(2,minmax(0,1fr))}.op button{-webkit-text-stroke:.2px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;font-size:18px;line-height:1.4;text-align:left;box-shadow:0 5px 0 #c96a0a;min-height:60px}.op.two button{text-align:center;font-size:clamp(24px,7.200vw,31px);line-height:1.2;font-weight:900;font-family:var(--hv);min-height:76px;padding:8px 2px}
+.op button.y{background:#2f9a5a;color:#fff;box-shadow:0 5px 0 #1c6a3a}.op button.n{background:#8a3a2a;color:#fff;box-shadow:0 5px 0 #5a2014}.op button.o{opacity:.5}
+.fb{display:flex;gap:12px;align-items:center;background:var(--teal);color:#fff;border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.5}.fb svg{width:84px;flex:none;border-radius:8px}.fb b{font:900 20px/1.3 var(--hv);color:var(--gold);display:block}
+.res{text-align:center}.res h2{font:900 34px/1.2 var(--hv)}.res svg{width:190px;margin:0 auto}.miss{display:grid;gap:9px;text-align:left}.miss button{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:14px;padding:8px 12px;text-align:left;line-height:1.35;font-size:16px}.miss svg{width:56px;flex:none;border-radius:6px}.miss b{font:900 20px/1.3 var(--hv);color:var(--red);display:block}
+
+/* 動作 */
+.bob,.sway,.pop,.boom,.walk,.drop,.shake,.float,.tw,.flut,.fire,.finn,.tailw,.surge,.stomp,.needle{transform-box:fill-box}.bob,.sway,.pop,.boom,.walk,.drop{transform-origin:50% 100%}.shake,.float,.tw,.flut,.fire{transform-origin:50% 50%}
+.bob{animation:bob 1.400s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3%) scale(1.015,.985)}}
+.sway{animation:sway 2.600s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg)}}
+.float{animation:flo 2.600s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-7%)}}
+.shake{animation:shk .16s linear infinite}@keyframes shk{0%,100%{transform:translate(1px,-1px)}50%{transform:translate(-1.500px,1px)}}
+.pop{animation:pop .42s cubic-bezier(.2,1.700,.4,1) both}@keyframes pop{0%{transform:scale(.2)}}
+.boom{animation:bom .3s cubic-bezier(.2,1.500,.4,1) both}@keyframes bom{0%{transform:scale(2.400);opacity:0}}
+.walk{animation:wlk .7s ease-in-out infinite}@keyframes wlk{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(-3%) rotate(3deg)}}
+.drop{animation:drp .55s cubic-bezier(.5,0,.9,.6) both}@keyframes drp{0%{transform:translateY(-160%)}80%{transform:scale(1.120,.84)}}
+.stomp{animation:stp .5s cubic-bezier(.6,0,1,.6) both}@keyframes stp{0%{transform:translateY(-110%)}}
+.surge{animation:srg 1.800s ease-in-out infinite}@keyframes srg{50%{transform:translate(-1.500%,-2.500%)}}
+.flick{animation:flk .5s steps(2) infinite}@keyframes flk{50%{opacity:.72}}.fade{animation:fd .4s both}@keyframes fd{0%{opacity:0}}
+.tw{animation:twk 2.200s ease-in-out infinite}@keyframes twk{50%{transform:scale(.3);opacity:.3}}
+.tailw{transform-origin:20% 80%;animation:sway 1.600s ease-in-out infinite}.flut{animation:flt .5s ease-in-out infinite}@keyframes flt{50%{transform:scaleX(.9)}}.finn{transform-origin:0 50%;animation:finw .7s ease-in-out infinite}@keyframes finw{50%{transform:scaleX(.72)}}
+.fire{animation:fir .3s ease-in-out infinite}@keyframes fir{50%{transform:scale(1.050,.94)}}.needle{transform-origin:0 0;animation:shk .4s infinite}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#08323a;color:#fff;border-radius:16px;padding:10px 20px;z-index:9;box-shadow:0 0 0 3px var(--gold);white-space:nowrap}
+.ps svg *,.miss svg *,.fb svg *,.hook svg *{animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 測驗在水族箱裡考，底色換成深水色 */
+#page.q{background:var(--teal);color:var(--cream)}.q .qh button{background:#ffffff26}.q .qb{background:#ffffff33}.q .qb i{background:var(--org)}.q .fb{background:var(--deep);box-shadow:0 0 0 3px #1d6a70}.q .op button{box-shadow:0 5px 0 #05252b;font-size:20px;min-height:68px}.q .op.two button{font-size:clamp(25px,7.400vw,33px);min-height:92px}.q .op button.y{box-shadow:0 5px 0 #1c6a3a}.q .op button.n{box-shadow:0 5px 0 #5a2014}.q .ask{margin-top:4px}.q .ask>svg{width:122px}.q .ask p{font-size:21px;color:var(--ink)}.q .miss button{color:var(--ink)}.q .ask small{color:#a83c12}

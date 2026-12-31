@@ -20,9 +20,9 @@ function ydPay() {
   if (out.length) setTimeout(() => toast('從昨日島帶回來：' + out.join('、'), 4500), 300);
 }
 const ydGo = p => { location.href = 'yesterday/?p=' + encodeURIComponent(p.id); };
-/* 首頁：兩款一個人玩的冒險並排。燈塔的圖是橫的，只取有燈塔的那一段 */
+/* 首頁：兩款一個人玩的冒險並排，國語的橙魚島戲院在下面橫著放。燈塔的圖是橫的，只取有燈塔的那一段 */
 const advCard = (a, c, pic, n, sub, rw, all, L = S.profs.filter(p => p.name)) => `<button class="game g-${a}" style="--c:${c}" data-a="${a}">${pic}<span class="br">${n}<small>${sub}</small></span><span class="rw">${coin}<span>${rw}<br>全破再送 ${all}</span></span>${L.length === 1 && advGot(a, L[0]) ? `<span class="rp">${advProg(a, L[0])}</span>` : ''}</button>`;
-const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險<small>過關賺金幣</small></h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學', '一關最多 30', FOGALL)}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會', '一站最多 100', YDALL)}</div>`;
+const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險<small>過關賺金幣</small></h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學', '一關最多 30', FOGALL)}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會', '一站最多 100', YDALL)}${idCard()}</div>`;
 const YDA = {
   yday: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return ydGo(me()); dlg(`${head('誰要去昨日島？')}<div class="seats">${L.map(p => `<button class="st" data-a="ydas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b><small class="rp">${advProg('yday', p)}</small></button>`).join('')}</div><p class="mut">完成一站 80 金幣，回信一次就寫對 100。明信片一張 10。十二站都完成，再送 300。每個人的進度分開存，金幣也算在自己身上。</p>`); }),
   ydas(v) { const p = S.profs.find(x => x.id === v); if (p) ydGo(p); },

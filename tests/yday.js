@@ -6,7 +6,7 @@ const ok = (v, t) => { console.log(t, '一致', !!v); }, MIME = { js: 'text/java
   await new Promise(r => s.listen(8099, r));
   const b = await L.browser(['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']), p = await L.page(b), ev = (f, a) => p.evaluate(f, a);
   await p.goto('http://localhost:8099/'); await ev(() => { S.profs = [{ id: 'kida', name: '小寶', av: 0 }, { id: 'kidb', name: '大寶', av: 1 }]; saveProfs(); Shop.gift(S.profs[0]); vHome(); });
-  ok(await p.locator('.advs .game').count() === 2, '兩款冒險並排'); await p.locator('.g-yday').scrollIntoViewIfNeeded(); await p.waitForTimeout(700); await p.screenshot({ path: 'yday-home.png' });
+  ok(await p.locator('.advs .game').count() === 3, '三款冒險都在'); await p.locator('.g-yday').scrollIntoViewIfNeeded(); await p.waitForTimeout(700); await p.screenshot({ path: 'yday-home.png' });
   const open = async id => { await p.click('.g-yday'); await p.click(`[data-a=ydas][data-v=${id}]`); await p.waitForURL(new RegExp('yesterday/\\?p=' + id)); await p.waitForSelector('#b1'); await ev(() => { G.paused = true; }); };
   // 快轉：自己推時鐘，不等真的時間
   const run = (c, n = 3000) => ev(async ([c, n]) => { const f = new Function('return ' + c); let i = 0; for (; i < n && !f(); i++) { tick(.05); await new Promise(r => setTimeout(r)); } return i < n; }, [c, n]);

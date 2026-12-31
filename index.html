@@ -42,7 +42,7 @@ claude-share,claude-people{--claude-background:#fffaf0;--claude-color:#1d1816;--
 .logo{position:absolute;left:0;right:0;top:clamp(56px,8vh,70px);text-align:center;font-family:AmiBrush,"Noto Sans TC","PingFang TC",sans-serif;font-weight:400;font-size:clamp(56px,17.4vw,112px);line-height:1;letter-spacing:-.02em;color:var(--red);-webkit-text-stroke:.15em #fffaf0;paint-order:stroke fill;transform:rotate(-4deg);filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(3px 5px 0 var(--ink))}
 @media(min-width:760px){.hero{height:clamp(440px,44vw,620px)}.logo{top:16px;font-size:clamp(76px,8.6vw,124px)}}
 .home{position:relative;margin-top:18px;padding:0 max(14px,calc(50vw - 500px)) 40px;display:grid;gap:18px}
-.shh{color:var(--ink);margin-bottom:-6px}.advs .game{display:flex;flex-direction:column;justify-content:flex-start}.advs .rw{display:flex;align-items:center;justify-content:center;gap:7px;margin:7px 6px 4px;padding:5px 4px;white-space:nowrap;border-radius:16px;background:#ffeeb0;color:#7a4a00;font-size:14px;line-height:1.4;font-weight:800;text-align:left}.rw .coin{width:24px;height:24px}@media(max-width:375px){.advs .rw{font-size:13px;gap:5px}.rw .coin{width:20px;height:20px}}.rp,.advs .game .rp{display:block;font-size:13px;font-weight:700;padding-bottom:4px;text-align:center}.shh small{margin-left:10px;font-size:15px;font-weight:700;opacity:.8}.g-brawl{width:100%}.g-brawl svg{height:auto;aspect-ratio:400/124}.advs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}@media(min-width:760px){.home .favs{grid-template-columns:repeat(4,minmax(0,1fr))}}#dlg .favs .game:last-child:nth-child(odd){grid-column:1/-1}
+.shh{color:var(--ink);margin-bottom:-6px}.advs .game{display:flex;flex-direction:column;justify-content:flex-start}.advs .rw{display:flex;align-items:center;justify-content:center;gap:7px;margin:7px 6px 4px;padding:5px 4px;white-space:nowrap;border-radius:16px;background:#ffeeb0;color:#7a4a00;font-size:14px;line-height:1.4;font-weight:800;text-align:left}.rw .coin{width:24px;height:24px}@media(max-width:375px){.advs .rw{font-size:13px;gap:5px}.rw .coin{width:20px;height:20px}}.rp,.advs .game .rp{display:block;font-size:13px;font-weight:700;padding-bottom:4px;text-align:center}.shh small{margin-left:10px;font-size:15px;font-weight:700;opacity:.8}.g-brawl{width:100%}.g-brawl svg{height:auto;aspect-ratio:400/124}.advs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.advs .g-idiom{grid-column:1/-1}.g-idiom>svg{height:auto;aspect-ratio:400/132}.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}@media(min-width:760px){.home .favs{grid-template-columns:repeat(4,minmax(0,1fr))}}#dlg .favs .game:last-child:nth-child(odd){grid-column:1/-1}
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shb{position:relative;border:3px solid var(--ink);border-radius:8px;padding:10px 6px 9px;background:var(--c);box-shadow:4px 5px 0 var(--ink);display:grid;justify-items:center;gap:1px;line-height:1.25}.shb b{font-size:clamp(20px,5.600vw,27px)}.shb small{font-size:14px;font-weight:700}.shb.on{outline:4px solid var(--yel);outline-offset:3px}
 .shp{display:flex;justify-content:center;width:100%;margin-bottom:5px}.shp i{flex:none;width:clamp(38px,11.500vw,76px);aspect-ratio:1;border:2.5px solid var(--ink);border-radius:50%;overflow:hidden;background:#fffaf0;margin-left:-13px}.shp i:first-child{margin-left:0}.shp svg{width:100%;height:100%}
 .game{position:relative;border:3px solid var(--ink);border-radius:5px;padding:0 0 10px;background:var(--c);box-shadow:4px 5px 0 var(--ink);font-weight:900;font-size:clamp(18px,5vw,24px);overflow:hidden;transition:transform .15s}
@@ -4108,12 +4108,37 @@ function ydPay() {
   if (out.length) setTimeout(() => toast('從昨日島帶回來：' + out.join('、'), 4500), 300);
 }
 const ydGo = p => { location.href = 'yesterday/?p=' + encodeURIComponent(p.id); };
-/* 首頁：兩款一個人玩的冒險並排。燈塔的圖是橫的，只取有燈塔的那一段 */
+/* 首頁：兩款一個人玩的冒險並排，國語的橙魚島戲院在下面橫著放。燈塔的圖是橫的，只取有燈塔的那一段 */
 const advCard = (a, c, pic, n, sub, rw, all, L = S.profs.filter(p => p.name)) => `<button class="game g-${a}" style="--c:${c}" data-a="${a}">${pic}<span class="br">${n}<small>${sub}</small></span><span class="rw">${coin}<span>${rw}<br>全破再送 ${all}</span></span>${L.length === 1 && advGot(a, L[0]) ? `<span class="rp">${advProg(a, L[0])}</span>` : ''}</button>`;
-const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險<small>過關賺金幣</small></h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學', '一關最多 30', FOGALL)}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會', '一站最多 100', YDALL)}</div>`;
+const advHTML = () => inClaude ? '' : `<h2 class="shh">一個人的冒險<small>過關賺金幣</small></h2><div class="advs">${advCard('fog', '#1f5078', isFog().replace(/viewBox="[^"]+"/, 'viewBox="206 0 190 132"'), '霧島守燈人', '六年級數學', '一關最多 30', FOGALL)}${advCard('yday', '#159a8c', isYday(), '昨日島郵差', '六年級社會', '一站最多 100', YDALL)}${idCard()}</div>`;
 const YDA = {
   yday: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return ydGo(me()); dlg(`${head('誰要去昨日島？')}<div class="seats">${L.map(p => `<button class="st" data-a="ydas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b><small class="rp">${advProg('yday', p)}</small></button>`).join('')}</div><p class="mut">完成一站 80 金幣，回信一次就寫對 100。明信片一張 10。十二站都完成，再送 300。每個人的進度分開存，金幣也算在自己身上。</p>`); }),
   ydas(v) { const p = S.profs.find(x => x.id === v); if (p) ydGo(p); },
+};
+</script>
+<script>
+/* ===== 橙魚島戲院：六年級國語，十八個成語短片 =====
+   遊戲本體是獨立的網頁 idiom/，跟桌遊社放在同一個網站，所以共用這支手機的存檔。
+   每位玩家的進度分開存；記在 wkg.idiom：{ 玩家id: { 片名: 1 看完；q0～q2 小測驗、fin 總複習: 1 通過、2 一次全對 } }，回到首頁時換成金幣。通過之後又拿到全對，只補差額 */
+const IDALL = 200, IDFILM = ['ziya', 'mingbu', 'touhun', 'jinpi', 'jiren', 'linyuan', 'kang', 'chang', 'xuan', 'cang', 'yin', 'tian', 'qiao', 'shuo', 'dao', 'jia', 'chuan', 'gua'];
+const idPay1 = (k, v) => IDFILM.includes(k) ? (v === 1 ? 20 : 0) : /^q[0-2]$/.test(k) ? { 1: 60, 2: 100 }[v] || 0 : k === 'fin' ? { 1: 100, 2: 150 }[v] || 0 : 0;
+const IDMAX = 18 * 20 + 3 * 100 + 150 + IDALL;
+const idLog = p => Object.entries(disk.get('idiom', {})?.[p.id] || {}).filter(([k, v]) => idPay1(k, v)), idDone = p => idLog(p).length === 22;   // 18 部＋3 個小測驗＋總複習
+const idGot = p => idLog(p).reduce((a, [k, v]) => a + idPay1(k, v), 0) + (idDone(p) ? IDALL : 0), idProg = p => { const n = idGot(p); return n >= IDMAX ? '全部拿滿了！' : `已拿 ${n}／${IDMAX}`; };
+function idPay() {
+  const ok = disk.get('idiomok', {}), out = [];   // ok：{ 玩家id: 已經給過的金幣總數 }
+  for (const p of S.profs) { if (!p.name) continue; const got = idGot(p), n = got - (ok[p.id] || 0); if (n <= 0) continue; ok[p.id] = got; disk.set('idiomok', ok); Shop.gift(p); Shop.earn(p, n); out.push(`${p.name} ＋${n} 金幣`); }
+  if (out.length) setTimeout(() => toast('從橙魚島帶回來：' + out.join('、'), 4500), 300);
+}
+const idGo = p => { location.href = 'idiom/?p=' + encodeURIComponent(p.id); };
+const isIdiom = () => `<svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect y="-40" width="400" height="220" fill="#ff9a2e"/>${Array.from({ length: 14 }, (_, i) => `<path d="M200 90L-60 60V20Z" fill="#ffb14a" transform="rotate(${i * 25.700} 200 90)"/>`).join('')}<path d="M0 -40H62Q76 60 24 180H0ZM400 -40H338Q324 60 376 180H400Z" fill="#0f5a5e"/><path d="M44 -40Q58 60 12 170M20 -40Q34 60 0 130M356 -40Q342 60 388 170M380 -40Q366 60 400 130" fill="none" stroke="#0a4248" stroke-width="5"/>
+<g transform="translate(196 82) scale(.86)"><g transform="translate(56 4)"><circle cx="22" r="29" fill="#f28a12"/><circle cx="22" r="24" fill="#fff3d6"/>${Array.from({ length: 8 }, (_, i) => `<path d="M22 -2.500L18 -18Q22 -22 26 -18Z" fill="#ffa52e" transform="rotate(${i * 45} 22 0)"/>`).join('')}</g><circle r="52" fill="#ff9a1f"/><circle cx="-8" cy="-8" r="42" fill="#ffb03c"/><path d="M-32 -6Q-20 -22 -8 -6M8 -6Q20 -22 32 -6" fill="none" stroke="#2a1408" stroke-width="5" stroke-linecap="round"/><path d="M-15 12Q1 18 17 12Q14 34 1 34T-15 12Z" fill="#7a1f10"/><path d="M-27 -46Q-28 -74 0 -76T27 -46Q0 -38 -27 -46Z" fill="#0f5a5e"/><path d="M-31 -46Q0 -32 31 -46L29 -54Q0 -42 -29 -54Z" fill="#ffd35c"/></g>
+<g transform="translate(98 116)"><path d="M-34 0Q-38 -52 -12 -56Q0 -66 12 -56Q38 -52 34 0Z" fill="#fffaf2" stroke="#6a4452" stroke-width="3"/><path d="M-19 -24Q-13 -31 -7 -24M7 -24Q13 -31 19 -24M-6 -14Q0 -4 6 -14Z" fill="#ff7a8f" stroke="#6a4452" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(310 118)"><path d="M-36 -70L-39 -106L-12 -88H12L39 -106L36 -70Q40 -36 0 -34T-36 -70Z" fill="#efe6ff"/><path d="M-26 -34Q-40 0 -36 14H36Q40 0 26 -34Z" fill="#d94f86"/><path d="M-22 -66Q-14 -76 -6 -66M6 -66Q14 -76 22 -66" fill="none" stroke="#2a1a3e" stroke-width="3.500" stroke-linecap="round"/><path d="M-8 -54Q0 -58 8 -54Q9 -39 0 -39T-8 -54Z" fill="#8a2030"/><path d="M-16 -90L-19 -108L-8 -99L0 -113L8 -99L19 -108L16 -90Z" fill="#ffd75e"/></g></svg>`;
+const idCard = (L = S.profs.filter(p => p.name)) => `<button class="game g-idiom" style="--c:#c4342c" data-a="idiom">${isIdiom()}<span class="br">橙魚島戲院<small>六年級國語，十八部成語短片</small></span><span class="rw">${coin}<span>一部 20，測驗最多 150，全破再送 ${IDALL}</span></span>${L.length === 1 && idGot(L[0]) ? `<span class="rp">${idProg(L[0])}</span>` : ''}</button>`;
+const IDA = {
+  idiom: () => named(() => { const L = S.profs.filter(p => p.name); if (L.length < 2) return idGo(me()); dlg(`${head('誰要去看電影？')}<div class="seats">${L.map(p => `<button class="st" data-a="idiomas" data-v="${p.id}">${pav(p)}<b>${esc(p.name)}</b><small class="rp">${idProg(p)}</small></button>`).join('')}</div><p class="mut">看完一部 20 金幣。小測驗通過 60，一次全對 100；總複習通過 100，一次全對 150。全部完成再送 ${IDALL}。每個人的進度分開存，金幣也算在自己身上。</p>`); }),
+  idiomas(v) { const p = S.profs.find(x => x.id === v); if (p) idGo(p); },
 };
 </script>
 <script>
@@ -4201,7 +4226,7 @@ const hasPack = id => Object.entries(Snd.packs[id] || {}).some(([k, v]) => k[0] 
 const photo = (p, k = 'f') => { const own = Snd.packs[p?.id]?._p, q = own?.f || own?.x ? own : Snd.packs[S.profs.find(x => x.name && x.name === p?.name)?.id]?._p; return q?.[k] || (k === 'x' ? q?.f : '') || ''; };
 const pav = (p, m = '', cls = '') => { cls = [cls, p.fr ?? eqOf(p).f].filter(Boolean).join(' '); const f = p.ai ? '' : photo(p); return f ? `<img class="av ${cls}" alt="" src="data:image/jpeg;base64,${f}">` : av(p.av, m, cls); };
 function vHome() {
-  fogPay(); ydPay();
+  fogPay(); ydPay(); idPay();
   const last = disk.get('last'), p = me(), n = voiceCount(p.id), can = last && Date.now() - last.t < 432e5;
   app.innerHTML = `<header class="hero">${isHero()}<div class="top">${inClaude ? '<claude-people></claude-people><claude-share></claude-share>' : ''}<button class="ib" data-a="sound" aria-label="設定">${ic('set')}</button></div><h1 class="logo" aria-label="阿米桌遊社">${[...'阿米桌遊社'].map(c => `<span>${c}</span>`).join('')}</h1></header>
   <main class="home">${shelfHTML()}
@@ -4716,7 +4741,7 @@ const A = {
     else if (a.draw) toast('這手沒得出，抽牌吧'); else { S.d = null; const d = draft(), used = a.sets.flat(); d.undo.push(clone({ sets: d.sets, hand: d.hand })); d.sets = a.sets; d.hand = d.hand.filter(i => !used.includes(i)); toast(`可以出 ${d.own.length - d.hand.length} 張，按「完成出牌」`); bRK(); acts(); }
   },
 };
-Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, YDA, BRA, SHA);
+Object.assign(A, DA, MA, XA, GA, RA, DUA, SA, FOGA, YDA, IDA, BRA, SHA);
 document.addEventListener('click', e => {
   if (Date.now() < dragged) { dragged = 0; return; } const b = e.target.closest('[data-a]'); if (b) { if (b.disabled) return; if (b.dataset.a !== 'throw' && b.dataset.a !== 'mjd') Snd.fx('tap'); return A[b.dataset.a]?.(b.dataset.v); }
   if (e.target.closest('#cc')) return tapCC(e); if (e.target.closest('#xqb')) return tapXQ(e); const t = e.target.closest('.rack .tile, #board .tile'); if (S.R?.g?.t === 'rk' && S.view === 'game') { if (t) return tapTile(+t.dataset.id); if (e.target.closest('#board, .rack')) return tapRK(e); }
